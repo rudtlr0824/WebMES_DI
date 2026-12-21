@@ -1,0 +1,51 @@
+.master-list__wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 border-radius 를 주지 않는다 (2026-08-07) */
+  min-height: 0;
+  overflow-y: hidden;
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+
+  /* 그리드가 헤더를 뺀 남은 높이를 다 먹고 그 안에서 스크롤한다.
+     `height: 100%` 만으로는 그리드에 높이가 전달되지 않아 행 수만큼 늘어났고
+     (31행이면 1271px), 래퍼의 `overflow-y: hidden` 에 잘려 절반쯤은 볼 방법이
+     없었다. 페이저는 이미 꺼 둔 상태라 스크롤이 유일한 이동 수단이다. */
+  .master-list__table-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* devextreme-react 는 className 을 바깥 `.dx-widget` 에 붙인다 — 안쪽
+     `.dx-datagrid` 에 height 를 줘 봐야 부모 높이가 auto 라 백분율이 풀리지 않는다 */
+  .master-list__table {
+    height: 100%;
+  }
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+}

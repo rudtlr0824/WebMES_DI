@@ -1,0 +1,38 @@
+@use "@/shared/assets/styles/grid-cell-states" as cell;
+
+/*
+ * 테두리는 공통 `.panel` 하나만 — 예전에는 패널 안쪽 여백 16 과 #E0E2E6 테두리가
+ * 겹쳐 리스트 헤더가 패널 위에서 17px 내려와 `청구서 목록` 과 높이가 어긋났다.
+ * [1600] 품목 가입고 · [1604] 판매출고 · [1614] 기타청구서와 같은 처리.
+ * 그리드 바깥 선과 머리글 위 선은 `.panel` 안 그리드 공통 규칙이 지운다
+ * (overrides.scss).
+ */
+.disbursement-management {
+  position: relative;
+  contain: strict;
+  width: 100%; /* VER.3 D-2: 폭은 스플리터가 정한다 */
+
+  /* 공용 `.table-wrapper` 는 min-height 300 만 있고 늘어나지 않는다 —
+     패널이 더 높으면 표가 300 에서 끊겨 컬럼 선이 중간까지만 그어졌다 */
+  .table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* 출고수량 칸 — 고친 칸 노랑 · 편집 중 파랑 (VER.3 D-4 공통 셀 상태) */
+.issue-items {
+  @include cell.grid-cell-states;
+
+  /* 잔량이 없는 품목 — 더 내보낼 수 없어 글자를 흐리게 */
+  .issue-items__row--locked > td {
+    color: var(--color-status-disabled);
+  }
+
+  /* 잔량이 없는 품목의 체크박스는 눌리지 않는다 */
+  .issue-items__check--disabled .dx-select-checkbox {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}

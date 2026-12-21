@@ -1,0 +1,59 @@
+/**
+ * 수주 정보 / 매출처 정보 — VER.3 표 폼 (D3, 2026-10-12).
+ *
+ * 표 모양(행 36 · 라벨 칸 120 그라데이션 · 값 칸 #FCFCFC 여백 4/8 · 행 사이
+ * 위 1px 선)은 공용 `.board-detail` (app/styles/index.scss) 그대로다. 여기에는
+ * 그룹 제목 줄과, 값 칸 안의 입력칸 맞춤만 둔다 — 치수는 [1003] 유저 추가
+ * (`add-user-form`, 시안 6227:69187)와 같다.
+ *
+ * 높이는 내용만큼(36 × 5 + 그룹 줄 28 × 2) — 남는 아래 공간은 패널 바탕이다.
+ * 스크롤은 바깥 폼(`.order-registration-form`) 하나가 맡는다 (2026-10-05 요청).
+ */
+.order-detail-form {
+  flex: 0 0 auto;
+
+  /* 그룹 제목 줄 — [1003] 헤더 아래 이름 줄(6227:69191)과 같은 모양:
+     높이 28 · 바탕 #434A4F (VER.4, 유진선 2026-10-27) · Body-12-R #EAEBEB · 왼쪽 8 */
+  &__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--form-title-row-text);
+    background: var(--form-label-bg);
+    border-bottom: 1px solid var(--form-label-line);
+  }
+
+  .board-detail__row + &__group {
+    border-top: 1px solid var(--color-line-primary);
+  }
+
+  /* 마지막 줄 아래도 선으로 닫는다 — 아래는 빈 패널 바탕 */
+  > .board-detail__row:last-child {
+    border-bottom: 1px solid var(--color-line-primary);
+  }
+
+  .board-detail__value {
+    column-gap: 8px;
+
+    > * {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* 라벨은 표의 왼쪽 칸이 대신한다 */
+    .custom-input__label,
+    .custom__select-label,
+    .app-datepicker__label {
+      display: none;
+    }
+
+    .customer-input__wrapper {
+      row-gap: 0;
+    }
+  }
+}

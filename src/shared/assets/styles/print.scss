@@ -1,0 +1,147 @@
+/* 리스트 단위 인쇄 — `shared/lib/print-element.ts` 와 한 쌍.
+   유진선 2026-08-07: 리스트 헤더의 인쇄는 해당 리스트만, 리본의 인쇄는 화면 전체. */
+
+/* 인쇄할 리스트의 복사본 — 인쇄 직전에 잠깐 body 에 붙는다.
+   화면에서는 보이지 않는 곳에 둔다 */
+.print-clone {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+}
+
+@media print {
+  /* MES 그리드는 컬럼이 많아 세로 A4 에 들어가지 않는다.
+     (2026-09-14 Khasan: "A4 에 표가 다 안 나오고 컬럼도 안 맞는다") */
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     화면 전체 인쇄 (리본의 인쇄 → window.print)
+     ─────────────────────────────────────────────────────────── */
+
+  /* 머리말·사이드 메뉴·탭 바·리본(조회 조건과 버튼)은 화면을 다루는 도구라
+     종이에는 화면 내용(마스터·디테일)만 남긴다. 예전에는 window.print 가
+     문서를 통째로 찍어 메뉴와 사이드바가 같이 나왔다 (2026-10-08).
+     실적등록은 리본 대신 바코드 툴바를 직접 그린다 */
+  .app__layout > .header,
+  .app__layout-sidebar > .sidebar,
+  .app__layout-navbar > .navbar,
+  .app__layout-content .filter,
+  .performance-registration-toolbar {
+    display: none !important;
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     여기부터는 인쇄 경로와 무관하게 적용된다 —
+     리본의 화면 전체 인쇄(window.print)와 리스트별 인쇄 둘 다.
+     ─────────────────────────────────────────────────────────── */
+
+  /* 틀고정 컬럼은 본 테이블 위에 absolute 로 겹쳐 그리는 별도 테이블이다.
+     화면에서는 맞지만 종이에서는 페이지가 나뉘며 어긋나 컬럼이 밀린다.
+     본 테이블에 모든 컬럼이 그대로 들어 있으므로 겹치는 쪽을 감춘다. */
+  .dx-datagrid-content-fixed {
+    display: none !important;
+  }
+
+  /* 그리드는 스크롤 영역 안에 행을 담고 있어 그대로 두면 화면에 보이던
+     만큼만 인쇄된다 */
+  .dx-datagrid,
+  .dx-datagrid-rowsview,
+  .dx-datagrid-headers,
+  .dx-scrollable-container,
+  .dx-scrollable-content {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 화면의 픽셀 너비를 그대로 들고 가면 A4 오른쪽이 잘린다.
+     그렇다고 `width: 100%` / `col { width: auto }` 로 너비를 풀면 안 된다 —
+     DevExtreme 은 헤더와 데이터 행을 서로 다른 table 로 그리고 두 table 의
+     `<col>` px 너비를 똑같이 맞춰 두는데, 너비를 풀면 각 table 이 제 내용에
+     맞춰 폭을 다시 잡아 컬럼이 어긋난다 (2026-09-14 Khasan 리포트).
+     그래서 너비는 두고 그리드 전체를 축소한다. 비율은 `print-zoom.ts` 가
+     인쇄 직전에 재서 넣는다. */
+  .dx-datagrid {
+    zoom: var(--print-zoom, 1);
+  }
+
+  /* 셀은 잘라내는 대신 줄을 바꾼다 — 종이에는 말줄임표가 의미 없다.
+     컬럼 너비는 `<col>` 이 정하므로(두 table 다 table-layout: fixed)
+     줄바꿈이 폭을 흔들지는 않는다. */
+  .dx-datagrid td,
+  .dx-datagrid th {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word;
+  }
+
+  /* 행이 페이지 경계에서 반으로 잘리지 않게 */
+  .dx-datagrid tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* 스크롤바 자리와 빈 여백 행은 종이에 필요 없다 */
+  .dx-scrollable-scrollbar,
+  .dx-datagrid .dx-freespace-row {
+    display: none !important;
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     리스트 하나만 인쇄하는 경우 (print-element.ts 가 클래스를 붙인다)
+     ─────────────────────────────────────────────────────────── */
+
+  /* 복사본(.print-clone)만 남기고 body 의 다른 자식은 모두 뺀다 —
+     자리도 차지하지 않으니 빈 페이지가 생기지 않는다 */
+  body.print-scope > :not(.print-clone) {
+    display: none !important;
+  }
+
+  /* body 는 화면에서 overflow: hidden · height: 100% 라 그대로면 첫 페이지만
+     나온다 */
+  body.print-scope {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.print-scope > .print-clone {
+    position: static !important;
+    width: auto !important;
+  }
+
+  body.print-scope .print-target {
+    /* 화면에서 잘려 있던 목록도 전부 나오도록 높이 제한을 푼다 */
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none;
+  }
+
+  body.print-scope .print-target .table-wrapper,
+  body.print-scope .print-target [class$="__table-scroll"],
+  body.print-scope .print-target [class$="__grid-wrapper"] {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* 헤더의 검색·인쇄 아이콘과 패널 버튼은 종이에 남길 필요가 없다 */
+  body.print-scope .print-target .panel__header-actions {
+    display: none !important;
+  }
+
+  /* 컬럼 필터 아이콘도 종이에는 필요 없다 (화면 전체 인쇄 포함) */
+  .dx-header-filter {
+    display: none !important;
+  }
+
+  /* 그룹 패널(컬럼 그룹화)의 빈 안내 문구도 제외 (화면 전체 인쇄 포함) */
+  .dx-group-panel-message {
+    display: none !important;
+  }
+}

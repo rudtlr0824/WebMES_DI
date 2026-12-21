@@ -1,0 +1,37 @@
+/* VER.3 [1502] 수주 목록 — 시안 `6207:62995`.
+   카드 배경·테두리·헤더는 전역 .panel / PanelHeader 가 담당한다 */
+.order-list__wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 350px;
+
+  .order-list__table-wrapper {
+    /* 남은 높이를 그리드가 다 쓰고 그 안에서 스크롤한다(height="100%").
+       높이가 없으면 그리드가 행 수만큼 늘어나 스플리터 칸 밖의 행이
+       잘려 보이지 않았다 (2026-10-06) */
+    flex: 1 1 auto;
+    min-height: 0;
+
+    .dx-datagrid-headers {
+      /* 시안 헤더(6207:63008) — 그라데이션 #F5F5F5 → #E6E6E6 */
+      border-right: none;
+      border-left: none;
+      border-bottom: none;
+      border-color: var(--color-line-primary);
+    }
+
+    /* 헤더 셀 28 높이, 12px Medium #2C313A (시안 6207:63009~63016) */
+
+    .dx-bordered-bottom-view {
+      border-right: none;
+      border-left: none;
+      border-top: none;
+      border-color: var(--color-line-primary);
+    }
+
+    .dx-data-row td,
+    .dx-header-row td {
+      border-color: var(--color-line-primary) !important;
+    }
+  }
+}

@@ -1,0 +1,163 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.qualitative-testing {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__grid {
+    min-width: 100%;
+    @include grid-cell-states;
+  }
+
+  &__judgment {
+    font-weight: 500;
+    color: var(--color-t-dark-primary);
+  }
+
+  .dx-bordered-bottom-view {
+    border: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #fff;
+    box-shadow: 0 1px 0 var(--color-line-primary);
+  }
+
+  .dx-header-row {
+    border-bottom: none !important;
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+    vertical-align: middle !important;
+  }
+
+  /* 머리글 — 시안 6097:52328: 28 · 12/500 #2C313A (예전 14px) */
+  .dx-header-row td {
+    box-sizing: border-box;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    border-color: var(--color-line-primary) !important;
+    text-align: center !important;
+  }
+
+  /* rowspan 헤더(측정/규격/판정) + 밴드 상단 헤더(입력값N) 높이 통일 */
+  .dx-datagrid-headers tr.dx-header-row:first-child td[role="columnheader"] {
+    height: 28px !important;
+    vertical-align: middle !important;
+  }
+
+  .dx-data-row td {
+    height: 48px !important;
+    border-bottom: 1px solid var(--color-line-primary) !important;
+  }
+
+  /* 측정항목명은 가운데, 규격설명은 왼쪽 — 시안 6097:52338 · 52339 */
+  .dx-data-row > td:nth-child(1) {
+    text-align: center !important;
+  }
+
+  .dx-data-row > td:nth-child(2) {
+    text-align: left !important;
+  }
+
+  /* 밴드 컬럼은 DOM상 두 번째 헤더 행이 생기므로 접어서 '한 줄 헤더 + 두 데이터 열'만 보이게 함 */
+  .dx-datagrid-headers tr.dx-header-row + tr.dx-header-row {
+    display: none;
+  }
+
+  &__band-caption {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 150%;
+    color: #2c313a;
+  }
+
+  /* 아이콘 칸은 여백 없이 — 80 칸 가운데에 32 (시안 24 / 104) */
+  .dx-data-row td.qualitative-testing__toggle-cell {
+    padding: 0 !important;
+  }
+
+  &__bool-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+  }
+
+  &__bool-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    pointer-events: all;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* VER.3 [1706] Figma 6097:52103 Component 6 — 선택 전 연한 배경, 선택 시 진한 배경 */
+  &__bool-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+
+    &--pass {
+      background-color: #ecfbf3;
+    }
+
+    &--pass#{&}--selected {
+      background-color: #9fe7c3;
+    }
+
+    &--fail {
+      background-color: #ffeaea;
+    }
+
+    &--fail#{&}--selected {
+      background-color: #ffbdbd;
+    }
+  }
+
+  &__bool-icon {
+    display: block;
+    flex-shrink: 0;
+
+    &--pass {
+      width: 13px;
+      height: 10px;
+    }
+
+    &--fail {
+      width: 11px;
+      height: 11px;
+    }
+  }
+}

@@ -1,0 +1,52 @@
+/* 목록 하나가 리본 아래 남은 높이를 다 쓰고, 표는 그 안에서 스크롤한다
+   (예전에는 목록 높이가 내용만큼이라 화면 중간에서 끝났다 — [1703] 과 같은 처리) */
+.other-work-inspection-status {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  contain: strict;
+
+  > .panel {
+    flex: 1 1 auto;
+  }
+
+  .table-wrapper {
+    position: relative;
+    contain: strict;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    .dx-data-row td {
+      position: relative;
+    }
+
+    .custom-status-cell {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      column-gap: 6px;
+
+      .status-badge {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        margin-left: 12px;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+/* 조회단 `구분` — 기간 끝(행 간격 8)에서 8 더 띄워 16, 칸 270 */
+.other-work-inspection-status__filter-field {
+  margin-left: 8px;
+}
+
+.other-work-inspection-status__filter-select {
+  width: 270px;
+}

@@ -1,0 +1,13 @@
+/* 게시판 상세 — 표 모양은 공통 `.board-detail` (app/styles/index.scss),
+   수정 폼은 공통 BoardForm (shared/ui/board-form). 여기에는 패널 크기와 취소 버튼만 둔다 */
+.notice-details {
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+
+  .notice-details__cancel-btn {
+    height: 24px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

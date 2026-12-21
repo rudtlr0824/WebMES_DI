@@ -1,0 +1,22 @@
+import { useQuery } from "@tanstack/react-query";
+import { apiClient } from "@/shared/lib";
+
+/** `GET /cd/co-call` — 조회단 `거래처` 콤보 ([1604] 판매출고와 같은 목록 · 같은 캐시) */
+export type CoCallItem = {
+  coNo?: string;
+  coNm?: string;
+};
+
+const getCoCallList = async (): Promise<CoCallItem[]> => {
+  const response = await apiClient.get<unknown>("/cd/co-call");
+  const body = response.data;
+  if (Array.isArray(body)) return body as CoCallItem[];
+  const data = (body as { data?: unknown })?.data;
+  return Array.isArray(data) ? (data as CoCallItem[]) : [];
+};
+
+export const useCoCallListQuery = () =>
+  useQuery<CoCallItem[]>({
+    queryKey: ["inaud", "co-call"],
+    queryFn: getCoCallList,
+  });

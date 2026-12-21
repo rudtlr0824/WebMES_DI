@@ -1,0 +1,87 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.holiday-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+
+  /* VER.3 D-4: 셀 상태 (노랑=신규/수정) — 공통 믹스인 */
+  @include grid-cell-states;
+  overflow: hidden;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+  background: var(--color-bc-light-secondary);
+}
+
+.holiday-list__header {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-height: 32px;
+  gap: 8px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--color-line-primary);
+  background: #f0f0f0;
+}
+
+.holiday-list__title,
+.holiday-list__count {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.holiday-list__title {
+  color: #111111;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.holiday-list__divider {
+  color: #a4a7a9;
+  font-size: 10px;
+}
+
+.holiday-list__count {
+  color: #414956;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.holiday-list__grid-wrap {
+  flex: 1;
+  min-height: 0;
+}
+
+.holiday-list__grid {
+  .dx-bordered-bottom-view,
+  .dx-datagrid-headers {
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-datagrid-headers {
+    border-top: 0;
+  }
+
+  .dx-datagrid-rowsview .dx-row:not(.dx-freespace-row),
+  .dx-datagrid-rowsview .dx-row:not(.dx-freespace-row) > td,
+  .dx-datagrid-headers .dx-header-row,
+  .dx-header-row.dx-datagrid-headers > td {
+    box-sizing: border-box;
+  }
+
+  .dx-datagrid-rowsview .dx-row > td {
+    border-color: var(--color-line-primary);
+    color: #111111;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    vertical-align: middle;
+  }
+
+  .dx-row.dx-selection > td {
+    background: #97c5e4 !important;
+    color: #111111 !important;
+  }
+}

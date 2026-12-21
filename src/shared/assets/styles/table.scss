@@ -1,0 +1,37 @@
+.table-wrapper {
+  min-height: 300px;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+  overflow-y: hidden;
+
+  .dx-bordered-bottom-view {
+    border: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-header-row td {
+    border-color: var(--color-line-primary) !important;
+  }
+
+  .dx-datagrid-borders > .dx-datagrid-headers,
+  .dx-datagrid-borders > .dx-datagrid-filter-panel {
+    border-top: none;
+  }
+}

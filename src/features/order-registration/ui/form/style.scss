@@ -1,0 +1,5 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.master-details {
+  @include form-field-states;
+}

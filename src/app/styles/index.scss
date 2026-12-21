@@ -1,0 +1,648 @@
+@use "../../shared/assets/styles/fonts.scss";
+@use "../../shared/assets/styles/variables.scss";
+@use "../../shared/assets/styles/overrides.scss";
+@use "../../shared/assets/styles/datagrid-immutable-cell.scss";
+@use "../../shared/assets/styles/datagrid-row-flash.scss";
+@use "../../shared/assets/styles/print.scss";
+@use "./normalizer.scss";
+
+@import "devextreme/scss/bundles/dx.light";
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* DevExtreme 그리드는 scrollLeft 를 직접 옮겨서 맞춘다 — 헤더를 행과 같이
+   밀고, 편집을 시작할 때 스크롤 위치를 되돌린다. 위의 smooth 가 걸려 있으면
+   그 이동이 애니메이션이 되어 다음 갱신에 끊긴다: 가로로 밀면 헤더가 따라오지
+   않고, 오른쪽 칸을 누르면 목록이 왼쪽 끝으로 되감겨 다른 칸이 편집됐다
+   (품목가입고 입고수량·단가·비고, 2026-10-06). 그리드 안에서만 즉시 이동. */
+.dx-datagrid,
+.dx-datagrid * {
+  scroll-behavior: auto;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+}
+
+img {
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+main {
+  flex-grow: 1;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* 콘텐츠 영역 여백 8 — 시안의 패널은 리본 아래 x8·y8 에서 시작하고 패널 사이도
+   8 이다 ([1800] 4790:40031, [1004] 4790:40393). 공통화면 수정사항 09.22
+   "모든 화면에 간격 20PX로 되어 있음 >> 8PX로 줄어야" */
+.container {
+  padding: 8px;
+}
+
+.page-wrapper {
+  display: flex;
+  column-gap: 8px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  /* 콘텐츠 내 배경 F0F0F0 → FCFCFC (2026-07-10 디자이너 피드백) */
+  background: var(--color-bc-light-secondary);
+}
+
+/* VER.3 panel (card) primitives — page content sits in white cards on the
+   gray page background; header carries title + count + action buttons */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-bc-light-tertiary);
+  border: 1px solid var(--color-line-primary);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+/* 패널 안에 들어간 그리드 래퍼 — 카드가 이미 테두리를 그리므로 래퍼의 테두리와
+   둥근 모서리는 지운다. 현황 화면들은 셀 타이포그래피 때문에 `.table-wrapper`
+   를 그대로 쓰면서 리스트 헤더만 얹는다 (유진선 2026-08-05 답변) */
+.panel > .table-wrapper {
+  border: none;
+  border-radius: 0;
+}
+
+/* 스플리터 pane 은 flex 컨테이너라 flex-item 이 된 패널이 내용 폭으로
+   줄어든다 — pane 안의 패널은 pane 을 가득 채운다 */
+.resizable-layout__pane > .panel {
+  flex: 1 1 auto;
+}
+
+/* VER.3 패널 헤더 — 시안 `Lable/Default` (예: [1003] 6227:69054):
+   높이 32, 안쪽 여백 4/8, 제목 · 구분자 · 건수가 한 줄에 8px 간격으로 놓인다.
+   이전에는 제목 18px 아래에 건수가 쌓여 헤더가 70px 였고, 화면마다
+   `table__header-info` 를 따로 만들어 한 줄로 되돌리고 있었다 */
+/* VER.3 패널 헤더 — 시안 `Lable/Default` ([1004] 6174:56123, [1800] 4790:40035):
+   바깥 높이 32 (위·아래 1px 선 포함), 내용은 바깥 가장자리에서 위 4 · 좌우 8.
+   패널이 이미 위·좌우 1px 선을 그리므로 헤더 자체는 31 (아래 선 1 포함)이고
+   안쪽 여백은 3/7 이다 → 패널 바깥에서 재면 시안과 같다.
+   제목 · 구분자 · 건수는 한 줄에 8px 간격 */
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  height: 31px;
+  min-height: 31px;
+  padding: 3px 7px;
+  /* 배경 · 선 색은 아래 VER.4 패널 헤더(어두운 그라데이션 · #A4A7A9) */
+  border-bottom: 1px solid var(--color-line-primary);
+}
+
+.panel__header-info {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 135%;
+  color: var(--color-t-dark-primary);
+}
+
+.panel__divider {
+  color: var(--color-line-tertiary);
+  font-size: 10px;
+  line-height: 150%;
+}
+
+/* 시안 Body-12-R Text-icon/Black/Secondary #414956 */
+.panel__count {
+  display: flex;
+  column-gap: 2px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 135%;
+  color: #414956;
+}
+
+.panel__actions {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+/* 리스트 헤더 우측 영역 — 인쇄/검색 아이콘 ([1004] Review 2026-07-23) */
+.panel__header-actions {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+/* 인쇄 아이콘 16 — 시안 ic:round-local-printshop, #B4B5B9 */
+.panel__header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #b4b5b9;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: #414956;
+  }
+}
+
+/* 헤더 검색칸 — 시안 Component 2 (6174:56123): 140×24, #FCFCFC, 1px #D6D6D6,
+   r4, 돋보기 16 (#BEBEBE) 는 오른쪽 안쪽 4. 평소에는 돋보기 아이콘(.panel__header-icon-btn)
+   만 있고, 누르면 이 칸이 그 자리에 열린다 (2026-10-16) */
+.panel__header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 140px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.panel__header-search-input {
+  width: 100%;
+  height: 24px;
+  padding: 0 24px 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #111;
+  background: var(--color-bc-light-secondary);
+  border: 1px solid var(--color-line-primary);
+  border-radius: 4px;
+  outline: none;
+
+  &:focus {
+    border-color: #0075ff;
+  }
+}
+
+.panel__header-search-icon {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 16px;
+  height: 16px;
+  color: #bebebe;
+  pointer-events: none;
+}
+
+/*
+ * VER.4 패널 헤더 — 시안 7069:69525 · 7284:75311 (유진선 2026-10-21: VER.4 변경은
+ * 사이드바와 패널 헤더 색상 두 가지).
+ * 처음에는 표(DataGrid · TreeList)를 보여 주는 리스트 헤더만 어둡게 했는데, 유진선 2026-10-27
+ * "폼이 있는 모든 화면 · 헤더가 회색인 리스트도 모두" — 폼 패널(상세정보 · 수입검사 ·
+ * 실적등록 등)과 표를 고르기 전 안내만 있는 패널까지 모든 `.panel__header` 를 어둡게 한다.
+ * 패널 선 · 스플리터 선도 헤더가 있는 패널이면 같은 #A4A7A9 로 맞춘다.
+ *
+ * - 패널 선 · 머리 선 · 표 머리글 칸 선: #A4A7A9
+ * - 리스트 헤더 32: 위→아래 그라데이션 #7D8286 · #4C5358 (91%) · #434A4F —
+ *   시안은 그라데이션의 18% 지점부터 보인다(gradientTransform 0.82 · 0.18).
+ *   CSS 로 옮기면 -21.95% · 89.02% · 100% (픽셀 실측 위 #71767B · 아래 #464D52)
+ *   제목 Medium 14 흰색 · `|` #A4A7A9 · 건수 Regular 12 #EAEBEB · 아이콘 #B4B5B9
+ * - 표 머리글 28: #434A4F · Medium 12 흰색
+ */
+.panel__header {
+  background: linear-gradient(
+    180deg,
+    #7d8286 -21.95%,
+    #4c5358 89.02%,
+    #434a4f 100%
+  );
+  border-bottom-color: #a4a7a9;
+
+  .panel__title {
+    color: #fff;
+  }
+
+  .panel__divider {
+    color: #a4a7a9;
+  }
+
+  .panel__count {
+    color: #eaebeb;
+  }
+
+  /* 올렸을 때 — 시안에 없어 어두운 바탕에서 보이게 흰색으로만 */
+  .panel__header-icon-btn:hover {
+    color: #fff;
+  }
+}
+
+.panel:is(
+    .panel--list,
+    :has(.panel__header),
+    :has(
+      > .panel__header ~ :is(.dx-datagrid, .dx-treelist),
+      > .panel__header ~ * :is(.dx-datagrid, .dx-treelist):not(.custom__select-grid *)
+    )
+  ) {
+  border-color: #a4a7a9;
+}
+
+/* `.panel` 이 아닌 리스트 패널 (화면 고유 래퍼, 선은 각 화면 scss 의 1px #D6D6D6) */
+:is(
+  .product-master__panel,
+  .product-price-material-list,
+  .unit-price-history,
+  .self-inspection__wip-wrapper
+):is(
+    .panel--list,
+    :has(.panel__header),
+    :has(:is(.dx-datagrid, .dx-treelist):not(.custom__select-grid *))
+  ) {
+  border-color: #a4a7a9;
+}
+
+/* 리스트 패널 옆 스플리터 이중선도 패널 선과 같은 #A4A7A9 (시안 7069:69668 · 7069:69811) */
+.resizable-layout__pane:has(
+    > .panel--list,
+    > * .panel__header,
+    > * > .panel__header ~ :is(.dx-datagrid, .dx-treelist),
+    > * > .panel__header ~ * :is(.dx-datagrid, .dx-treelist):not(.custom__select-grid *)
+  )::before,
+.resizable-layout__pane:has(
+    > .panel--list,
+    > * .panel__header,
+    > * > .panel__header ~ :is(.dx-datagrid, .dx-treelist),
+    > * > .panel__header ~ * :is(.dx-datagrid, .dx-treelist):not(.custom__select-grid *)
+  )::after {
+  border-color: #a4a7a9;
+}
+
+/* 표 머리글 — 화면 안의 모든 표 (팝업은 body 에 붙어 이 밖이고, 코드 선택 드롭다운 표는 뺀다).
+   화면마다 칸 선을 `var(--color-line-primary) !important` 로 다시 준 곳이 40곳쯤 있어
+   (예: table.scss) 그보다 한 단계 세게 준다 */
+.app__layout-content :is(.dx-datagrid, .dx-treelist):not(.custom__select-grid *) {
+  :is(.dx-datagrid-headers, .dx-treelist-headers) {
+    background: #434a4f;
+    border-bottom-color: #a4a7a9 !important;
+  }
+
+  .dx-header-row > td {
+    color: #fff !important;
+    border-color: #a4a7a9 !important;
+  }
+
+  /* 고정(틀고정) 머리글 칸 — 전역 규칙이 칸에 밝은 그라데이션을 직접 칠해 둔다 */
+  .dx-header-row
+    > td:is(
+      .dx-datagrid-sticky-column,
+      .dx-datagrid-sticky-column-left,
+      .dx-datagrid-sticky-column-right
+    ) {
+    background: #434a4f;
+  }
+
+  /* 정렬 화살표 · 헤더 필터 — 밝은 바탕용 색이라 어두운 머리글에서는 흰색으로.
+     필터 아이콘은 검정 SVG 배경이라 색을 뒤집는다 (시안 VER.4 머리글엔 아이콘이 없다) */
+  .dx-header-row .dx-column-indicators {
+    color: #fff;
+  }
+
+  .dx-header-row .dx-header-filter-empty::before {
+    filter: invert(1);
+  }
+}
+
+/*
+ * VER.4 리스트 탭 — [1304] 수금관리 시안 7402:148658 (유진선 2026-10-26 탭 디자인,
+ * 10-27 "자주검사 탭 디자인 안되어있어요" — 탭이 있는 모든 화면 공통).
+ * - 탭 줄 28: 리스트 머리와 같은 그라데이션, 탭 사이 1px #D6D6D6
+ * - 탭: 안쪽 좌우 12, Medium 14 흰색. 고른 탭은 바탕 #97C5E4 12%, 아닌 탭 글자는 40%
+ * - `전체 N건` 줄 28: #434A4F 단색 (글자 · 아이콘은 리스트 머리와 같다), 둘레 1px #D6D6D6
+ */
+.panel-tabs {
+  display: flex;
+  flex-shrink: 0;
+  height: 28px;
+  background: var(--gradient-button);
+}
+
+.panel-tabs__tab {
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 40%);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--color-line-primary);
+  outline: none;
+  cursor: pointer;
+
+  &.is-active {
+    color: #fff;
+    background: rgb(151 197 228 / 12%);
+  }
+}
+
+.panel-tabs__count.panel__header {
+  flex-shrink: 0;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 7px;
+  background: var(--color-main-primary);
+  /* 시안 7402:148663 은 `전체 N건` 줄 둘레에 1px #D6D6D6 — 위는 탭 줄과의 사이, 아래는 표
+     머리글과의 사이다 (좌우는 패널 선). 예전에는 위 선이 없고 아래 선은 패널 머리의 #A4A7A9
+     여서, 같은 #434A4F 인 탭 줄 · 머리글과 붙어 보였다 (하산 Design 11-04 PPT 1–2쪽
+     "chiziqlari yo'q", 유진선 11-04 자주검사 캡처) */
+  border-top: 1px solid var(--color-line-primary);
+  border-bottom-color: var(--color-line-primary);
+
+  .panel__title:empty {
+    display: none;
+  }
+}
+
+.panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* VER.3 게시판 상세 표 — 시안 [1800] 게시판 `상세정보` (6010:183195,
+   공통화면 수정사항 09.22 "게시판은 디자인과 다름").
+   행 36 · 라벨 칸 120 (VER.4 폼 라벨 — #434A4F · 14px 흰 글자 가운데, 좌우 · 위 선 #A4A7A9)
+   · 값 칸 #FCFCFC, 여백 4/8, 14px #111 · 행 사이 위 1px 선.
+   마지막 `내용` 행은 남은 높이를 다 쓰고 값은 위에서부터(여백 8).
+   맨 왼쪽 라벨의 왼쪽 선은 패널 테두리가 대신한다 */
+.board-detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--color-bc-light-secondary);
+}
+
+.board-detail__row {
+  display: flex;
+  flex-shrink: 0;
+  height: 36px;
+
+  /* 행 사이 선은 칸(라벨 · 값) 안에 긋는다 — 시안의 선은 칸 안쪽이라 칸이 36 그대로다
+     (7095:73465). 예전에는 선을 행에 두어 border-box 36 안에서 1px 를 먹어, 둘째 줄부터
+     라벨·값 칸이 35 였다 (하산 2026-10-17 PPT 8쪽 "36px", 10-20 재확인).
+     선과 칸 바탕의 화면상 위치는 그대로다 */
+  & + & > * {
+    border-top: 1px solid var(--color-line-primary);
+  }
+
+  & + & > .board-detail__label {
+    border-top-color: var(--form-label-line);
+  }
+
+  &--content {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+}
+
+.board-detail__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 120px;
+  width: 120px;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--form-label-text);
+  white-space: nowrap;
+  background: var(--form-label-bg);
+  border-left: 1px solid var(--form-label-line);
+  border-right: 1px solid var(--form-label-line);
+
+  &:first-child {
+    border-left: none;
+  }
+}
+
+.board-detail__value {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &--content {
+    align-items: flex-start;
+    padding: 8px;
+    white-space: normal;
+    overflow: auto;
+  }
+}
+
+.board-detail__html {
+  width: 100%;
+  white-space: normal;
+  word-break: break-word;
+
+  p {
+    margin: 0;
+  }
+}
+
+/* 첨부파일 행의 파일명 (BoardFileRow) — 누르면 내려받는다.
+   시안 [1000] 7095:73465: Regular 14 #414956 · 8 띄운 내려받기 아이콘 16, 길면 말줄임 */
+.board-detail__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  font: inherit;
+  color: #414956;
+  text-align: left;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+.board-detail__file-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board-detail__file-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* 수정 모드 — 값 칸 안의 입력칸 (리본 인풋과 같은 모양) */
+.board-detail__input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+  border: 1px solid var(--color-line-primary);
+  border-radius: 4px;
+  outline: none;
+
+  &:focus {
+    border-color: #0075ff;
+  }
+}
+
+/*
+ * VER.4 스크롤바 — 시안 7069:69808 (세로) · 7069:69809 (가로), 검수4 #45 "스크롤 수정 / 디자인과
+ * 동일하게". 화면 안(.app__layout-content)의 스크롤 영역에 같은 모양을 준다 — 표는
+ * devextreme-defaults.ts 에서 모두 네이티브 스크롤(useNative)로 맞춰 이 규칙을 탄다.
+ * - 굵기 20. 양 끝 단추 20 × 20 (#FCFCFC, #A4A7A9 선, 화살표 16 #A4A7A9)
+ * - 길 #FCFCFC, 손잡이 #D6D6D6 (길 안쪽 세로 4 · 가로 3 여백, 모서리 각짐)
+ * - 바깥쪽 선은 패널 선이 대신한다 — 스크롤바에는 안쪽(표 쪽) 선만 긋는다
+ * 스크롤바를 직접 정한 곳(scrollbar-width · scrollbar-color — 에이전트 등)은 그쪽이 이긴다
+ */
+.app__layout-content {
+  ::-webkit-scrollbar {
+    width: 20px;
+    height: 20px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bc-light-secondary);
+  }
+
+  ::-webkit-scrollbar-track:vertical {
+    border-left: 1px solid var(--color-line-tertiary);
+  }
+
+  ::-webkit-scrollbar-track:horizontal {
+    border-top: 1px solid var(--color-line-tertiary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-primary);
+    background-clip: padding-box;
+    border: solid transparent;
+  }
+
+  ::-webkit-scrollbar-thumb:vertical {
+    border-width: 4px 3px 4px 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:horizontal {
+    border-width: 4px 4px 3px;
+  }
+
+  /* 단추 — 양 끝에 하나씩. 운영체제마다 기본 단추 배치가 달라 `:single-button` 으로는 걸리지 않는다
+     (macOS Chrome) — 끝 위치(:start · :end)로 고르고, 반대쪽 단추는 숨긴다 */
+  ::-webkit-scrollbar-button {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-bc-light-secondary);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px;
+  }
+
+  ::-webkit-scrollbar-button:start:increment,
+  ::-webkit-scrollbar-button:end:decrement {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-button:vertical:start:decrement {
+    background-image: url("@/shared/assets/images/icons/scrollbar/arrow-up-16.svg");
+    border-bottom: 1px solid var(--color-line-tertiary);
+    border-left: 1px solid var(--color-line-tertiary);
+  }
+
+  ::-webkit-scrollbar-button:vertical:end:increment {
+    background-image: url("@/shared/assets/images/icons/scrollbar/arrow-down-16.svg");
+    border-top: 1px solid var(--color-line-tertiary);
+    border-left: 1px solid var(--color-line-tertiary);
+  }
+
+  ::-webkit-scrollbar-button:horizontal:start:decrement {
+    background-image: url("@/shared/assets/images/icons/scrollbar/arrow-left-16.svg");
+    border-top: 1px solid var(--color-line-tertiary);
+    border-right: 1px solid var(--color-line-tertiary);
+  }
+
+  ::-webkit-scrollbar-button:horizontal:end:increment {
+    background-image: url("@/shared/assets/images/icons/scrollbar/arrow-right-16.svg");
+    border-top: 1px solid var(--color-line-tertiary);
+    border-left: 1px solid var(--color-line-tertiary);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-bc-light-secondary);
+    border-top: 1px solid var(--color-line-tertiary);
+    border-left: 1px solid var(--color-line-tertiary);
+  }
+}

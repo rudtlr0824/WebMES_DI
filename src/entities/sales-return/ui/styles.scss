@@ -1,0 +1,34 @@
+/* 반품 상태 칩 — 시안 [1303] 7347:44220 (승인대기 · 승인완료 · 취소) */
+.return-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  height: 20px;
+  padding: 2px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+
+  &--wait {
+    color: #f9c851;
+    background: #fcf2da;
+  }
+
+  &--done {
+    color: #10c469;
+    background: #cdf1df;
+  }
+
+  &--cancel {
+    color: #ff5b5b;
+    background: #f4d5d9;
+  }
+
+  &--other {
+    color: #666;
+    background: #f0f0f0;
+  }
+}

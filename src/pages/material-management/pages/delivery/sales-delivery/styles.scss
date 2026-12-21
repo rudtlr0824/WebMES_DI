@@ -1,0 +1,24 @@
+/*
+ * 리본 — [1600] 가입고와 같은 구성이라(디자이너 2026-07-28) 시안 6227:67412 처럼
+ * 판매출고 내역 · 판매출고 · 인쇄 사이를 모두 24 로 둔다 (x1682 · 1764 · 1846).
+ * 공통 규칙은 화면 고유 버튼끼리 12 라 이 화면에서만 16 을 더한다
+ * ([1600] · [1601] 과 같은 처리).
+ */
+.sales-delivery-page
+  .ribbon-actions__item--custom
+  + .ribbon-actions__item--custom {
+  margin-left: 16px;
+}
+
+/*
+ * 조회단 `거래처` — 기간 끝(539)에서 16 띄운 x555 에 라벨(45), x608 에 270 칸.
+ * [1603] 생산불출의 `검색`, [1505] 거래처별 매입현황의 `거래처` 와 같은 값이다
+ * (전에는 8 만 띄운 x547 · 칸 181).
+ */
+.sales-delivery-filter .bom-registration__filter {
+  margin-left: 8px;
+}
+
+.sales-delivery__customer {
+  width: 270px;
+}

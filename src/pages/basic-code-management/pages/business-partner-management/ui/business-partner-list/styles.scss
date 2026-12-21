@@ -1,0 +1,84 @@
+@use "@/shared/assets/styles/grid-row-states" as *;
+
+.business-partner__table-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex-shrink: 0;
+  min-height: 0;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+  overflow: hidden;
+
+  .table__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #f1f4f9;
+    border-bottom: 1px solid var(--color-line-primary);
+
+    .table__button {
+      padding: 6px;
+    }
+
+    &-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    &-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #2c313a;
+    }
+  }
+
+  .business-partner__table-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+
+  .business-partner__cell-left {
+    text-align: left;
+  }
+
+  @include dimmed-unused-row;
+
+  .business-partner__loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.6);
+    color: #414956;
+    font-size: 14px;
+  }
+}

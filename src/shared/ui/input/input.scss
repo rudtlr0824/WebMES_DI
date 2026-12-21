@@ -1,0 +1,72 @@
+.customer-input__wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  width: 100%;
+
+  .custom-input__label {
+    display: flex;
+    column-gap: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #666;
+
+    & .required {
+      color: #ff5b5b;
+    }
+  }
+
+  /* VER.3 Component 3 (Figma 4777:98365): 높이 28 · 안쪽 8 · 1px #D6D6D6 · r4 · 그림자 없음.
+     값은 Body-14-R #414956 ([1100] 4867:41921 의 입력값), 안내문은 Body-12-M #B4B5B9.
+     테두리 1px 이 있어 가로 여백은 7 — 그래야 글자가 칸 끝에서 8 이다 */
+  .custom-input {
+    height: 28px;
+    width: 100%;
+    padding: 4px 7px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 135%;
+    color: #414956;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    border: 1px solid var(--color-line-primary);
+    background: #fff;
+
+    &::placeholder {
+      font-size: 12px;
+      font-weight: 500;
+      color: #b4b5b9;
+    }
+
+    /* Figma 포커스 (4867:42018): 1px #0075FF + 바깥 2px 10% */
+    &:focus,
+    &:focus-visible,
+    &:active {
+      border: 1px solid #0075ff;
+      box-shadow: 0 0 0 2px rgba(0, 117, 255, 0.1);
+    }
+
+    &.error-input {
+      border-color: #ff5b5b;
+    }
+
+    &__shadow {
+      box-shadow:
+        0 1px 2px 0 rgba(16, 24, 40, 0.04),
+        0 1px 2px 0 rgba(16, 24, 40, 0.04);
+    }
+  }
+
+  .custom-input__error {
+    font-size: 12px;
+    color: #ff5b5b;
+  }
+
+  .input-disabled,
+  .custom-input:disabled {
+    background-color: #ebedef;
+    color: #666666;
+  }
+}

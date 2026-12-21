@@ -1,0 +1,10 @@
+/*
+ * 리본 — 시안(6227:67412)은 가입고 내역 · 입고 · 인쇄 사이가 모두 24 다
+ * (x1682 · 1764 · 1846). 공통 규칙은 화면 고유 버튼끼리 12 라([1402] 등)
+ * 이 화면에서만 16 을 더해 24 로 맞춘다.
+ */
+.order-subscription-page
+  .ribbon-actions__item--custom
+  + .ribbon-actions__item--custom {
+  margin-left: 16px;
+}

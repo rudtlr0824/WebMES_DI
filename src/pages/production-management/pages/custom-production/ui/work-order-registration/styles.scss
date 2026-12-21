@@ -1,0 +1,72 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.work-order-registration__table-error {
+  margin: 0 0 8px 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #e11d48;
+  background: #fff1f2;
+}
+
+.work-order-registration__wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 45%;
+  min-height: 260px;
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+
+  .work-order-registration__table-scroll {
+    flex: 1;
+    min-height: 0;
+    /* 스크롤은 그리드가 맡는다(height="100%") — 래퍼가 스크롤하면 머리글이 행과
+       함께 밀려 올라가고, 추가·저장한 행으로 스크롤할 수도 없었다 (2026-10-05) */
+    overflow: hidden;
+    /* 선은 패널(.panel)이 긋는다 — 래퍼에도 선이 있어 좌·우·아래가 2px 로 겹쳤다 (VER.3 audit [1401]) */
+
+    .work-order-registration__table {
+      @include grid-cell-states;
+    }
+  }
+
+  /* 필수 칸 머리글 `*` — 글자와 같은 색 · 사이 4 ([1105]·[1110] 과 같음) */
+  .work-order-registration__required-header {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 4px;
+  }
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-top: none !important;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-datagrid-headers .dx-header-row > td,
+  .dx-header-row.dx-datagrid-headers > th {
+    border-top: none !important;
+  }
+
+  .dx-datagrid-rowsview .dx-data-row:last-child > td {
+    border-bottom: none !important;
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+}

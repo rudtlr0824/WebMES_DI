@@ -1,0 +1,94 @@
+$color-primary: #0075ff;
+$color-secondary: #e2e9f3;
+$color-tertiary: #414956;
+$color-muted: #ccc;
+
+/*Background colors*/
+$color-bc-dark-primary: #1d2635;
+$color-bc-dark-secondary: #2c313a;
+$color-bc-light-primary: #f1f4f9;
+$color-bc-light-secondary: #f8f9fc;
+$color-bc-light-tertiary: #ffffff;
+$color-bc-bold-blue: #07090d;
+$color-bc-light-green: #d9fcea;
+$color-bc-light-orange: #fcf7d9;
+
+/*Line colors*/
+$color-line-primary: #e2e8f0;
+$color-line-secondary: #2d3239;
+$color-line-tertiary: #8e94a4;
+
+/*Text & icon colors*/
+$color-t-light-primary: #ffffff;
+$color-t-light-secondary: #b4b5b9;
+$color-t-dark-primary: #111111;
+$color-t-dark-secondary: #666666;
+$color-t-gray-primary: #5b5b5b;
+
+/*Status colors*/
+$color-status-select: #ebf4ff;
+$color-status-disabled: #ced2d8;
+$color-status-error: #ff5b5b;
+$color-status-warning: #f9c851;
+$color-status-success: #10c469;
+
+/*Icon colors*/
+$color-editor-icon: #212529;
+
+/* VER.3 design tokens (Figma: 에스와이코리아 MES / VER.3 "Section 2" ver.3 qatori)
+   ver.2 → ver.3: Line D6D6D6/A4A7A9, Select 97C5E4, Bg F0F0F0/FCFCFC/F1F4F9,
+   Main 434A4F. Typography 135% line-height.
+   (2026-07-10 디자이너 수정: 활성 탭·리본 = 동일 단색 434A4F — 그라데이션 아님) */
+:root {
+  --color-primary: #{$color-primary};
+  --color-secondary: #{$color-secondary};
+  --color-tertiary: #{$color-tertiary};
+
+  /* Main color — VER.3 그라파이트. 활성 탭과 리본 바가 같은 단색을 공유한다 */
+  --color-main-primary: #434a4f;
+  /* 버튼(검색/리본 타일) 그라데이션 — Figma "ver.2/Main color/Secondary"
+     (2026-07-10 디자이너 피드백: 버튼 색상 수정) */
+  --gradient-button: linear-gradient(
+    180deg,
+    #7d8286 21.25%,
+    #4c5358 88.924%,
+    #434a4f 100%
+  );
+
+  --color-bc-light-primary: #f0f0f0;
+  --color-bc-light-secondary: #fcfcfc;
+  --color-bc-light-tertiary: #{$color-bc-light-tertiary};
+  /* Bg/White/Tertiary — label katakchalari / soft to'ldirish uchun */
+  --color-bc-soft: #f1f4f9;
+
+  --color-line-primary: #d6d6d6;
+  --color-line-tertiary: #a4a7a9;
+
+  /* VER.4 폼 라벨 칸 — [1304] 수금등록 시안 7402:148479 (유진선 2026-10-27: 폼이 있는
+     모든 화면 공통). #434A4F 바탕 · 흰 글자, 라벨 칸의 선은 #A4A7A9 (값 칸 선은 #D6D6D6) */
+  --form-label-bg: var(--color-main-primary);
+  --form-label-text: #fff;
+  --form-label-line: var(--color-line-tertiary);
+  /* 헤더 아래 28 한 줄 (번호 · 이름 줄, [1304] 수금번호 줄) — #434A4F · Regular 12 #EAEBEB */
+  --form-title-row-text: #eaebeb;
+
+  --color-t-dark-primary: #{$color-t-dark-primary};
+  --color-t-dark-secondary: #{$color-t-dark-secondary};
+
+  --color-status-select: #97c5e4;
+  --color-status-disabled: #{$color-status-disabled};
+  --color-status-error: #{$color-status-error};
+  --color-status-warning: #{$color-status-warning};
+  --color-status-success: #{$color-status-success};
+
+  /* 시안의 패널·카드는 모두 각진 사각형이다 — 예: [1003] 사용자 목록
+     `6227:69054`/`6227:69055`, 상세정보 `6227:69185`, 메뉴권한 `6227:69267`
+     모두 `border: 1px solid #D6D6D6` 만 있고 라운드가 없다 */
+  --radius-panel: 0;
+  --radius-control: 5px;
+
+  --header-height: 48px;
+  --navbar-height: 32px; /* Figma FilterArea 4790:39963 */
+  --action-tile-width: 58px;
+  --action-tile-height: 60px;
+}

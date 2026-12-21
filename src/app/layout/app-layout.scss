@@ -1,0 +1,28 @@
+.app__layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app__layout-sidebar {
+  display: flex;
+  flex-grow: 1;
+  min-height: 0;
+}
+
+.app__layout-navbar {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  /* 콘텐츠(예: BOM등록 두 그리드)의 고유 폭이 뷰포트보다 클 때 이 컬럼이 함께 늘어나
+     리본 액션 버튼이 화면 밖으로 밀려나던 문제 수정. 넘침은 콘텐츠 영역이 스크롤로 처리 */
+  min-width: 0;
+}
+
+.app__layout-content {
+  flex-grow: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+}

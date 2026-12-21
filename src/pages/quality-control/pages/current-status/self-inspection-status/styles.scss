@@ -1,0 +1,486 @@
+/* 자주검사 현황 — 시안 7380:116175. 위 240 줄에 패널 셋(420 · 420 · 나머지, 사이 12),
+   아래 목록이 남은 높이를 쓴다. 래퍼는 각진 모서리 (2026-08-07 규칙) */
+.self-inspection-status.container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  row-gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.self-inspection-status__charts {
+  display: grid;
+  flex: none;
+  grid-template-columns: 420px 420px minmax(0, 1fr);
+  column-gap: 12px;
+  height: 240px;
+}
+
+/* 패널 머리는 리스트 헤더와 같은 어두운 그라데이션 (`.panel--list`, index.scss),
+   선은 시안대로 #D6D6D6 — `.panel` 을 붙이지 않아 #A4A7A9 로 바뀌지 않는다 */
+.sis-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-line-primary);
+}
+
+/* ---------- 전체 검사 ---------- */
+.sis-summary__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 16px 16px;
+}
+
+.sis-summary__total,
+.sis-summary__row {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.sis-summary__total {
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.sis-summary__row {
+  column-gap: 12px;
+  height: 27px;
+}
+
+.sis-summary__name {
+  display: flex;
+  flex: none;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.sis-summary__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  &--total {
+    background: rgba(0, 117, 255, 0.2);
+  }
+
+  &--defect {
+    width: 14px;
+    height: 14px;
+    background: rgba(255, 91, 91, 0.2);
+
+    svg {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}
+
+.sis-summary__label {
+  width: 60px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #414956;
+
+  &--strong {
+    width: auto;
+    font-weight: 500;
+  }
+}
+
+.sis-summary__count,
+.sis-summary__total-count {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  column-gap: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #666;
+
+  strong {
+    min-width: 20px;
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.36px;
+    color: #111;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sis-summary__total-count strong {
+  font-weight: 700;
+  color: #0075ff;
+}
+
+.sis-summary__bar {
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  overflow: hidden;
+  background: #edf1f5;
+  border-radius: 2px;
+
+  span {
+    display: block;
+    height: 100%;
+  }
+}
+
+.sis-summary__rate {
+  flex: none;
+  width: 51px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sis-summary__defect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 27px;
+  padding: 0 10px 0 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #ff5b5b;
+  background: rgba(255, 91, 91, 0.12);
+  border-radius: 4px;
+
+  .sis-summary__label {
+    width: auto;
+  }
+}
+
+.sis-summary__defect-count {
+  font-weight: 500;
+}
+
+/* ---------- 검사 상태 (도넛) ---------- */
+.sis-donut__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  row-gap: 12px;
+  min-height: 0;
+  padding: 8px 8px 16px;
+}
+
+.sis-donut__chart {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.sis-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sis-donut__caption {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #666;
+}
+
+.sis-donut__total {
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: 2px;
+  font-size: 14px;
+  color: #666;
+
+  strong {
+    font-size: 21.8px;
+    font-weight: 700;
+    color: #0075ff;
+  }
+}
+
+.sis-donut__legend {
+  display: flex;
+  justify-content: center;
+  column-gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 4px;
+    width: 60px;
+  }
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+.sis-donut__legend-name {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #414956;
+  white-space: nowrap;
+
+  i {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ---------- 월별 검사 현황 ---------- */
+.sis-monthly__unit {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #eaebeb;
+}
+
+.sis-monthly__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  row-gap: 8px;
+  min-height: 0;
+  padding: 8px 16px 16px;
+}
+
+.sis-monthly__legend {
+  display: flex;
+  column-gap: 14px;
+  margin: 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 5px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #414956;
+  }
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+  }
+}
+
+.sis-monthly__empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #666;
+}
+
+/* 막대 칸 — 높이 132, 기준선 12 · 62 · 112, 막대 바닥은 112 (아래 20 은 달 이름) */
+.sis-monthly__plot {
+  position: relative;
+  display: flex;
+  flex: none;
+  height: 132px;
+}
+
+.sis-monthly__grid {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #f0f0f0;
+}
+
+.sis-monthly__col {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.sis-monthly__bar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: 56px;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  transform: translateX(-50%);
+
+  span {
+    display: block;
+    flex: none;
+    width: 100%;
+  }
+}
+
+.sis-monthly__value {
+  position: absolute;
+  left: 50%;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #414956;
+  transform: translateX(-50%);
+}
+
+.sis-monthly__month {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #414956;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.sis-monthly__col.is-current {
+  .sis-monthly__value,
+  .sis-monthly__month {
+    font-weight: 600;
+    color: #0075ff;
+  }
+}
+
+.sis-monthly__defects {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  background: #fff5f5;
+  border-radius: 3px;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #ff5b5b;
+    text-align: center;
+  }
+}
+
+/* ---------- 자주검사 목록 ---------- */
+.sis-table {
+  flex: 1;
+}
+
+.sis-table__wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+.sis-table__grid {
+  td.sis-table__row-handle {
+    width: 20px !important;
+    min-width: 20px !important;
+    padding: 0 !important;
+  }
+
+  .dx-data-row td.sis-table__stage-cell {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* 진행이력 머리글 — 시안 7380:116474 처럼 `진행이력` 과 초물 · 중물 · 종물 사이에 가로선,
+     초물 왼쪽에 세로선. 공통 머리글 규칙이 두 칸의 선을 지워 한 칸처럼 보였다 (검수3 #117) */
+  /* 공통 머리글이 `border-bottom: none !important` 라 같이 !important.
+     높이 — 시안의 머리글은 두 줄이 28 + 28 = 56 이다 (윗줄 32 ~ 60 · 아랫줄 60 ~ 88, 줄마다
+     아래 선 포함). 공통 규칙은 칸 27 + 머리글 영역 아래 선 1 이라 줄이 둘이면 27 + 27 + 1 = 55
+     가 되어 목록이 1px 위에서 시작했다 — 윗줄을 아래 선까지 28 로 맞춘다 (검수4 #67) */
+  .dx-header-row td.sis-table__stage-band {
+    height: 28px !important;
+    border-bottom: 1px solid #a4a7a9 !important;
+  }
+
+  .dx-header-row:last-child td.sis-table__stage-cell:first-child {
+    border-left: 1px solid #a4a7a9;
+  }
+
+  /* 진행이력 묶음 때문에 머리글이 두 줄이라 순번 ~ 규격 · 최종판정 ~ 등록일자 칸은
+     두 줄 높이다. DevExtreme 기본 `vertical-align: top` 이 남아 글자가 위에 붙었다
+     (하산 2026-11-11) — 가운데로. [1706] 자주검사 목록과 같은 규칙 */
+  .dx-header-row > td {
+    vertical-align: middle !important;
+  }
+
+  /* 필터 아이콘 칸(20)이 글자 줄(16.2)보다 커서 가운데로 맞춰도 글자가 2px 위에
+     있었다 — 글자 줄에 맞춘다 ([1706] 자주검사 목록과 같은 규칙) */
+  .dx-header-row .dx-column-indicators {
+    height: 16px;
+    line-height: 16px;
+  }
+}
+
+.sis-table__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 8px;
+}
+
+/* OK / NG — 시안 Component (7380:116101 · 116102) */
+.sis-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: normal;
+  border-radius: 100px;
+
+  &--ok {
+    color: #10c469;
+    background: #cdf1df;
+  }
+
+  &--ng {
+    color: #ff5b5b;
+    background: #f4d5d9;
+  }
+
+  &--other {
+    color: #666;
+    background: #f0f0f0;
+  }
+}

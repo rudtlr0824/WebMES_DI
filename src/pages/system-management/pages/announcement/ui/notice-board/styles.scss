@@ -1,0 +1,23 @@
+/* 공지사항 목록 — 그리드 모양은 공통(overrides.scss)을 그대로 쓴다.
+   시안 [1800] 게시판 4790:40032 */
+.notice-grid {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .notice__table-wrapper {
+    height: 100%;
+    width: 100%;
+
+    .notice__table-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    /* 그리드가 패널 아래까지 채운다 — 행이 적어도 본문이 끝까지 이어진다 */
+    .notice__table {
+      height: 100%;
+    }
+  }
+}

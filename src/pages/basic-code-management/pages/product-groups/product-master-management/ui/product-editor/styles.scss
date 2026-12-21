@@ -1,0 +1,387 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.product-editor {
+  /* VER.3: 카드 배경/테두리/라운드/헤더는 전역 .panel 프리미티브가 담당 */
+  width: 100%;
+  height: 100%;
+
+  /* VER.3 D-4: 폼 필드 상태 (노랑=수정됨, 빨강=필수값 누락) — 공통 믹스인 */
+  @include form-field-states;
+
+  .product-editor__wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* 헤더 아래 `품번 / 품명` 한 줄 — 시안 `Lable/Default` 28 (4867:41925): VER.4 #434A4F · 왼쪽 8 ·
+     Body-12-R #EAEBEB. 시안의 이 줄에는 아래 선이 없다 — 바로 아래 `이미지` 줄의 위 선이 그 자리다 */
+  .product-editor__title-desc {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--form-title-row-text);
+    background: var(--form-label-bg);
+  }
+
+  .product-editor__header-btns {
+    display: flex;
+    column-gap: 8px;
+
+    /* 품목 목록 `.table__button` bilan bir xil: shared `custom-button` padding 10px → 6px */
+    .custom-button {
+      padding: 5px !important;
+      height: 36px;
+      box-sizing: border-box;
+    }
+  }
+
+  /* VER.3 [1100] 4867:41921 — 상세정보 아래 표는 패널 가장자리까지 붙는다 (여백 없음) */
+  .product-editor__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  .product-editor__section {
+    .product-editor__section-content--detail {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    &:has(.product-editor__section-content--detail) {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+    }
+  }
+
+  /* 표 — 칸 하나 = 라벨 120 + 값. 한 줄에 세 칸, 줄 36.
+     선은 시안 그대로(안쪽 선): 라벨 위·왼쪽·오른쪽, 값은 위만 (4867:41970 · 4867:41971).
+     시안의 표 바깥 선(첫 라벨 왼쪽 · 끝 값 오른쪽 · 비고 아래)은 우리 패널 테두리가 낸다 —
+     칸에도 그으면 패널 테두리와 겹쳐 2px 가 된다 (2026-10-13 측정). 그래서 줄 첫 라벨은 왼쪽 선 없이
+     119 (패널 선 1 + 119 = 시안 120), 값은 오른쪽 선이 없다.
+     라벨: VER.4 폼 라벨 (#434A4F · 선 #A4A7A9), Body-14-R 흰 글자 가운데.
+     값: #FCFCFC, 여백 4/8 (위는 선 1 + 3), 안의 입력칸 28.
+     필수 * 는 남긴다 (화면 결정과 같게, [1004] 2026-10-12) */
+  .product-editor__detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+
+    > * {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      column-gap: 0;
+      row-gap: 0;
+      min-width: 0;
+      height: 36px;
+    }
+
+    > * > :first-child {
+      display: flex;
+      flex: 0 0 120px;
+      align-items: center;
+      justify-content: center;
+      column-gap: 2px;
+      width: 120px;
+      min-width: 120px;
+      max-width: none;
+      margin: 0;
+      padding: 3px 8px 4px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--form-label-text);
+      white-space: nowrap;
+      background: var(--form-label-bg);
+      border-top: 1px solid var(--form-label-line);
+      border-right: 1px solid var(--form-label-line);
+      border-left: 1px solid var(--form-label-line);
+
+      .required {
+        color: #0075ff;
+      }
+    }
+
+    > :nth-child(3n + 1) > :first-child {
+      flex-basis: 119px;
+      width: 119px;
+      min-width: 119px;
+      border-left: none;
+    }
+
+    > * > :last-child {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      min-width: 0;
+      padding: 3px 8px 4px;
+      background: var(--color-bc-light-secondary);
+      border-top: 1px solid var(--color-line-primary);
+
+      > * {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    /* 입력칸 — 공용 Component 3 (28 · r4) 를 그대로 쓰고 높이만 표 칸에 맞춘다 */
+    .custom-input {
+      height: 28px;
+      box-sizing: border-box;
+
+      /* 편집 모드: 물품코드 읽기 전용 — 시안 잠금 칸 바탕 #EBEDEF */
+      &.product-editor__input--readonly {
+        background-color: #ebedef;
+        color: #666666;
+        cursor: default;
+
+        &:focus {
+          border-color: var(--color-line-primary);
+          box-shadow: none;
+        }
+      }
+    }
+
+    .custom__select {
+      row-gap: 0;
+    }
+
+    .custom__select-dropdown,
+    .custom__select-dropdown .dx-texteditor-input,
+    .dx-texteditor {
+      height: 28px !important;
+      min-height: 28px !important;
+    }
+
+    .app-datepicker__wrapper {
+      width: 100%;
+    }
+
+    .app-datepicker__box {
+      width: 100% !important;
+      height: 28px !important;
+      min-height: 28px !important;
+    }
+
+    .app-datepicker .dx-texteditor-input {
+      height: 26px !important;
+      min-height: 26px !important;
+    }
+  }
+
+  /* 비고 — 시안 textarea 행 (4867:42057 · 6227:69263 과 같은 틀): 라벨 120 (네 변 선) + 값 #FCFCFC 여백 4/8,
+     입력칸은 칸을 가득 채운다 (흰 바탕 · 1px #D6D6D6 · r4 · 여백 4/8 → 선 포함 3/7).
+     남은 높이를 모두 쓰고, 화면이 낮으면 입력칸 6줄 높이까지만 줄어든다 */
+  .product-editor__remarks {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    /* 왼쪽·오른쪽·아래 바깥 선은 패널 테두리 (위 표 주석 참고) */
+    border-top: 1px solid var(--color-line-primary);
+  }
+
+  .product-editor__remarks-label {
+    display: flex;
+    flex: 0 0 119px;
+    align-items: center;
+    justify-content: center;
+    width: 119px;
+    margin: 0;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--form-label-text);
+    white-space: nowrap;
+    background: var(--form-label-bg);
+    /* 줄의 위 선(#D6D6D6)은 줄에 있다 — 라벨 몫만 1 올려 #A4A7A9 로 덮는다 */
+    margin-top: -1px;
+    border-top: 1px solid var(--form-label-line);
+    border-right: 1px solid var(--form-label-line);
+  }
+
+  .product-editor__remarks-input {
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-width: 0;
+    width: auto;
+    /* 줄의 위·아래 선(1)이 칸 바깥에 있어 여백은 3 — 시안 선 안쪽 4 와 같은 자리 */
+    margin: 3px 8px;
+    padding: 3px 7px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #414956;
+    border-radius: 4px;
+    border: 1px solid var(--color-line-primary);
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    box-sizing: border-box;
+
+    &.custom-input__shadow {
+      box-shadow: none;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #0075ff;
+      box-shadow: 0 0 0 2px rgba(0, 117, 255, 0.1);
+    }
+
+    &::placeholder {
+      color: #b4b5b9;
+    }
+  }
+
+  /* 값 칸 바탕은 줄 전체 — 입력칸 둘레 여백까지 #FCFCFC */
+  .product-editor__remarks:has(.product-editor__remarks-input) {
+    background: var(--color-bc-light-secondary);
+  }
+
+  /* 표 맨 위 두 줄 (4867:41926 · 4867:41932) — 칸 모양은 아래 표와 같다.
+     `이미지` 는 한 줄 전체, `사용여부` 는 둘째·셋째 칸을 합친다 (349.33 + 698.67) */
+  .product-editor__detail-grid--head {
+    .product-editor__cell--full {
+      grid-column: 1 / -1;
+    }
+
+    .product-editor__cell--wide {
+      grid-column: span 2;
+    }
+
+    /* 칸을 합친 줄이라 3n+1 규칙이 어긋난다 — `품질검사대상` 도 줄 첫 라벨 (119 · 왼쪽 선 없음),
+       `사용여부` 는 둘째 칸 라벨이라 기본 규칙 (120 · 왼쪽 선) */
+    > :nth-child(2) > :first-child {
+      flex-basis: 119px;
+      width: 119px;
+      min-width: 119px;
+      border-left: none;
+    }
+  }
+
+  /* 이미지 칸 — 글자 칸(Component 3, 남은 폭) 8 [이미지 등록 4 삭제 4 미리보기] (4867:41930) */
+  .product-editor__image-cell {
+    column-gap: 8px;
+
+    > .product-editor__image-actions {
+      display: flex;
+      flex: none;
+      column-gap: 4px;
+      width: auto;
+    }
+  }
+
+  /* 글자 칸 — Component 3 (4777:98365): 28 · 흰 바탕 · 1px #D6D6D6 · r4 · 안쪽 4/8 (선 포함 3/7) · 14 #111.
+     공용 Input 의 .custom-input 규칙은 .customer-input__wrapper 안에서만 걸려 여기서 직접 그린다 */
+  .product-editor__image-name {
+    height: 28px;
+    padding: 3px 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #111;
+    background: #fff;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+    outline: none;
+    box-sizing: border-box;
+    cursor: default;
+  }
+
+  /* 버튼 — 24 · 안쪽 4/12 · r4 · Body-12-R.
+     쓸 수 있을 때: 흰 바탕 + 1px #E2E8F0 (`이미지 등록`). 쓸 수 없을 때: #EBEDEF, 선 없음
+     (이미지가 없을 때의 `삭제` · `미리보기`). 선이 없는 쪽도 같은 크기가 되도록 바탕색 선을
+     둔다 (안쪽 3/11 + 선 1).
+     시안 글자색은 두 경우 모두 #B4B5B9 라 쓸 수 있는 버튼도 비활성처럼 보였다 (10-15) —
+     쓸 수 있을 때는 #414956 ([1500] 업로드·삭제와 같은 색), 마우스를 올리면 선 #D6D6D6 ·
+     바탕 #F5F5F5. 공지사항 첨부파일 버튼과 같은 규칙 */
+  .product-editor__image-btn {
+    height: 24px;
+    padding: 3px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #414956;
+    white-space: nowrap;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #f5f5f5;
+      border-color: #d6d6d6;
+    }
+
+    &:disabled {
+      color: #b4b5b9;
+      background: #ebedef;
+      border-color: #ebedef;
+      cursor: default;
+    }
+  }
+
+  /* 라디오 칸 — 묶음 사이 20, 동그라미와 글자 사이 9 (4867:41937) */
+  .product-editor__radio-cell {
+    column-gap: 20px;
+
+    > .product-editor__radio {
+      flex: none;
+      width: auto;
+    }
+  }
+
+  /* 라디오 — 18 · 시안 Radio Button (켜짐: 흰 바탕 1px #0075FF + 가운데 10 #0075FF,
+     꺼짐: 흰 바탕 1px #E2E8F0). 그림은 Figma 에서 내려받은 그대로 (1631:30257 · 1631:30253).
+     글자 Body-14-R #414956 */
+  .product-editor__radio {
+    display: flex;
+    align-items: center;
+    column-gap: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #414956;
+    cursor: pointer;
+
+    input[type="radio"] {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      appearance: none;
+      background: url("@/shared/assets/images/icons/radio-off-18.svg") no-repeat center / 18px 18px;
+      cursor: pointer;
+
+      &:checked {
+        background-image: url("@/shared/assets/images/icons/radio-on-18.svg");
+      }
+    }
+  }
+
+  /* 선택칸은 모두 위 표(.product-editor__detail-grid) 안에 있다 — 예전의 "표 밖" 세로 배치
+     규칙은 같은 세기로 뒤에 와서 표 칸을 세로로 되돌려 지웠다 (2026-10-13) */
+}
+

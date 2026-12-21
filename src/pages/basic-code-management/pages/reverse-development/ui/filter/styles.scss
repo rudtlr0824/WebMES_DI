@@ -1,0 +1,133 @@
+/**
+ * VER.3 조회 조건 — 공용 리본(FilterGroup) 안에 들어가므로 바깥 테두리·여백은
+ * 리본이 책임진다. 예전에는 이 화면만 자체 필터 바를 그려서 SelectBox/TextBox
+ * 기본 스타일을 여기서 통째로 덮어썼고, 그 결과 다른 메뉴와 미묘하게 달랐다.
+ * 이제 공용 Select/Input 을 쓰므로 여기엔 배치와 폭만 남는다 (BOM등록과 동일).
+ */
+.reverse-development-filter {
+  /* 조건 여섯 개를 두 줄로 — 리본 시안처럼 28 + 8 + 28 (리본 높이 88 그대로).
+     한 줄이면 1610px 보다 좁은 창에서 조건이 오른쪽 인쇄 버튼 밑으로 들어가
+     검색 버튼이 가려졌다 (10-06). 윗줄 구분 · 품목 · 품명 · 규격,
+     아랫줄 기준수량 · 전개 방식 — [라벨 | 칸] 열을 맞춰 아랫줄 칸이 윗줄
+     칸과 같은 자리에서 시작한다 */
+  display: grid;
+  grid-template-columns: repeat(4, max-content max-content);
+  align-items: center;
+  justify-items: start;
+  /* 시안 [1620] 6564:66691 — 라벨 → 칸 8, 칸 → 다음 라벨 8, 줄 간격 8 */
+  column-gap: 8px;
+  row-gap: 8px;
+
+  .reverse-development-filter__field {
+    display: contents;
+  }
+
+  /* 리본 라벨 — 시안 Body-12-R #FFF (예전 14px 은 v2 값, 2026-10-06) */
+  .reverse-development-filter__label {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .reverse-development-filter__field:first-child
+    .reverse-development-filter__label {
+    min-width: 45px;
+  }
+
+  /* 높이·바탕·테두리는 리본 공통 규칙(filter.scss, 28 · 흰 바탕)이 정한다 —
+     여기엔 폭만 둔다 */
+  .reverse-development-filter__select {
+    width: 190px;
+  }
+
+  /* 품명 / 규격 — 고른 품목을 그대로 보여 주는 읽기 전용 칸 */
+  .reverse-development-filter__text {
+    width: 150px;
+  }
+
+  .reverse-development-filter__qty {
+    width: 100px;
+  }
+
+  /* 검색 — 윗줄 품목 칸과 같은 190 */
+  .reverse-development-filter__search {
+    width: 190px;
+  }
+
+  .reverse-development-filter__method {
+    position: relative;
+  }
+
+  /* 체크박스 두 묶음을 담은 전용 드롭다운 — 공용 Select 로는 표현할 수 없어
+     직접 그리되, 높이·배경·테두리는 옆의 공용 컨트롤과 맞춘다 */
+  .reverse-development-filter__method-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 8px;
+    width: 170px;
+    /* 옆 칸과 같은 리본 칸 — 28 · 흰 바탕 · 1px #D6D6D6 · r4 · Body-12-M #111 */
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #111;
+    cursor: pointer;
+    outline: none;
+
+    &:focus,
+    &:focus-visible,
+    &:active {
+      border: 1px solid #0075ff;
+      box-shadow: 0 0 0 4px #0075ff1a;
+    }
+  }
+
+  .reverse-development-filter__method-arrow {
+    flex-shrink: 0;
+    color: #b4b5b9;
+  }
+
+  .reverse-development-filter__method-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    width: 170px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(17, 17, 17, 0.08);
+
+    label {
+      display: flex;
+      align-items: center;
+      column-gap: 6px;
+      font-size: 12px;
+      color: #666;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* 짝에서 밀려난 쪽 — 시안(2026-08-19)에서 흐리게 그려져 있다 */
+    .reverse-development-filter__method-item--off {
+      color: #b4b5b9;
+    }
+
+    input {
+      margin: 0;
+      accent-color: #0075ff;
+    }
+  }
+}

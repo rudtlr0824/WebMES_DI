@@ -1,0 +1,164 @@
+/* VER.3 공통 입력 팝업 — 시안 402×204, 16px 여백 안 370 표,
+   라벨 120 / 입력 250, 행 42, 하단 버튼 127×36.
+
+   높이 계산 (시안 6547:67513):
+     36 머리글 + 16 + 84 표 + 16 + 36 버튼 + 16 = 204
+
+   2026-09-07: 시안과 어긋난 곳을 맞췄다. [1603] 출고 팝업이 "옛날 그대로"
+   라는 지적을 받아 프레임(6547:67513 · 본문 6547:67524)을 다시 읽었고,
+   [1600] 입고(6227:67970)도 같은 모양이라 공용 쪽을 고친다.
+     행 36 > 42 · 라벨 단색 > 그라데이션 · 라벨색 #111 > #414956
+     입력칸 배경 #FCFCFC · 안쪽 컨트롤에 테두리/라운드 4/그림자
+     값 글자 가운데 정렬, 12px Medium
+   파란 확인 버튼은 시안에도 파랑이라 그대로 둔다.
+
+   2026-09-07 두 번째: 여백이 남아 있었다. 표 바깥 여백이 8 이라 시안(16)보다
+   좁았고, 푸터에 아래 여백이 없어 버튼이 팝업 바닥에 붙어 있었다
+   (시안은 버튼 아래로 16 이 더 있다). */
+.form-popup {
+  /* 화면보다 길어지면(최대 높이 = 화면 − 48, 유진선 2026-10-13) 제목줄은 두고 본문만 스크롤한다.
+     DevExtreme 는 최대 높이가 calc() 문자열이면 본문 최대 높이를 계산하지 못해(`max-height: none`)
+     본문이 상자 밖으로 넘쳐 아래 버튼이 잘렸다 — 세로 flex 로 본문이 남은 높이만 갖게 한다 */
+  &__wrapper .dx-overlay-content {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  &__wrapper .dx-popup-title {
+    flex: none;
+  }
+
+  &__wrapper .dx-popup-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* 제목줄 — DevExtreme 기본 제목(49px, 흰 바탕)이 그대로 나와 시안과 달랐다.
+     시안 6547:67516: 높이 36, 배경 #F0F0F0, 아래 구분선, 좌우 16,
+     제목은 왼쪽에 14px Medium, 닫기는 오른쪽 16px (2026-09-07 지적) */
+  &__wrapper .dx-popup-title {
+    height: 36px;
+    min-height: 36px;
+    padding: 4px 16px;
+    background: var(--color-bc-light-primary);
+    border-bottom: 1px solid var(--color-line-primary);
+  }
+
+  &__wrapper .dx-popup-title .dx-toolbar-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #111;
+  }
+
+  /* 닫기 — 시안(6547:67522)은 아이콘이 16px 이다. 버튼 상자까지 16 으로
+     조이면 아이콘이 잘려 `>` 처럼 보여서, 상자는 그대로 두고 아이콘만 맞춘다 */
+  &__wrapper .dx-popup-title .dx-closebutton {
+    margin: 0;
+
+    .dx-button-content {
+      padding: 0;
+    }
+
+    .dx-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+      line-height: 16px;
+      color: #b4b5b9;
+    }
+  }
+
+  &__table {
+    display: flex;
+    flex-direction: column;
+    /* 시안 6547:67524 — 402 안에서 좌우 16 을 빼 370 (표 아래 여백은 푸터가 낸다) */
+    margin: 16px 16px 0;
+    border: 1px solid var(--color-line-primary);
+    border-bottom: none;
+  }
+
+  &__row {
+    display: flex;
+    align-items: stretch;
+    height: 42px;
+    border-bottom: 1px solid var(--color-line-primary);
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 120px;
+    width: 120px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 135%;
+    color: #414956;
+    /* 시안 6547:67526 — 그리드 머리글과 같은 세로 그라데이션 */
+    background: linear-gradient(180deg, #f5f5f5 0%, #e6e6e6 100%);
+    border-right: 1px solid var(--color-line-primary);
+  }
+
+  /* 행이 42px 이라 안쪽 입력 컨트롤을 28px 로 맞춘다 (위아래 패딩 7px).
+     칸 배경은 #FCFCFC, 그 안의 컨트롤만 흰색이다 (시안 6547:67527) */
+  &__field {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 8px;
+    background: var(--color-bc-light-secondary);
+
+    > * {
+      width: 100%;
+      height: 28px;
+    }
+
+    input,
+    .dx-texteditor,
+    .dx-texteditor-container,
+    .dx-texteditor-input {
+      height: 28px !important;
+      min-height: 28px !important;
+    }
+
+    /* 컨트롤 — 흰 바탕에 테두리 1/라운드 4, 아주 옅은 그림자
+       (시안 I6547:67527;4777:100406) */
+    .dx-texteditor {
+      background: #fff !important;
+      border: 1px solid var(--color-line-primary) !important;
+      border-radius: 4px !important;
+      box-shadow:
+        0 1px 2px 0 rgba(16, 24, 40, 0.04),
+        0 1px 2px 0 rgba(16, 24, 40, 0.04);
+    }
+
+    /* 값은 가운데, 12px Medium (시안 I6547:67527;4777:100406;4777:98395) */
+    .dx-texteditor-input {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: center;
+      color: #111;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: center;
+    column-gap: 12px;
+    /* 위 16 은 표와의 간격, 아래 16 은 팝업 바닥과의 간격 —
+       아래를 0 으로 두어 버튼이 바닥에 붙어 있었다 (시안 6547:67531) */
+    padding: 16px 0;
+
+    .custom-button {
+      width: 127px;
+      min-width: 127px;
+      height: 36px;
+    }
+  }
+}

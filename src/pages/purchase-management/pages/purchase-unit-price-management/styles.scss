@@ -1,0 +1,39 @@
+/* 두 패널을 ResizableLayout 하나로 감싸므로 스플리터가 크기를 담당한다 */
+.unit-price-management {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  .resizable-layout__pane > .unit-price-material-list,
+  .resizable-layout__pane > .unit-price-history {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* 조건 영역 — 시안대로 같은 모양의 두 줄 (품목구분 / 검색) */
+.unit-price__filter-col {
+  display: flex;
+  flex-direction: column;
+  /* 시안 6425:90962: 칸 y92 · y128 — 28 + 8 + 28 = 64 (다른 화면의 두 줄 리본과 같음).
+     예전에는 검색 버튼 60 에 맞춰 4 였다 (y94 · y126) */
+  row-gap: 8px;
+}
+
+.unit-price__filter-field {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+/* 시안 치수 — 라벨 45, 입력칸 270. 라벨 폭을 고정해야 두 줄이 같은 x 에서 시작한다 */
+.unit-price-page .filter__label {
+  width: 45px;
+}
+
+.unit-price__category,
+.unit-price-page .filter__search {
+  width: 270px;
+}

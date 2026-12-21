@@ -1,0 +1,60 @@
+@use "@/shared/assets/styles/grid-cell-states" as cell;
+
+.layout > main.container.planned-production {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.planned-production {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  row-gap: 20px;
+  // Contain oversized content
+  position: relative;
+  // layout + paint only: `size` breaks flex descendants filling the viewport
+  contain: layout paint;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #666;
+  }
+
+  &__btns {
+    display: flex;
+    column-gap: 8px;
+  }
+
+  &__btn {
+    width: 76px;
+    padding: 6px;
+  }
+
+  /* 목록 패널이 남은 높이를 모두 쓴다 (VER.3 — 패널이 화면 아래까지, [1201] 과 같음).
+     빈 칸의 열 구분선은 overrides.scss 의 freespace 규칙이 지운다 */
+  > .panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+}
+
+/* 작업지시 목록 — 고친 칸 노랑 · 편집 중 파랑 (VER.3 D-4 공통 셀 상태) */
+.planned-production__grid {
+  @include cell.grid-cell-states;
+}

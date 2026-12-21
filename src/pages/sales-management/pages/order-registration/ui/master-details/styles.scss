@@ -1,0 +1,41 @@
+.master-details {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  /* 상세 정보 패널 — VER.3 패널(헤더 32 + 표 폼, 여백 없음). 물품 내역은
+     아래 별도 패널. 예전에는 여백 16 · 간격 16 의 카드였다 (D3) */
+  &__panel {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 헤더 오른쪽 취소 — 공지사항 상세의 취소와 같은 24px 버튼 */
+  &__cancel-btn {
+    height: 24px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  /* 수주 정보 · 매출처 정보를 폼 하나가 함께 굴린다 (2026-10-05 요청
+     "폼 스크롤 2개 → 1개"). 영역마다 따로 굴리던 때는 영역이 낮아 입력 칸이
+     반쯤 가려졌고, 그 칸의 달력을 열면 영역이 굴러가며 달력이 바로 닫혔다. */
+  .order-registration-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* 전역 smooth 스크롤이면 입력 칸에 포커스가 갈 때 브라우저가 칸을 보이게
+       천천히 굴리고, 그 사이에 열린 달력이 '부모 스크롤' 로 닫힌다 */
+    scroll-behavior: auto;
+  }
+
+  .order-registry__datagrid {
+    width: 100%;
+    min-height: 0;
+  }
+}

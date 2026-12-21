@@ -1,0 +1,135 @@
+/* 게시판 작성·수정 폼 (공지사항 · 개발요청) — 시안 [1000] 공지사항 수정 (7095:73109).
+   표 모양은 공통 `.board-detail` 을 쓰고, 입력칸 · 첨부파일 버튼 · 에디터만 여기서 맞춘다 */
+.board-form {
+  /* 제목 · 첨부파일 입력칸 — 28 · 흰 바탕 · 1px #D6D6D6 · 모서리 4 · 안쪽 4 8 · Medium 12 #111 */
+  .board-form__input {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* 첨부파일 — 입력칸 오른쪽에 8 띄워 `업로드` · `삭제` (사이 4) */
+  .board-form__file {
+    gap: 8px;
+
+    .board-form__input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+
+  .board-form__file-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  /* 작은 버튼 — [1100] 품목 이미지 버튼과 같은 시안 부품.
+     시안 글자색은 쓸 수 있을 때도 #B4B5B9 라 눌러도 되는 버튼이 비활성처럼 보였다 (10-15).
+     쓸 수 있을 때: 흰 바탕 + 1px #E2E8F0 + 글자 #414956 ([1500] 업로드·삭제와 같은 색),
+     마우스를 올리면 선 #D6D6D6 · 바탕 #F5F5F5. 쓸 수 없을 때: 시안 그대로 #EBEDEF + #B4B5B9 */
+  .board-form__file-btn {
+    height: 24px;
+    padding: 3px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #414956;
+    white-space: nowrap;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #f5f5f5;
+      border-color: #d6d6d6;
+    }
+
+    &:disabled {
+      color: #b4b5b9;
+      background: #ebedef;
+      border-color: #ebedef;
+      cursor: default;
+    }
+  }
+
+  /* 내용 — 에디터가 값 칸을 꽉 채운다. 메뉴줄 44 · #F0F0F0 · 아래 선 #D6D6D6 ·
+     안쪽 8 24 · 사이 8, 본문 안쪽 16 16 0 · Regular 14 #111 */
+  .board-form__content {
+    padding: 0;
+    overflow: hidden;
+
+    .rich-text-editor.dx-htmleditor {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .dx-htmleditor-toolbar-wrapper {
+      flex: 0 0 auto;
+      padding: 0;
+      background: #f0f0f0;
+      border-bottom: 1px solid var(--color-line-primary) !important;
+    }
+
+    /* 위 7 + 단추 28 + 아래 7 + 밑줄 1 = 44 — 시안처럼 줄 선을 포함해 44 이고 본문이 y+44 에서 시작 */
+    .dx-htmleditor-toolbar {
+      padding: 7px 24px;
+      background: transparent;
+
+      /* 시안 메뉴 단추는 28 (묶음 폭 178 / 6 ≈ 29.7). DevExtreme 기본 36 + 오른쪽 5 로는
+         한 줄에 다 들어가지 않아 두 줄(89)로 접혔다 */
+      .dx-toolbar-items-container {
+        height: 28px;
+      }
+
+      .dx-toolbar-item {
+        padding: 0 2px 0 0;
+      }
+
+      .dx-button {
+        min-width: 28px;
+        height: 28px;
+      }
+
+      .dx-button .dx-button-content {
+        padding: 4px;
+      }
+
+      /* `Normal text` 드롭다운 — 시안 109 × 28 */
+      .dx-header-format.dx-selectbox {
+        width: 109px !important;
+        height: 28px;
+        min-height: 28px;
+
+        .dx-texteditor-input {
+          height: 26px;
+          min-height: 26px;
+          padding: 0 0 0 8px;
+        }
+
+        /* 화살표 단추 기본 34 로는 `Normal text`(73) 가 109 안에서 잘렸다 */
+        .dx-dropdowneditor-button {
+          width: 24px;
+          min-width: 24px;
+        }
+      }
+    }
+
+    .dx-htmleditor-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 16px 16px 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: #111;
+    }
+  }
+}

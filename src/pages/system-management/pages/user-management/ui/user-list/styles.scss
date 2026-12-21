@@ -1,0 +1,261 @@
+.user-list__wrapper {
+  /* VER.3: 카드 배경/테두리/라운드/헤더는 전역 .panel 프리미티브가 담당 */
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+
+  .user-list {
+    &__info {
+      display: flex;
+      flex-direction: column;
+      row-gap: 2px;
+
+      .panel__count {
+        display: flex;
+        column-gap: 2px;
+      }
+    }
+
+  }
+
+  /* 시안(6227:69064): 행이 패널 안쪽 가장자리부터 바로 시작한다 (예전 여백 16) */
+  .user-list__treeview-wrapper {
+    height: 100%;
+    padding: 0;
+    /* 스크롤은 TreeView 가 직접 한다 (height 100% + 안쪽 dx-scrollable).
+       여기서 `overflow-y: scroll` 을 주면 굴릴 내용이 없어도 빈 스크롤 길이
+       하나가 더 그려져 스크롤바가 두 개로 보였다 (2026-10-28) */
+    overflow: hidden;
+  }
+
+  .user-list__treeview {
+    .dx-treeview-node,
+    .dx-treeview-item,
+    .dx-treeview-item-content {
+      overflow: visible;
+    }
+
+    .dx-treeview-node:has(.tree-item--menu-open) {
+      z-index: 20;
+    }
+
+    .tree-item {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      /* 점 세 개 상자(24)가 행 오른쪽에서 20 (시안 6227:69076 x 560 / 604) */
+      padding-right: 20px;
+
+      &--menu-open {
+        z-index: 30;
+      }
+
+      /* 아이콘과 이름 사이 4 · 이름 Body-14-R #111 (그룹은 아래에서 Medium) */
+      .tree-item__left {
+        display: flex;
+        align-items: center;
+        column-gap: 4px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #111;
+
+        svg {
+          flex: none;
+        }
+      }
+
+      .tree-item__menu-wrapper {
+        position: relative;
+        display: inline-flex;
+      }
+
+      .tree-item__actions {
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        background: url("@/shared/assets/images/icons/more-dots.svg") no-repeat center / 2px 10px;
+        cursor: pointer;
+      }
+    }
+
+    /* 그룹 이름 — 시안 Body-14-M #111 (6227:69074). 아래 유저가 없는 그룹도 그룹이다 */
+    .tree-item--folder .tree-item__left {
+      font-weight: 500;
+    }
+
+    /* 최상위 그룹 사이 8 (시안 6227:69149 y 168 = 펼친 묶음 160 + 8) */
+    .dx-treeview-root-node + .dx-treeview-root-node {
+      margin-top: 8px;
+    }
+  }
+
+  .user-list__floating-menu {
+    position: fixed;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    min-width: 74px;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+    background-color: #fff;
+    box-shadow: 0 8px 18px rgb(15 23 42 / 16%);
+
+    button {
+      height: 28px;
+      padding: 0 10px;
+      border: 0;
+      border-bottom: 1px solid var(--color-line-primary);
+      background-color: #fff;
+      color: #111;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:hover {
+        background-color: #f1f7ff;
+      }
+    }
+  }
+
+  .dx-treeview-item-without-checkbox.dx-state-focused > .dx-treeview-item {
+    color: black;
+    background-color: transparent;
+  }
+
+  .dx-treeview-node-is-leaf.dx-state-focused > .dx-treeview-item {
+    background-color: transparent;
+  }
+
+  /* 유저 행 색 — 시안은 행 전체(들여쓰기 20 포함)를 칠한다: 짝수 행 #F1F4F9,
+     고른 행 #97C5E4 (6227:69098 · 69132). 그래서 행(li)에 칠한다 */
+  .dx-treeview-node-is-leaf:nth-child(even) {
+    background-color: #f1f4f9;
+  }
+
+  .dx-treeview-node-is-leaf.dx-state-focused,
+  .dx-treeview-node-is-leaf.dx-state-selected {
+    background-color: var(--color-status-select);
+  }
+
+  /* 고른 항목은 포커스가 폼으로 옮겨 가도 계속 칠해 둔다 — 포커스에만
+     색을 주면 저장 직후(포커스는 폼에 있다) 방금 추가한 항목이 어디인지
+     표시가 없었다 (10-06). 그룹도 같은 색, 그리드 선택 행과 같은 값 */
+  .dx-treeview-node.dx-state-selected > .dx-treeview-item {
+    color: black;
+    background-color: var(--color-status-select);
+  }
+
+  .dx-treeview-node-is-leaf.dx-state-selected > .dx-treeview-item {
+    background-color: transparent;
+  }
+
+  /* 행 32 · 안쪽 왼쪽 8 (시안 `Lable` px 8) */
+  .dx-item.dx-treeview-item {
+    height: 32px;
+    padding: 0 0 0 8px;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .dx-treeview-toggle-item-visibility {
+    width: 24px;
+    min-width: 24px;
+    height: 32px;
+    cursor: pointer;
+  }
+
+  /* 펼침 화살표 — 시안 `Icon/Triangle/up` 24 상자 안의 16 삼각형 #414956.
+     펼친 그룹 ▼, 접힌 그룹 ▲ (같은 그림을 180° 돌린 것, 6227:69072 · 69152) */
+  .dx-icon.dx-icon-chevrondown.dx-treeview-custom-expand-icon,
+  .dx-icon.dx-icon-chevrondown.dx-treeview-custom-collapse-icon {
+    display: inline-flex;
+    flex: none;
+    width: 24px;
+    height: 32px;
+    font-size: 0;
+    background: url("@/shared/assets/images/icons/tree-triangle-16.svg") no-repeat center / 16px 16px;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .dx-icon.dx-icon-chevrondown.dx-treeview-custom-expand-icon {
+    transform: rotate(180deg);
+  }
+
+  .dx-treeview-expander-icon-stub {
+    width: 24px;
+    min-width: 24px;
+  }
+
+  /* 유저 행 — 시안 6227:69081: 행 안쪽 20 + 8 → 연결선 상자 24 → 20 → 파일 16 → 4 → 이름 */
+  .dx-treeview-node-is-leaf {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding-left: 20px;
+    color: #111;
+
+    .dx-item.dx-treeview-item {
+      width: 100%;
+      gap: 20px;
+    }
+
+    /* 연결선 — 24 상자 가운데 세로선, 가운데에서 오른쪽 끝까지 가로선 12 · 1px #E2E8F0 */
+    .dx-treeview-expander-icon-stub {
+      position: relative;
+      flex: none;
+      align-self: stretch;
+      width: 24px;
+      min-width: 24px;
+      height: auto;
+      background: none;
+
+      &::before,
+      &::after {
+        position: absolute;
+        content: "";
+        background-color: #e2e8f0;
+      }
+
+      &::before {
+        top: 0;
+        bottom: 0;
+        left: calc(50% - 0.5px);
+        width: 1px;
+      }
+
+      &::after {
+        top: calc(50% - 0.5px);
+        left: 12px;
+        width: 12px;
+        height: 1px;
+      }
+    }
+  }
+}
+
+/* 저장 직후 다시 고른 항목을 잠깐 강조한다 — 그리드의 grid-row-flash 와 같은
+   색 (`datagrid-row-flash.scss`) */
+@keyframes tree-item-flash {
+  from {
+    box-shadow: inset 0 0 0 100vmax rgba(0, 117, 255, 0.35);
+  }
+
+  to {
+    box-shadow: inset 0 0 0 100vmax rgba(0, 117, 255, 0);
+  }
+}
+
+.user-list__treeview .dx-treeview-item.tree-item--flash {
+  animation: tree-item-flash 1.6s ease-out;
+}

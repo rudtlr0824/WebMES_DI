@@ -1,0 +1,71 @@
+.custom-popup-wrapper {
+  .dx-overlay-content {
+    height: max-content;
+    border: none !important;
+    border-radius: 10px !important;
+
+    .dx-toolbar.dx-widget {
+      padding: 2px 12px;
+      border-bottom: none;
+    }
+
+    .dx-popup-content.dx-popup-content-scrollable {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      padding: 0 20px 16px 20px !important;
+    }
+
+    .popup__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 16px;
+
+      width: 100%;
+      .popup__text {
+        text-align: center;
+        margin-bottom: 12px;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 150%;
+        color: #1d2635;
+      }
+
+      .popup__single-btn {
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+        padding: 8px;
+      }
+
+      .popup__btns-wrapper {
+        display: flex;
+        column-gap: 16px;
+        width: 100%;
+      }
+
+      .popup__double-btn {
+        width: 50%;
+        padding: 8px;
+      }
+
+      .popup__icon-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 38px;
+        height: 38px;
+        background-color: #f9c85133;
+        border-radius: 100%;
+      }
+    }
+  }
+}
+
+.dx-overlay-content {
+  height: max-content;
+  border: none !important;
+  border-radius: 10px !important;
+}

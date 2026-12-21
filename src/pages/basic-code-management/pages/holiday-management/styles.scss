@@ -1,0 +1,18 @@
+.holiday-management-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+/* VER.3 D-2: 두 패널을 ResizableLayout 하나로 감싸므로 2열 그리드가 아니라
+   flex 컨테이너여야 한다(그리드였을 때 레이아웃 전체가 첫 열 37.8% 안으로 눌렸음).
+   패널 사이 간격은 스플리터가 대신한다. */
+.holiday-management-page {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}

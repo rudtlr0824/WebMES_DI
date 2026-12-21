@@ -1,0 +1,465 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.self-inspection-item-management-page.layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 왼쪽과 오른쪽 사이는 스플리터(8) 하나 — 시안 644 · 8 · 1052.
+   예전에는 여기 8 이 더해져 16 이었고 오른쪽이 1044 였다 */
+.self-inspection-item-management.page-wrapper {
+  flex: 1;
+  min-height: 0;
+  column-gap: 0;
+  align-items: stretch;
+}
+
+.self-inspection__left-rail {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+
+/* min-width: Page.tsx dagi WIP_LIST_MIN_PX bilan bir xil */
+.self-inspection__wip-size {
+  min-width: 440px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.self-inspection__wip-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--color-line-primary);
+  overflow: hidden;
+}
+
+.self-inspection__wip-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 행 아래 빈 칸(freespace)은 그리지 않는다 — 패널 크기가 바뀌면 예전 높이로 남아 행이 적어도
+   스크롤이 생긴다 */
+.self-inspection__wip-scroll .dx-freespace-row {
+  display: none !important;
+}
+
+.self-inspection__right {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 정성적/정량적 검사 — oq karta, yuqori toolbar, ichki jadval ramkasi.
+   선은 VER.4 헤더가 있는 패널과 같은 #A4A7A9 */
+.self-inspection__inspection-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--color-line-tertiary);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* 전체 N건 스트립 (Lable/Default 28px) */
+.self-inspection__inspection-countbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  /* 시안 6098:51210 은 28px — 아이콘 버튼이 24px 라 세로 여백은 두지 않는다 */
+  min-height: 28px;
+  padding: 0 8px;
+  /* VER.4 `전체 N건` 줄 — 공통 `.panel-tabs__count` 와 같은 #434A4F · 위아래 1px #D6D6D6
+     (이 줄은 PanelHeader 가 아니다). 선이 없어 탭 줄 · 머리글과 붙어 보였다
+     (하산 Design 11-04 PPT 2쪽 "chiziqlari yo'q") */
+  background: var(--color-main-primary);
+  border-top: 1px solid var(--color-line-primary);
+  border-bottom: 1px solid var(--color-line-primary);
+  flex-shrink: 0;
+
+  .panel__header-icon-btn:hover {
+    color: #fff;
+  }
+}
+
+.self-inspection__inspection-count {
+  margin: 0;
+  display: flex;
+  column-gap: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 135%;
+  color: #eaebeb;
+}
+
+.self-inspection__inspection-btn--primary.custom-button-primary {
+  background-color: #0075ff;
+  color: #ffffff;
+  border: none;
+}
+
+.self-inspection__inspection-btn.custom-button-secondary {
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+.self-inspection__inspection-btn.custom-button.disabled {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+}
+
+.self-inspection__inspection-btn:not(.disabled):hover {
+  opacity: 0.92;
+}
+
+.self-inspection__inspection-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Jadval qolgan vertikal joyni to‘ldiradi; scroll DataGrid ichida */
+.self-inspection__inspection-table-wrap {
+  flex: 1;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.self-inspection__inspection-table-wrap .self-inspection__inspection-grid {
+  flex: 1;
+  min-height: 0;
+}
+
+.self-inspection__inspection-scroll .dx-freespace-row,
+.self-inspection__inspection-table-wrap .dx-freespace-row {
+  display: none !important;
+}
+
+.self-inspection__inspection-table-wrap .dx-scrollable-content {
+  min-height: 0 !important;
+}
+
+/* PDF Viewer — balandlik: flex-basis = clamp(min px, vh, max px); qo‘shimcha min/max px */
+.self-inspection__pdf-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 324px;
+  min-height: 240px;
+  max-height: 324px;
+  border: 1px solid var(--color-line-tertiary);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* PDF Viewer 헤더 줄 — 시안 6098:50796 크기 (패널 위 선을 포함해 32: 줄 자체는 아래 선까지 31,
+   좌우 여백은 패널 선 1 + 7 = 8). 색은 VER.4 패널 헤더와 같다 (index.scss `.panel__header`,
+   유진선 2026-10-27 "헤더가 회색인 리스트도 모두") — 이 줄은 PanelHeader 가 아니라 따로 칠한다 */
+.self-inspection__pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 31px;
+  min-height: 31px;
+  padding: 0 7px;
+  background: linear-gradient(
+    180deg,
+    #7d8286 -21.95%,
+    #4c5358 89.02%,
+    #434a4f 100%
+  );
+  border-bottom: 1px solid var(--color-line-tertiary);
+  flex-shrink: 0;
+}
+
+.self-inspection__pdf-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 135%;
+  color: #fff;
+}
+
+.self-inspection__pdf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* 삭제/다운로드/인쇄 — 16 아이콘, 사이 8 (시안 6098:50801). 예전 24 칸이라 사이가 16 이었다 */
+.self-inspection__pdf-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  /* 어두운 헤더 위 — 리스트 머리 아이콘과 같은 #B4B5B9, 올리면 흰색 */
+  color: #b4b5b9;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    color: #fff;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: rgb(180 181 185 / 40%);
+  }
+}
+
+.self-inspection__pdf-input {
+  display: none;
+}
+
+/* 시안 6098:50808 — 본문은 #FCFCFC 한 면, 안쪽 상자 없이 문구만 가운데 */
+.self-inspection__pdf-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0;
+  background: var(--color-bc-light-secondary);
+}
+
+.self-inspection__pdf-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(1.5px);
+  border-radius: 6px;
+}
+
+.self-inspection__pdf-loading-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* 문구 — Headline 2 (16/400) #B4B5B9 밑줄 (예전: 둥근 회색 상자 안 16/500 #8B95A5) */
+.self-inspection__pdf-dropzone {
+  flex: 1;
+  width: 100%;
+  min-height: 180px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #b4b5b9;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: underline;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 24px;
+  font-family: inherit;
+}
+
+.self-inspection__pdf-dropzone:hover {
+  color: #8b95a5;
+}
+
+/* 파일이 있으면 본문을 가득 채운다 (시안 6098:50999) */
+.self-inspection__pdf-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border: none;
+  border-radius: 0;
+  background: #fafbfc;
+}
+
+/* 스플리터에 마우스를 올린 때부터 끄는 동안까지 PDF(iframe)는 마우스를 받지 않는다. iframe
+   위에서는 pointermove · pointerup 이 이 문서로 오지 않아, 빠르게 끌면 스플리터가 멈췄다
+   (#728 로 스플리터가 커서 밑에 오면서 드러났다).
+   누를 때 끄면 늦다 — 브라우저가 PDF 뷰어(다른 프로세스)에 반영하는 데 100ms 넘게 걸려 그
+   사이의 움직임은 PDF 가 가져갔다 (2026-12-03 테스트 서버에서 확인). 그래서 올린 때부터 끈다 */
+.self-inspection__left-rail:has(.splitter:hover)
+  ~ .self-inspection__right
+  .self-inspection__pdf-frame,
+.self-inspection__right--resizing .self-inspection__pdf-frame {
+  pointer-events: none;
+}
+
+/* 재공품 리스트 헤더는 공통 `PanelHeader` 를 쓴다 — 높이·타이포·구분자는
+   전역 `.panel__header` 가 담당하고, 여기서는 정렬만 맞춘다 */
+
+.self-inspection__wip-grid {
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+
+    /* VER.3: 선택 행 = Status/Select #97C5E4 (이전 회색 → 토큰) */
+    .dx-row.dx-selection > td {
+      background-color: var(--color-status-select);
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+}
+
+/* Tekshiruv jadvali — yengil kulrang header, ko‘kimsimon tanlangan qator */
+.self-inspection__inspection-grid {
+  @include grid-cell-states;
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: #e5e7eb;
+
+    .dx-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #1f2937;
+    }
+
+    /* VER.3: 선택 행 = Status/Select 토큰 */
+    .dx-row.dx-selection > td {
+      background-color: var(--color-status-select);
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: #e5e7eb;
+  }
+
+  .dx-row td {
+    border-color: #e5e7eb;
+  }
+
+  .dx-datagrid-rowsview .dx-row > td {
+    vertical-align: middle;
+  }
+
+  .dx-data-row .dx-texteditor-input {
+    background: var(--color-status-select) !important;
+  }
+
+  /* Yangi qator — mold-code__row--new andozasi */
+  .dx-data-row.self-inspection__inspection-row--new {
+    outline: 1px solid #0075ff !important;
+
+    > td {
+      border-bottom: 1px solid #0075ff !important;
+    }
+
+    > td:first-child {
+      border-left: 1px solid #0075ff !important;
+    }
+
+    > td:last-child {
+      border-right: 1px solid #0075ff !important;
+    }
+  }
+}
+
+.self-inspection__required-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  .required-badge {
+    color: var(--color-primary);
+  }
+}
+
+/* UI GUIDE [1707]: header va ma’lumot qatorlari 28px */
+.self-inspection__wip-grid .dx-datagrid-rowsview .dx-row:not(.dx-freespace-row),
+.self-inspection__inspection-grid .dx-datagrid-rowsview .dx-row:not(.dx-freespace-row) {
+  height: 28px !important;
+}
+
+.self-inspection__wip-grid .dx-datagrid-rowsview .dx-row:not(.dx-freespace-row) > td,
+.self-inspection__inspection-grid .dx-datagrid-rowsview .dx-row:not(.dx-freespace-row) > td {
+  height: 28px !important;
+  max-height: 28px !important;
+  box-sizing: border-box;
+}
+
+.self-inspection__wip-grid .dx-datagrid-headers .dx-header-row,
+
+.self-inspection__wip-grid .dx-datagrid-headers .dx-header-row > td,
+.dx-header-row.self-inspection__inspection-grid .dx-datagrid-headers  > td {
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+/* 리스트 헤더(재공품 리스트 · 전체 N건) 아래 선이 곧 머리글의 위 선이다 — 공통
+   `.panel .dx-datagrid-headers` 규칙과 같은 처리. 두 래퍼가 `.panel` 이 아니라
+   그 규칙이 닿지 않아 선이 겹쳐(2px) 그려지고 행이 1px 내려가 있었다 */
+.self-inspection__wip-wrapper .dx-datagrid-headers,
+.self-inspection__inspection-panel .dx-datagrid-headers {
+  border-top: none;
+}

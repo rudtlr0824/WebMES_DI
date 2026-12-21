@@ -1,0 +1,128 @@
+.development__table-wrapper {
+  width: 100%;
+  height: 100%;
+
+  .development__table-scroll {
+    height: 100%;
+  }
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #111;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  /* 상태 칸 — 시안 7026:73141 · 7026:73149: 칸 안쪽 4/8, 글자 왼쪽 · 화살표 14 오른쪽.
+     cssClass 는 머리글 칸에도 붙으므로 데이터 행에만 건다 (머리글까지 위아래 여백이 0 이 되어
+     "상태" 글자만 다른 머리글보다 4px 위에 있었다) */
+  .dx-data-row > .request-status-col {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .request-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &--received {
+      color: #414956;
+    }
+
+    &--progress {
+      font-weight: 500;
+      color: #0075ff;
+    }
+
+    &--done {
+      color: #b4b5b9;
+    }
+  }
+
+  /* 화살표 — 선 1.25 #B4B5B9, 선택한 줄에서는 #666 (시안 첫 줄) */
+  .request-status__arrow {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: #b4b5b9;
+  }
+
+  .dx-data-row.dx-selection .request-status__arrow {
+    color: #666;
+  }
+}
+
+/* 상태 목록 — 시안 7026:73240: 칸 너비(100) · 줄 27 · 안쪽 6/8 · Body-12-R #111 ·
+   선 0.5 #D6D6D6 · 위·아래 모서리 2 · 그림자 0 4 2 rgba(0,0,0,.12).
+   지금 상태와 마우스가 올라간 줄은 #97C5E4. body 에 띄우므로 페이지 범위 밖에 둔다 */
+.request-status__list {
+  position: fixed;
+  z-index: 2000;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.12));
+
+  li:first-child .request-status__option {
+    border-radius: 2px 2px 0 0;
+  }
+
+  li:last-child .request-status__option {
+    border-bottom: 0.5px solid var(--color-line-primary);
+    border-radius: 0 0 2px 2px;
+  }
+}
+
+.request-status__option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 27px;
+  padding: 0 7.5px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #111;
+  text-align: left;
+  background: var(--color-bc-light-secondary);
+  border: 0.5px solid var(--color-line-primary);
+  border-bottom: none;
+  cursor: pointer;
+
+  &[aria-selected="true"],
+  &:hover:not(:disabled) {
+    background: var(--color-status-select);
+  }
+
+  /* 코드가 없는 상태 — 고를 수 없다 (지금은 세 상태 모두 코드가 있다) */
+  &:disabled {
+    color: #b4b5b9;
+    cursor: default;
+  }
+}

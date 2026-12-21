@@ -1,0 +1,11 @@
+/* [1616] 출고불출내역 — 마감된 이력은 지울 수 없어 흐리게 두고 체크박스를 막는다 */
+.issue-history {
+  .issue-history__row--closed > td {
+    color: var(--color-status-disabled);
+  }
+
+  .issue-history__check--disabled .dx-select-checkbox {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,161 @@
+.performance-table {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0;
+  flex: 0 0 calc(35.21% - 4px);
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid var(--color-line-primary);
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 20px;
+    min-height: 32px;
+    padding: 0 8px;
+
+    &-info {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      column-gap: 12px;
+    }
+
+    &-heading {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: #414956;
+    }
+
+    &-text {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #666;
+    }
+
+    &-btns {
+      display: flex;
+      column-gap: 4px;
+    }
+
+    &-btn {
+      width: 96px;
+      padding: 7px;
+      white-space: nowrap;
+    }
+  }
+
+  &__datagrid {
+    flex-grow: 1;
+    overflow: auto;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 0;
+    border-bottom: none;
+
+    .dx-datagrid-headers {
+      border-top: none !important;
+      &::before {
+        border: none !important;
+      }
+
+    }
+
+    .dx-header-row {
+      border-bottom: none;
+    }
+
+    .dx-data-row td,
+    .dx-bordered-bottom-view,
+    .dx-datagrid-headers,
+    .dx-header-row td {
+      border-color: var(--color-line-primary) !important;
+    }
+
+    .dx-data-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 135%;
+      color: #2c313a;
+    }
+
+    .dx-header-row > td {
+      vertical-align: middle !important;
+    }
+
+    /* Single-line row height; truncation handled inside cells where needed */
+    .dx-datagrid-rowsview .dx-data-row > td,
+    .dx-data-row > td {
+      height: 48px !important;
+      min-height: 48px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      vertical-align: middle !important;
+    }
+
+    /* Let column shrink below content min-width so ellipsis can apply */
+    .dx-datagrid-rowsview .dx-data-row > td.performance-table-col--truncate,
+    .dx-data-row > td.performance-table-col--truncate {
+      max-width: 0;
+      overflow: hidden;
+    }
+
+    .dx-bordered-bottom-view {
+      border-left: none !important;
+      border-right: none !important;
+    }
+
+    .dx-row-focused > td {
+      background-color: #ebf3ff !important;
+      color: #2c313a !important;
+    }
+  }
+
+  /* Shared truncation: flex child must shrink (min-width: 0) for ellipsis */
+  .performance-table-ellipsis {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .performance-table-cell {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    &.left {
+      justify-content: flex-start;
+      text-align: left;
+      padding-left: 6px;
+      padding-right: 4px;
+    }
+
+    &.right {
+      justify-content: flex-end;
+      text-align: right;
+      padding-right: 8px;
+    }
+  }
+
+  /* 시작·종료시간 — 가운데 맞춤, 칸이 좁으면 날짜/시간 두 줄 (시안 6128:61413) */
+  .performance-table-date-cell {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 135%;
+    text-align: center;
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}

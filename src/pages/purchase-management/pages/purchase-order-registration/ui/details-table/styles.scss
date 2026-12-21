@@ -1,0 +1,56 @@
+.purchase-order-details__datagrid {
+  display: flex;
+  flex-direction: column;
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+  border: 1px solid var(--color-line-primary);
+  /* 리스트 헤더(.panel__header)가 카드 위쪽에 딱 붙는다 — 유진선 2026-08-07 */
+  overflow: hidden;
+
+  &-btns {
+    display: flex;
+    column-gap: 4px;
+  }
+
+  &-btn {
+    width: 68px;
+    padding: 6px;
+  }
+
+  .details-table__wrapper {
+    /* 패널 안 남은 높이를 다 쓰고, 행은 그리드 안에서 굴러 머리글이 고정된다 */
+    flex: 1 1 auto;
+    min-height: 0;
+    /* 카드가 이미 테두리를 그린다 */
+    border: none;
+    border-radius: 0;
+    overflow-x: hidden;
+
+    .dx-datagrid-headers {
+      border-top: none;
+    }
+
+    .dx-bordered-bottom-view {
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-color: var(--color-line-primary) !important;
+    }
+
+    .dx-header-row td,
+    .dx-data-row td {
+      border-color: var(--color-line-primary) !important;
+    }
+  }
+}
+
+/* 필수 칸 머리글 — `*` 는 [1105]·[1110]·[1401] 처럼 글자와 같은 색 · 사이 4.
+   예전에는 시안 [1500] 의 빨간 * (#FF5B5B) 였다 (VER.3 audit 2026-10-15) */
+.details-table__required-header {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 4px;
+}
+
+.details-table__required-mark {
+  color: inherit;
+}

@@ -1,0 +1,30 @@
+/* 목록 하나가 리본 아래 남은 높이를 다 쓰고, 표는 그 안에서 스크롤한다
+   (예전에는 위에 버튼 줄이 있었고, 목록 높이가 내용만큼이라 화면 중간에서 끝났다) */
+.approval-management.container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  contain: strict;
+
+  > .panel {
+    flex: 1 1 auto;
+  }
+
+  .table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+/* 왼쪽 20 손잡이 열 — 안쪽 여백 없이 20 그대로 ([1303] · [1606] 과 같다) */
+.approval-management td.approval-management__row-handle {
+  width: 20px !important;
+  min-width: 20px !important;
+  padding: 0 !important;
+}
+
+/* 반품상태 칩 — 칸 가운데 (데이터 줄만 — 머리글은 다른 칸과 같은 높이에 둔다) */
+.approval-management .dx-data-row td.approval-management__state {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}

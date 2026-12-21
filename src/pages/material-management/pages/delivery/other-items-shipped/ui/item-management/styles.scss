@@ -1,0 +1,22 @@
+/*
+ * 테두리는 공통 `.panel` 하나만 — 예전에는 패널 안쪽 여백 16 과 #E0E2E6 테두리가
+ * 겹쳐 리스트 헤더가 패널 위에서 17px 내려와 `출고 거래처 목록` 과 어긋났고,
+ * 표는 `height: 100%` 가 먹지 않아 패널 위쪽에만 짧게 그려졌다.
+ * [1602] 품목 기타입고와 같은 처리 (#511). 그리드 바깥 선과 머리글 위 선은
+ * `.panel` 안 그리드 공통 규칙이 지운다 (overrides.scss).
+ *
+ * 클래스 이름은 이 화면만의 것 — 전역 `.item-management` 는 기타입고도 쓰던 이름이라
+ * 화면 스타일이 실리는 순서에 따라 서로 덮었다.
+ */
+.other-items-shipped-detail {
+  position: relative;
+  contain: strict;
+  width: 100%; /* VER.3 D-2: 폭은 스플리터가 정한다 */
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+  .table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+}

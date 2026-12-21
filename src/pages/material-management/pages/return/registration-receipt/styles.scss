@@ -1,0 +1,33 @@
+/* VER.3 D-2: 두 패널을 ResizableLayout 하나로 감싸므로 패널 사이 간격은
+   스플리터가 담당한다. main 은 남은 높이를 모두 차지하는 flex 컨테이너여야 한다. */
+.registration-receipt {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/*
+ * 조회단 `거래처` — 시안 7347:44756 (2026-10-22): 기간 끝에서 12 띄운 x419 에 라벨(45),
+ * x472 에 160 칸 ([1303] 반품현황의 `반품상태` 와 같은 자리). 공통 줄 간격 8 에 4 를 더한다.
+ */
+.registration-receipt-filter .bom-registration__filter {
+  margin-left: 4px;
+}
+
+.registration-receipt__customer {
+  width: 160px;
+}
+
+/* 왼쪽 20 손잡이 열 — 안쪽 여백 없이 20 그대로 ([1303] · [1305] 와 같다) */
+.registration-receipt td.registration-receipt__row-handle {
+  width: 20px !important;
+  min-width: 20px !important;
+  padding: 0 !important;
+}
+
+/* 상태 칩 — 칸 가운데 (데이터 줄만 — 머리글까지 걸리면 `상태` 가 다른 머리글보다 4 위로 뜬다) */
+.registration-receipt .dx-data-row td.registration-receipt__state {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}

@@ -1,0 +1,16 @@
+.rich-text-editor {
+  border-color: #f1f4f9;
+
+  .dx-htmleditor-toolbar-wrapper {
+    background-color: #f1f4f9;
+    border-bottom: none !important;
+  }
+
+  .dx-htmleditor-content.ql-blank::before {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 150%;
+    font-style: normal;
+    color: #b4b5b9;
+  }
+}

@@ -1,0 +1,45 @@
+@use "@/shared/assets/styles/grid-cell-states" as cell;
+
+/*
+ * 테두리는 공통 `.panel` 하나만 — 예전에는 패널 안쪽 여백 16 과 그리드의 1px 테두리가
+ * 겹쳐 리스트 헤더가 패널 위에서 17px 내려와 있었다 (시안 6227:67412: 헤더가 패널 맨 위).
+ * 이름은 이 화면만의 것 — 품목 정입고 [1601] 이 같은 `.order-information` 을 예전
+ * 모양으로 들고 있어, 그 화면 스타일이 먼저 불려 오면 이 화면까지 덮었다.
+ */
+.order-subscription-info {
+  flex-grow: 1;
+  position: relative;
+  contain: strict;
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+  &__grid {
+    @include cell.grid-cell-states;
+
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+
+    .dx-datagrid-headers {
+      border-top: none;
+    }
+
+    .dx-bordered-bottom-view {
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      border-color: var(--color-line-primary);
+    }
+
+    .dx-header-row td {
+      border-color: var(--color-line-primary);
+    }
+
+    .dx-data-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #111;
+      border-color: var(--color-line-primary);
+    }
+  }
+}

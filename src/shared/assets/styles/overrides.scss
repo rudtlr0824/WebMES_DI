@@ -1,0 +1,725 @@
+/*Input overrides*/
+
+.ant-input-outlined {
+  border: 1px solid var(--color-line-tertiary) !important;
+}
+
+.ant-input-status-error {
+  border: 1px solid var(--color-status-error) !important;
+}
+
+/*Table overrides*/
+
+.custom-table .ant-table-thead .ant-table-cell {
+  border-radius: 0 !important;
+  border-top: none !important;
+}
+
+.custom-table .ant-table-container {
+  border: none !important;
+}
+
+/* VER.3 그리드 헤더 — 시안의 표 헤더는 화면마다 같다:
+   [1502] `6207:63008`, [1003] `6227:69277`, [1701] `6220:59943` 모두
+   셀 28 높이 · 여백 4/8 · 12px Medium #2C313A · 배경 #F5F5F5 → #E6E6E6.
+
+   전에는 여기서 16px/36 을 주고, 화면마다 각자 다시 덮어써서 12·14·15·16px
+   이 섞여 있었다. 규칙을 여기 한 곳에 두고 화면별 사본은 지웠다.
+
+   머리글 칸(td)은 투명하게 두고 배경은 이 영역에만 칠한다. 화면에서 칸에 색을
+   주면(`.dx-datagrid-action[role="columnheader"]`) 정렬·필터가 있는 칸만 칠해져
+   한 머리글 줄에 두 색이 섞인다 — 공정코드관리 `작업장코드` 칸이 그랬다
+   (2026-10-06, 화면별 17곳 정리) */
+.dx-datagrid-headers,
+.dx-treelist-headers {
+  background: linear-gradient(180deg, #f5f5f5 0%, #e6e6e6 100%);
+  /* 머리글 아래 선 — 표(border-collapse) 안에 두면 반 픽셀이 바깥으로 새어
+     28.5 가 된다. 표를 감싼 div 에 그려 칸 27 + 선 1 = 28 을 맞춘다 */
+  border-bottom: 1px solid var(--color-line-primary) !important;
+
+  /* DevExtreme 25 는 머리글 영역 안쪽 맨 아래에 `::before` 로 #DDD 선을 한 번 더
+     긋는다 — 위 선과 붙어 두 줄이 되고, 틀고정(fixed) 칸은 불투명 바탕이 그 선을
+     덮어 고정 칸 아래만 선이 1px 내려가 보였다 (하산 2026-11-11 BOM등록 품목 목록
+     순번 · 품번). 아래 선은 위 border-bottom 하나만 둔다.
+     DevExtreme 테마가 이 파일보다 뒤에 붙어 !important */
+  &::before {
+    border-bottom: none !important;
+  }
+}
+
+/* 고정(틀고정) 머리글 칸 — DevExtreme 은 가로 스크롤 때 뒤 칸이 비치지 않게 흰
+   배경을 깐다. 그대로 두면 고정 칸만 흰색이라 머리글 줄에 두 색이 섞인다 —
+   같은 그라데이션을 칸에 직접 칠해 불투명하면서 옆 칸과 같게 보이게 한다 */
+.dx-datagrid-headers .dx-header-row > td.dx-datagrid-sticky-column,
+.dx-datagrid-headers .dx-header-row > td.dx-datagrid-sticky-column-left,
+.dx-datagrid-headers .dx-header-row > td.dx-datagrid-sticky-column-right {
+  background: linear-gradient(180deg, #f5f5f5 0%, #e6e6e6 100%);
+}
+
+.dx-header-row {
+  background: transparent !important;
+  border-bottom: none;
+
+  /* 시안 머리글 칸은 아래 선을 포함해 28 ([1800] Table 4790:40046 → 다음 행 y28).
+     칸 27 + 머리글 영역(.dx-datagrid-headers) 아래 선 1 */
+  & > td {
+    height: 27px !important;
+    padding: 4px 8px !important;
+    text-align: center !important;
+    font-family: Pretendard, Arial, Helvetica, sans-serif;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 135% !important;
+    color: #2c313a !important;
+    border-color: var(--color-line-primary) !important;
+    border-bottom: none !important;
+  }
+}
+
+/* 머리글 아이콘(헤더 필터·정렬)은 모든 칸에서 오른쪽.
+   DevExtreme 은 아이콘 묶음을 칸 정렬의 반대편에 띄운다 — 오른쪽 정렬 칸
+   (alignment="right": 수량·단가·금액·시간 등)이면 inline `float: left` 로
+   왼쪽에 붙는다. 이 프로젝트의 머리글 글자는 모두 가운데라(위 규칙) 그런
+   칸만 필터 아이콘이 왼쪽에 와서 옆 칸들과 어긋났다 (테스트 수정사항
+   2026-10-12: 매입단가관리·설비코드관리·실적등록·소요량 전개·매입정산마감·
+   거래처별 매입현황·로그인현황 "filtr o'ng tomonga"). DataGrid·TreeList 공통.
+   칸의 inline `text-align: right` 로 오른쪽 정렬 칸을 알아본다 */
+.dx-header-row > td[style*="text-align: right"] {
+  > .dx-column-indicators {
+    float: right !important;
+  }
+
+  /* 가운데 칸은 DevExtreme 이 같은 폭(16)의 숨은 아이콘 묶음을 글자 앞에 두어
+     글자를 칸 가운데에 맞춘다. 오른쪽 정렬 칸에는 그 묶음이 없어 아이콘을
+     오른쪽으로 옮기면 글자가 7px 왼쪽으로 밀린다 — 같은 폭만큼 앞을 띄운다
+     (필터 아이콘만 있을 때, 여백 3 은 가운데 칸과 같다). 이 클래스는
+     DataGrid·TreeList 의 머리글 글자 칸에만 붙는다 */
+  > .dx-header-filter-indicator:not(.dx-sort-indicator) {
+    margin-left: 19px;
+    margin-right: 3px;
+  }
+}
+
+/* 머리글 필터 아이콘은 마우스를 올린 칸에서만 보인다 (하산 2026-10-17 PPT
+   13·14쪽: "필터·정렬 아이콘은 hover 때 보이게"). DataGrid·TreeList 공통.
+   - 거른 칸(필터 적용, `-empty` 가 없는 아이콘)과 정렬 화살표는 그대로 둔다 —
+     지금 목록이 걸러졌는지·정렬됐는지 알려 주는 표시다. 정렬 안 한 칸에는
+     원래 정렬 아이콘이 없다(light 테마).
+   - display 가 아니라 visibility 로 숨긴다 — 자리를 그대로 두어 hover 때
+     글자가 움직이지 않는다.
+   - 글자를 가운데 맞추는 숨은 아이콘 묶음(.dx-visibility-hidden)은 건드리지
+     않는다 — visible 을 주면 아이콘이 두 개 보인다.
+   - 키보드로 머리글에 들어와도 보이게 :focus-within, 마우스가 없는
+     터치 화면에서는 늘 보이게 (hover: hover) 안에서만 숨긴다 */
+@media (hover: hover) {
+  .dx-header-row
+    > td
+    > .dx-column-indicators:not(.dx-visibility-hidden)
+    > .dx-header-filter.dx-header-filter-empty {
+    visibility: hidden;
+  }
+
+  .dx-header-row
+    > td:is(:hover, :focus-within)
+    > .dx-column-indicators:not(.dx-visibility-hidden)
+    > .dx-header-filter.dx-header-filter-empty {
+    visibility: visible;
+  }
+}
+
+/* 수량·단가·금액 컬럼 (shared/ui/number-column).
+   - 오른쪽 정렬: KRDS(범정부 디자인 시스템) 표 지침 — 양적 데이터는 오른쪽으로
+     정렬해 자릿수와 쉼표가 같은 위치에 오게 한다. 컬럼 alignment 는 가운데라
+     DevExtreme 가 칸·입력 칸에 inline `text-align: center` 를 넣으므로
+     !important 로 덮는다. 머리글(.dx-header-row)은 그대로 가운데.
+   - tabular-nums: 숫자 폭을 같게 해 위아래 행의 자릿수가 한 줄로 선다.
+     Pretendard 기본 숫자는 1 이 0 보다 좁다
+     (14px 기준 1111111111 = 61px, 0000000000 = 83px → 둘 다 86px) */
+.dx-datagrid .dx-data-row > td.number-column,
+.dx-datagrid .dx-data-row > td.number-column .dx-texteditor-input {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.dx-data-row {
+  .dx-checkbox-icon {
+    border-color: var(--color-line-primary);
+  }
+
+  /* VER.3 그리드 행 — 시안 `Table` 행 (예: [1800] 4790:40051, [1004] 4790:40482):
+     높이 28 · 여백 4/8 · Body-14-R #111 · 행/열 구분선 없음.
+     행은 선이 아니라 색으로 나눈다 (공통화면 수정사항 09.22
+     "리스트는 왜 라인인지. 디자인은 색상으로 구분되어 있음"):
+     홀수 행 #F1F4F9 / 짝수 행 #FCFCFC — 아래 rowsview 규칙 */
+  & > td {
+    height: 28px !important;
+    padding: 4px 8px;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 135% !important;
+    color: #111 !important;
+    vertical-align: middle !important;
+    border-color: var(--color-line-primary) !important;
+
+    /* flex 라서 td 의 text-align 은 여기까지 닿지 않는다. 가운데 값을 적지
+       않아 두었더니 flex 기본값(flex-start)으로 떨어져, 컬럼에
+       `alignment="center"` 를 줘도 글자가 왼쪽에 붙었다
+       ([1502] 소요량 전개의 순번·수주번호·품번, 2026-08-28 지적).
+       컬럼 기본 정렬과 같게 가운데를 기본으로 둔다. */
+    .custom-table-cell {
+      display: flex;
+      justify-content: center;
+      &.left {
+        justify-content: start;
+      }
+      &.right {
+        justify-content: end;
+      }
+    }
+
+    .dx-texteditor-container {
+      height: 24px !important;
+
+      .dx-texteditor-input {
+        height: 24px !important;
+        min-height: 0 !important;
+        line-height: 24px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box;
+        font-size: 14px;
+        color: #111;
+      }
+    }
+
+    /* 편집 중인 칸 — 에디터가 칸 높이를 다 채우는데(grid-cell-states 의
+       height:100%, 약 39px) 위의 24px 컨테이너가 맨 위에 붙어 글자가 위로 떠
+       보였다 (위 0px / 아래 약 16px). 전 그리드 공통으로 세로 가운데에 둔다
+       (2026-09-30 — 처음엔 품목군 등록에서만 고쳤다가 모든 표로 넓힘).
+       드롭다운 에디터는 input-wrapper 가 한 겹 더 있어 그 안도 가운데로. */
+    &.dx-editor-cell {
+      .dx-texteditor,
+      .dx-dropdowneditor-input-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+  }
+
+  &.dx-selection > td {
+    background-color: var(--color-status-select) !important;
+  }
+}
+
+/* VER.3 행 색 구분 — 홀수 행 ver.2/Background/White/Tertiary #F1F4F9,
+   짝수 행(dx-row-alt) ver.2/Background/White/Secondary #FCFCFC,
+   빈 영역도 #FCFCFC (시안 `Lable` 본문 4790:40036).
+   showRowLines / showColumnLines 는 화면마다 prop 으로 켜져 있어(121곳)
+   defaultOptions 로는 못 끈다 — 여기서 본문 선만 지운다. 머리글 열 구분선은 남긴다 */
+/* 테마의 `.dx-datagrid > .dx-datagrid-rowsview { #fff }` 가 같은 세기로 뒤에
+   와서 이긴다 — 한 단계 세게 준다 */
+.dx-datagrid.dx-gridbase-container > .dx-datagrid-rowsview,
+.dx-treelist.dx-gridbase-container > .dx-treelist-rowsview {
+  background-color: var(--color-bc-light-secondary);
+}
+
+.dx-datagrid .dx-datagrid-rowsview .dx-data-row > td,
+.dx-treelist .dx-treelist-rowsview .dx-data-row > td {
+  /* 테마 기본값(.dx-datagrid .dx-row > td { padding: 7px })이 위 .dx-data-row
+     규칙보다 세서 행이 33 이 됐다 — 같은 자리에서 한 단계 세게 다시 준다 */
+  padding: 4px 8px;
+  background-color: #f1f4f9;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* 고정 열(sticky)이 있는 그리드는 테마의
+   `.dx-datagrid-rowsview.dx-datagrid-sticky-columns .dx-data-row:not(…) > td { padding-top: 8px }`
+   가 위 규칙을 이겨 행이 30.9 가 됐다 (선택·포커스 행만 28 이라 고르면 행이 줄어든다).
+   [1109] 제품목록 · BOM등록 · 거래처관리 등 — 시안 행 높이 28 로 맞춘다.
+   테마 규칙이 같은 묶음에서 뒤에 오므로, 같은 칸만 고르도록 그 선택자를 그대로 두고
+   앞에 그리드 클래스 두 개를 더해 이긴다 (편집 칸·편집 행은 테마처럼 건드리지 않는다) */
+.dx-datagrid.dx-gridbase-container
+  .dx-datagrid-rowsview.dx-datagrid-sticky-columns
+  .dx-data-row:not(.dx-row-lines, .dx-edit-row, .dx-selection, .dx-row-focused, .dx-row-removed)
+  > td:not(.dx-editor-cell, .dx-master-detail-cell) {
+  padding-top: 4px;
+}
+
+/* 같은 테마가 선택·포커스 행에는 padding-bottom 6 을 줘서 고른 행만 28.9 가 된다 */
+.dx-datagrid.dx-gridbase-container
+  .dx-datagrid-rowsview.dx-datagrid-sticky-columns
+  .dx-row.dx-row-focused:not(.dx-edit-row):not(.dx-row-lines)
+  > td:not(.dx-editor-cell, .dx-master-detail-cell),
+.dx-datagrid.dx-gridbase-container
+  .dx-datagrid-rowsview.dx-datagrid-sticky-columns
+  .dx-row.dx-selection:not(.dx-edit-row):not(.dx-row-lines)
+  > td:not(.dx-editor-cell, .dx-master-detail-cell) {
+  padding-bottom: 4px;
+}
+
+/* 데이터 행 아래 빈 칸(freespace)·가상 행에도 열 구분선을 그리지 않는다 */
+.dx-datagrid .dx-datagrid-rowsview .dx-freespace-row > td,
+.dx-datagrid .dx-datagrid-rowsview .dx-virtual-row > td,
+.dx-treelist .dx-treelist-rowsview .dx-freespace-row > td {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* 고정 열(sticky) 아래 빈 칸 — 테마는 가로 스크롤 때 뒤 칸을 가리려고 sticky 칸에 흰
+   바탕(#FFF)을 준다. 빈 칸(freespace)에도 그대로 붙어, 행이 패널보다 적으면 고정 열
+   아래만 하얗고 나머지는 본문 바탕 #FCFCFC 라 두 색으로 갈렸다 (2026-10-20 BOM등록
+   품목 목록: 순번 · 품번 아래). 본문과 같은 색으로 칠한다 — 불투명이라 가리는 일은 그대로 */
+.dx-datagrid.dx-gridbase-container
+  .dx-datagrid-rowsview
+  .dx-freespace-row
+  > td[class*="dx-datagrid-sticky-column"],
+.dx-treelist.dx-gridbase-container
+  .dx-treelist-rowsview
+  .dx-freespace-row
+  > td[class*="dx-treelist-sticky-column"] {
+  background-color: var(--color-bc-light-secondary);
+}
+
+.dx-datagrid .dx-datagrid-rowsview .dx-data-row.dx-row-alt > td,
+.dx-treelist .dx-treelist-rowsview .dx-data-row.dx-row-alt > td {
+  background-color: var(--color-bc-light-secondary);
+}
+
+/* VER.3: 모든 그리드의 선택/포커스 행 색을 통일 (--color-status-select #97C5E4).
+   일부 그리드는 DevExtreme 테마 기본색(연한 파랑)이 우선 적용돼 불일치했음 —
+   .dx-datagrid-rowsview 조상 + 선택/포커스 양쪽을 커버해 전 화면 통일. */
+.dx-datagrid .dx-datagrid-rowsview .dx-data-row.dx-selection > td,
+.dx-datagrid .dx-datagrid-rowsview .dx-data-row.dx-row-focused > td {
+  background-color: var(--color-status-select) !important;
+  color: #111 !important;
+}
+
+.dx-datagrid-borders > .dx-datagrid-headers {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* 세로 스크롤바 위 머리글 칸 — 시안 `Vertical Scroll` (7541:46439) 맨 위 28 은 #434A4F 바탕에
+   왼쪽 · 오른쪽 · 아래 #A4A7A9 선이 있는 따로 된 칸이다. DevExtreme 은 스크롤바 폭만큼
+   머리글에 padding-right 를 주고 그 자리를 머리글 바탕으로 칠해, 마지막 칸(예: 비고)이
+   스크롤바 위까지 이어져 보였다 (하산 11-06 "scroll column bilan ulanib ketgan", 검수3 #56).
+   그 자리 왼쪽에 선을 그어 스크롤바 길의 왼쪽 선과 잇는다 — 오른쪽 · 아래 선은 패널 선과
+   머리글 아래 선이다. 스크롤바가 없으면 padding 이 0 이라 선도 없다 (굵기 20 은 index.scss) */
+.dx-datagrid-headers[style*="padding-right: 20px"],
+.dx-treelist-headers[style*="padding-right: 20px"] {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 19px;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-line-tertiary);
+    pointer-events: none;
+  }
+}
+
+/* 패널 안 그리드는 테두리를 그리지 않는다 — 패널이 이미 바깥 선을 그리고,
+   그리드의 본문 위·아래 선(테마 #DDD)이 남으면 마지막 행 아래에 선이 생긴다
+   (시안: 본문은 패널 아래 선까지 #FCFCFC 로 이어진다) */
+.panel .dx-datagrid-borders > .dx-datagrid-rowsview,
+.panel .dx-datagrid-borders > .dx-datagrid-total-footer,
+.panel .dx-treelist-borders > .dx-treelist-rowsview {
+  border: none !important;
+}
+
+/* 리스트 헤더(Lable/Default) 바로 아래 머리글 — 헤더의 아래 선이 곧 머리글의
+   위 선이다. 그리드 머리글 자체의 위 선까지 그리면 1px 내려가 시안보다
+   행이 1px 씩 밀린다 (시안: 패널 위에서 머리글 +32, 첫 행 +60) */
+.panel .dx-datagrid-headers,
+.panel .dx-treelist-headers {
+  border-top: none !important;
+}
+
+.dx-datagrid .dx-datagrid-rowsview .dx-data-row,
+.dx-treelist .dx-treelist-rowsview .dx-data-row {
+  border: none !important;
+}
+
+// *:not([class*="dx-"]) {
+//   font-family: Pretendard, Arial, Helvetica, sans-serif;
+// }
+
+.dx-theme-generic-typography,
+.dx-theme-generic-typography input,
+.dx-theme-generic-typography textarea,
+.dx-widget,
+.dx-widget input,
+.dx-widget textarea,
+.dx-field,
+.dx-field input,
+.dx-field textarea,
+.dx-chat-file,
+.dx-chat-file input,
+.dx-chat-file textarea,
+.dx-overlay-wrapper,
+.dx-overlay-wrapper input,
+.dx-overlay-wrapper textarea,
+.dx-menu-base,
+.dx-menu-base input,
+.dx-menu-base textarea,
+.dx-datagrid-column-chooser,
+.dx-datagrid-column-chooser input,
+.dx-datagrid-column-chooser textarea,
+.dx-treelist-column-chooser,
+.dx-treelist-column-chooser input,
+.dx-treelist-column-chooser textarea {
+  font-family: "Pretendard", Arial, sans-serif !important;
+}
+* {
+  font-family: "Pretendard", Arial, sans-serif;
+}
+
+.dx-datagrid-filter-panel .dx-icon-filter,
+.dx-header-filter.dx-header-filter-empty::before {
+  content: "" !important;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("../images/icons/filter.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: translateY(10%);
+}
+
+/* 머리글 필터 팝업의 검색칸(#670) — 하산 2026-11-10 "검색창 테두리가 잘려 있습니다".
+   - 팝업 본문 여백은 registration-popup.scss 의 전역 `.dx-popup-content { padding: 0 !important }`
+     가 실려 있으면 0, 아니면 테마 기본 20 이라 열 때마다 모양이 달랐다 — 이 팝업은 0 으로 못 박는다.
+   - 여백이 0 이면 검색칸이 목록(.dx-list, overflow: hidden) 가장자리에 딱 붙어, 배율이 소수인
+     화면(Windows 125% 등)에서 테두리 1px 이 잘리고 팝업의 둥근 모서리(10)와도 겹쳐 보였다.
+     목록 체크박스와 같은 10 만큼 안으로 들이고, 그만큼 아래 목록 높이를 줄인다
+     (테마 기본 41 = 검색칸 36 + 아래 여백 5 → 51).
+   - 날짜 열(출고일자 등)은 목록 대신 연 → 월 → 일 트리(dxTreeView)를 써서 위 규칙이 닿지
+     않았다 (하산 2026-11-10 "생산불출 · 품목 기타출고 출고일자는 여전히 잘려 있다") — 같이 맞춘다 */
+.dx-header-filter-menu .dx-popup-content {
+  padding: 0 !important;
+}
+
+.dx-header-filter-menu .dx-list-search,
+.dx-header-filter-menu .dx-treeview-search {
+  margin: 10px 10px 5px;
+}
+
+.dx-header-filter-menu .dx-list.dx-list-with-search .dx-scrollable-wrapper,
+.dx-header-filter-menu .dx-treeview-with-search > .dx-scrollable {
+  height: calc(100% - 51px);
+}
+
+/* 트리의 "데이터가 없습니다." 는 테마가 여백을 주지 않아 팝업 가장자리에 붙었다 — 목록과 같게 */
+.dx-header-filter-menu .dx-treeview .dx-empty-message {
+  padding: 10px;
+  border-top: 1px solid #ddd;
+}
+
+/* DevExtreme focus overlay – yashirish */
+.dx-datagrid-focus-overlay {
+  display: none !important;
+}
+
+/* DevExtreme DataGrid: hide batch-edit header panel globally */
+.dx-datagrid-header-panel {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 리스트 헤더의 검색 아이콘으로 그리드 검색을 켠 경우에만 헤더 패널을 되살린다
+   ([1004] Review 2026-07-23 "리스트 헤더에 프린트와 검색 빠져있음") */
+.grid--search-visible .dx-datagrid-header-panel {
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  padding: 6px 8px;
+  margin: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--color-line-primary);
+
+  .dx-datagrid-search-panel {
+    margin: 0;
+  }
+}
+
+/* 컬럼 그룹화 (2026-08-04 spec, Figma 6304:64243 — [1002] 참조 화면).
+   그룹 패널은 header-panel 안에 살기 때문에, 그룹화 화면은 grid--grouping
+   클래스로 위의 전역 숨김을 되살린다 (grid--search-visible 과 같은 방식). */
+.grid--grouping .dx-datagrid-header-panel {
+  /* [1505] 유진선 2026-08-26 "사이즈 확인" — 시안 `Header/Drag/Text`
+     (6547:69856): 높이 32, 여백 4/8, 아래 구분선 #D6D6D6.
+     배경은 유진선 2026-10-22 "그룹화 영역 색상 변경 (공통 적용)" 으로 #F0F0F0 →
+     #434A4F (시안 [1303] 7352:44934). 안내 문구 #B4B5B9 는 그대로다 */
+  display: flex !important;
+  align-items: center;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  min-height: 32px;
+  /* 시안의 아래 선은 안쪽 선이라 자리를 먹지 않는다 (내용 24 = 4..28, 가운데 16).
+     여기서는 아래 테두리 1 이 자리를 먹으므로 아래 여백을 3 으로 줄여 같은 자리를 만든다 */
+  padding: 4px 8px 3px;
+  margin: 0;
+  background: var(--color-main-primary);
+  /* DevExtreme 테마가 같은 명시도로 테두리를 지워 !important 로 되돌린다 */
+  border-bottom: 1px solid var(--color-line-primary) !important;
+
+  /* DevExtreme 는 그룹 패널을 툴바로 감싸고 그 항목에 36px 을 준다 —
+     시안의 32px(=여백 8 + 내용 24)에 맞추려면 그 높이를 눌러야 한다 */
+  .dx-toolbar,
+  .dx-toolbar-items-container,
+  .dx-toolbar-before,
+  .dx-toolbar-center,
+  .dx-toolbar-after,
+  .dx-toolbar-item {
+    min-height: 0;
+    height: auto;
+  }
+
+  /* 세로 가운데 — 시안 `Header/Drag/Text` 는 안내 문구·칩을 바 가운데에 둔다
+     (문구 위 8, 칩 위 4). 그룹 패널이 놓이는 툴바 앞 칸은 absolute 라 툴바 높이가 0 이고,
+     테마가 툴바 아래에 10 을 줘서 그 0 높이 툴바가 위 10.5 에 놓였다 → 문구는 3.5 아래,
+     칩(24)은 바 아래 선을 2.5 넘었다. 툴바 여백을 없애 바 가운데 선에 두고,
+     앞 칸을 그 선 기준으로 반 올린다 */
+  .dx-toolbar {
+    margin: 0;
+  }
+
+  .dx-toolbar-before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* 그룹 칩 — 시안 [1002] 6315:65293: 77×24 · #FCFCFC · 1px #D6D6D6 · 모서리 없음 ·
+     안쪽 4/4/4/8 · 글자와 화살표 사이 4 · Body-12-R #414956 · 칩 사이 4.
+     테두리 1px 이 있어 안쪽 여백은 3/3/3/7 이다 */
+  .dx-datagrid-group-panel {
+    margin: 0;
+
+    .dx-group-panel-item {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      margin-right: 4px;
+      padding: 3px 3px 3px 7px;
+      border: 1px solid var(--color-line-primary);
+      border-radius: 0;
+      background: var(--color-bc-light-secondary);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #414956;
+
+      /* 화살표를 담는 칸 — 안의 span 이 글자 기준선에 붙어 위로 뜨지 않게 가운데 */
+      .dx-column-indicators {
+        display: flex;
+        align-items: center;
+      }
+
+      /* 정렬 화살표 — 시안 16 상자의 ▲ (#414956, 6315:65295 내보내기).
+         DevExtreme 아이콘 글꼴 대신 시안 그림을 쓴다. 내림차순(▼)은 시안에
+         없어 같은 그림을 뒤집는다 */
+      .dx-sort {
+        width: 16px;
+        height: 16px;
+        margin-left: 4px;
+        font-size: 0;
+        line-height: 0;
+        background: url("../images/icons/sort-up-16.svg") no-repeat center / 16px 16px;
+
+        &::before {
+          content: none;
+        }
+      }
+
+      .dx-sort-down {
+        transform: rotate(180deg);
+      }
+
+      /* 시안(6315:65293)의 칩은 "컬럼명 + 정렬 화살표" 뿐 —
+         DevExtreme 이 칩에 얹는 헤더 필터 아이콘은 숨긴다 */
+      .dx-header-filter {
+        display: none !important;
+      }
+    }
+
+    /* 안내 문구 — 시안 Body-12-R / Text-icon/White/Tertiary (#B4B5B9).
+       바깥 바가 이미 좌우 8 을 주므로 문구 자체 여백은 없앤다 */
+    .dx-group-panel-message {
+      padding: 0;
+      font-size: 12px;
+      line-height: 135%;
+      /* Text-icon/White/Tertiary */
+      color: #b4b5b9;
+    }
+  }
+}
+
+/* 그룹 행 — 시안 [1002] 6315:65315 · 65320.
+   높이 28 · 안쪽 4/8 · 화살표 12 (펼침 Icon/Arrow down, 접힘 Icon/Arrow next,
+   선 1.5 #414956) 는 행 왼쪽에서 8, 글자는 30 (사이 10) · Body-14-R #111 · 선 없음.
+   한 단계 아래 그룹은 24 들어간다 → 펼침 칸 폭을 테마의 30 에서 24 로 줄인다.
+   바탕: 첫 단계는 없음(본문 #FCFCFC), 아래 단계는 #F1F4F9, 고른 행은 #97C5E4 —
+   시안에 그려진 두 단계 그대로다 (세 번째 단계부터는 시안에 없어 아래 단계와 같게 둔다).
+   글자 `컬럼명: 값` 은 DevExtreme 이 만든다 — 시안의 `：`(전각)·사이 10 은 따르지 않는다 */
+.grid--grouping .dx-datagrid-content .dx-datagrid-table .dx-row .dx-command-expand {
+  width: 24px;
+  min-width: 24px;
+  max-width: 24px;
+}
+
+.grid--grouping .dx-datagrid-rowsview .dx-row.dx-group-row {
+  font-weight: 400;
+
+  &:not(.dx-row-focused) {
+    color: #111;
+    background-color: transparent;
+  }
+
+  /* 아래 단계 — 앞에 들여쓰기 칸(group-space)이 있다. 펼침 칸도 같은 클래스를
+     달고 있어 그 칸은 빼고 센다 */
+  &:not(.dx-row-focused):has(> td.dx-datagrid-group-space:not(.dx-datagrid-expand)) {
+    background-color: #f1f4f9;
+  }
+
+  &.dx-row-focused {
+    color: #111;
+    background-color: var(--color-status-select);
+  }
+
+  > td {
+    height: 28px;
+    padding: 4px 8px 4px 6px;
+    font-size: 14px;
+    line-height: 1.35;
+    vertical-align: middle;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  /* 펼침 칸 — 테마가 이 칸만 위쪽 정렬(+ 여백 7)로 두어 화살표가 행 위에 붙었다 */
+  > td.dx-command-expand {
+    padding: 0;
+    vertical-align: middle;
+  }
+
+  .dx-datagrid-group-opened,
+  .dx-datagrid-group-closed {
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+    font-size: 0;
+    line-height: 0;
+    background: url("../images/icons/group-opened-12.svg") no-repeat center / 12px 12px;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .dx-datagrid-group-closed {
+    background-image: url("../images/icons/group-closed-12.svg");
+  }
+}
+
+/* 칸 편집(cell) 모드에서 DevExtreme 이 고친 칸·검증 실패 칸 옆에 띄우는
+   빨간 ↶ "변경 취소" 버튼을 모든 표에서 감춘다 — 옆 칸을 가리고, 새 행에서는
+   눌리면 행이 통째로 사라져 불편하다는 지적 (10-07 재테스트, 시스템분류코드).
+   취소는 Esc(DevExtreme 기본)와 리본 `행삭제` 로 할 수 있다.
+   검증 안내 문구(invalid-message)는 그대로 둔다 */
+.dx-datagrid-revert-tooltip,
+.dx-treelist-revert-tooltip {
+  display: none !important;
+}
+
+/* 팝업 뒤 배경(Dim) — #000000 / 60% (유진선 2026-10-13 답변). 테마 기본은 흰색 80% 였고,
+   [실적등록]·[수주등록] 팝업 세 곳만 따로 rgba(29,38,53,.5) 를 줬었다 — 모두 이 한 값으로.
+   shading 이 켜진 오버레이(팝업·대화상자)에만 붙는 클래스라 선택 목록·툴팁에는 닿지 않는다 */
+.dx-overlay-wrapper.dx-overlay-shader {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* 빈 목록 안내 — VER.4 시안 7069:69525 (유진선 2026-11-04 "빈 화면 디자인 추가").
+   마스터: 상자 ✕ 아이콘 + "데이터가 없습니다." (NO DATA 7541:44882)
+   디테일(고른 행 없음): 상자 ＋ 아이콘 + 안내 문구 (7541:44899, 아래 `grid-awaiting-select`
+   와 shared/ui/select-prompt). 지름 68 회색 원(#F0F0F0) 안 가운데 36 아이콘, 글자와 12 띄운다.
+   아이콘 그림(Group)은 36 칸 안에서 시안 inset 그대로 (3.47, 2.63) 에 놓인다 → 원 기준 (19.47, 18.63).
+   글자 Headline 2 — 16 / 1.5, #666. 테마 기본(17px · #333 · opacity .7)이 같은 세기로
+   뒤에 와서 이기므로 한 단계 세게 준다 */
+.dx-datagrid .dx-datagrid-nodata,
+.dx-treelist .dx-treelist-nodata {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 1;
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #f0f0f0 url("../images/icons/empty-no-data.svg") no-repeat
+      19.47px 18.63px / 32.055px 30.75px;
+  }
+
+  /* 불러오는 동안 문구를 비우는 표(noDataText="")는 아이콘도 그리지 않는다 */
+  &:empty::before {
+    display: none;
+  }
+}
+
+/* 마스터에서 아직 고른 행이 없어 비어 있는 디테일 표 — ＋ 아이콘으로 바꾼다.
+   표를 감싼 요소에 붙인다 (LOT 화면 · 출고대상 등 noDataText 로 안내하는 표) */
+.grid-awaiting-select .dx-datagrid .dx-datagrid-nodata::before {
+  background-image: url("../images/icons/empty-select-item.svg");
+  background-size: 31.266px 30.75px;
+}
+
+/* 빈 목록 안내는 표 칸의 가운데 (시안 7069:69525 — 리스트 본문 가운데).
+   높이를 정하지 않은(자동 높이) 그리드는 비어 있으면 DevExtreme 이 본문을 100px 로 두어,
+   104 짜리 안내가 머리글 바로 아래(조금은 머리글 위)에 붙었다 (하산 11-06 "icon ko'p
+   menularda tepaga chiqib qolgan", [1602] 품목 기타입고 입고 품목 관리 등).
+   비어 있는 동안만 그리드를 감싼 칸 높이까지 늘리고, 본문(flex: auto)이 남는 높이를
+   채운다. 감싼 칸은 `.table-wrapper` · 패널, 그리고 그리드 하나만 든 화면 고유 래퍼
+   ([1300] 수주등록 `.order-registry__table-wrapper` 등) — 그리드뿐이라 flex 로 바꿔도
+   다른 요소의 배치는 그대로다. 칸 높이가 내용에 따라 정해지면 그대로다 */
+.table-wrapper:has(
+    > .dx-widget
+      > .dx-gridbase-container
+      > :is(.dx-datagrid-rowsview, .dx-treelist-rowsview).dx-empty
+  ),
+:has(
+    > .dx-widget:only-child
+      > .dx-gridbase-container
+      > :is(.dx-datagrid-rowsview, .dx-treelist-rowsview).dx-empty
+  ) {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.table-wrapper, .panel)
+  > .dx-widget:has(
+    > .dx-gridbase-container
+      > :is(.dx-datagrid-rowsview, .dx-treelist-rowsview).dx-empty
+  ),
+.dx-widget:only-child:has(
+    > .dx-gridbase-container
+      > :is(.dx-datagrid-rowsview, .dx-treelist-rowsview).dx-empty
+  ) {
+  flex: 1 1 auto;
+  min-height: 0;
+}

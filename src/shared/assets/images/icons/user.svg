@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none">
+    <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#a)">
+        <path d="M8 8A3.71 3.71 0 1 0 8 .57 3.71 3.71 0 0 0 8 8M15.06 15.43a7.42 7.42 0 0 0-14.12 0z" />
+    </g>
+    <defs>
+        <clipPath id="a">
+            <path fill="#fff" d="M0 0h16v16H0z" />
+        </clipPath>
+    </defs>
+</svg>

@@ -1,0 +1,78 @@
+.current-stock {
+  display: flex;
+  flex-direction: column;
+  /* 화면 높이를 넘지 않는다 — 없으면 행이 많을 때 내용 크기만큼 늘어나
+     화면 전체가 스크롤되면서 리본과 목록 머리글이 위로 밀려 올라갔다.
+     그리드는 height="100%" 라 남은 높이 안에서 스크롤한다 (2026-10-06) */
+  min-height: 0;
+  overflow: hidden;
+
+  /* 공용 `.table-wrapper` 는 min-height 300 만 있고 늘어나지 않는다 —
+     패널이 더 높으면 표가 300 에서 끊긴다 (판매출고에서 겪은 문제) */
+  .table-wrapper {
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* `현 재고 0 포함` — 시안 6564:66860 은 문구가 왼쪽, 체크박스가 오른쪽 */
+.current-stock__zero {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 8px;
+  cursor: pointer;
+
+  /* 시안 6564:66860 — Body-12-R, 아주 옅은 회색 #EAEBEB (예전 14px, 2026-10-06) */
+  &-label {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #eaebeb;
+    white-space: nowrap;
+  }
+}
+
+/*
+ * VER.3 [1617] 조회단 (시안 6564:66846) — 공통 값과 다른 칸들만 이 화면에서 맞춘다.
+ * 윗줄 `기준전월이월` [114] · `구분` [114] · `창고` [114] (라벨은 글자 폭 + 8),
+ * 아랫줄 `검색` [264] 과, 윗줄 끝(창고 칸 끝 x703)에 맞춘 `현 재고 0 포함`.
+ * 검색 버튼은 그 끝에서 16 (x719). 예전에는 공통 값(날짜 123 · 콤보 181 · 검색 270 ·
+ * 첫 라벨 45)이라 버튼이 x885 까지 밀렸다.
+ */
+.filter.current-stock-filter {
+  /* 날짜 칸 — DateBox 가 width 를 inline 으로 넣어 !important */
+  .dx-datebox {
+    width: 114px !important;
+  }
+
+  .bom-select__wrapper:first-child .bom-select__label {
+    min-width: 0;
+  }
+
+  .bom-filter__select {
+    width: 114px;
+  }
+
+  .filter__search {
+    width: 264px;
+  }
+
+  /* 아랫줄은 윗줄 폭까지 늘어나 있으므로, 체크 묶음을 오른쪽 끝으로 보낸다 */
+  .filter__row-fields:last-of-type {
+    justify-content: space-between;
+  }
+
+  /* 시안 6564:66862 — 체크박스 16 · 흰 바탕 · 1px #E2E8F0 · r3, 글자와 4 */
+  .current-stock__zero {
+    column-gap: 4px;
+
+    .dx-checkbox-icon {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+      background: #fff;
+    }
+  }
+}

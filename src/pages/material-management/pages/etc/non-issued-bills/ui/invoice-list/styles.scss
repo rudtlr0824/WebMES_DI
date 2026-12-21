@@ -1,0 +1,31 @@
+.invoice-list-issued {
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* VER.3 D-2: 폭은 스플리터가 정한다 */
+  height: 100%;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+  overflow: hidden;
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+  &__grid-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  /* 머리글 아래 선은 지우지 않는다 — 지우면 옆 `출고 대상 품목 목록` 과 달리
+     머리글과 첫 행 사이에 선이 없고, 첫 행이 1px 위로 어긋났다 ([1604] 와 같은 처리) */
+  &__grid {
+    .dx-header-row td,
+    .dx-data-row td,
+    .dx-bordered-bottom-view {
+      border-color: var(--color-line-primary);
+    }
+
+    .dx-bordered-bottom-view {
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+  }
+}

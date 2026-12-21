@@ -1,0 +1,33 @@
+/* 머리글·행 높이는 공통 그리드 규칙(28)을 따른다 — 예전 48 / 44 는 v2 시안
+   3411:29119 의 값이었다 */
+.material-inspection-grid {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  // Contain oversized content
+  position: relative;
+  contain: strict; // modern + performant (layout + paint + size)
+}
+
+/* 판정 칸 — 예전 화면의 인라인 모양 그대로: 너비 70 안에 점 12 · 사이 8 · 굵은 글자 */
+.material-inspection-grid__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &-dot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 50%;
+  }
+
+  &-text {
+    width: 50px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+  }
+}

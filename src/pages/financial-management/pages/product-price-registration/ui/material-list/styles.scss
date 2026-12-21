@@ -1,0 +1,39 @@
+/* 클래스 이름은 이 화면만의 것 — 재고현황(inventory-status)도 전역 `.material-list`
+   에 위 모서리 9px 둥근 테두리를 주고 있어, 그 화면 스타일이 함께 실리면 이 목록
+   머리글 위 모서리가 둥글게 보였다 (하산 2026-10-17 PPT 12쪽 "자재 목록 헤더 radius").
+   시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+.product-price-material-list {
+  /* 목록은 그리드 본문 안에서만 스크롤한다 — 머리글은 제자리에 있다 (하산 11-06 "columnlar joyida
+     qolib faqat ma'lumotlar chiqib tushish kerak"). 예전에는 래퍼가 overflow-y: auto 이고 그리드에
+     높이가 없어 래퍼가 그리드 전체를 굴려, 내리면 머리글이 함께 위로 사라졌다 ([1302] 수주현황 #56 과
+     같은 원인). 이제 그리드가 리스트 헤더 아래 남은 높이를 채운다 */
+  display: flex;
+  flex-direction: column;
+  height: 55%;
+  min-height: 300px;
+  border: 1px solid var(--color-line-primary);
+  overflow: hidden;
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-05 */
+
+  &__grid {
+    flex: 1 1 0;
+    min-height: 0;
+
+    .dx-header-row {
+      border-bottom: none;
+    }
+
+    .dx-data-row td,
+    .dx-bordered-bottom-view,
+    .dx-datagrid-headers,
+    .dx-header-row td {
+      border-color: var(--color-line-primary) !important;
+    }
+
+    .dx-bordered-bottom-view {
+      border-left: none !important;
+      border-right: none !important;
+    }
+  }
+}

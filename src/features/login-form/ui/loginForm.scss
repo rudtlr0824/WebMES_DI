@@ -1,0 +1,86 @@
+.login__form {
+  display: flex;
+  flex-direction: column;
+  row-gap: 24px;
+}
+
+.login__inputs-wrapper {
+  display: flex;
+  flex-direction: column;
+  /* Figma [000] 6097:31942 입력폼 — 입력칸 사이 12 */
+  row-gap: 12px;
+}
+
+.login__auto-login {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  /* 폼 간격 24 에서 8 을 당겨 입력칸과 16 (Figma 6098:51493 gap 16) */
+  margin-top: -8px;
+  color: #15171c;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: -0.26px;
+  cursor: pointer;
+
+  /* Figma checkbox(사용) 16×16 (6098:51489, 컴포넌트 6098:51472):
+     기본 = 흰 바탕 · 안쪽 1px #D9D9D9 · r3
+     체크 = #556EE6 + 흰 표시 (선 2.5 · round). 컴포넌트는 18 이고 표시가 SCALE 이라
+            16 칸에서는 M3.556 8.296 L6.291 10.667 L12.444 5.333 (6098:51475)
+     비활성화 = #A1A8BE 10% 바탕 · 1px #A1A8BE (6098:51478)
+     브라우저 기본 체크박스(파란 accent)는 이 모양을 낼 수 없어 직접 그린다 */
+  input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    appearance: none;
+    background-color: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:checked {
+      background: #556ee6 url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2016%2016%22%20fill=%22none%22%3E%3Cpath%20d=%22M3.556%208.296L6.291%2010.667L12.444%205.333%22%20stroke=%22%23fff%22%20stroke-width=%222.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+      border-color: #556ee6;
+    }
+
+    &:disabled {
+      background-color: rgba(161, 168, 190, 0.1);
+      border-color: #a1a8be;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.login__button {
+  display: flex;
+  height: 50px;
+  width: 100%;
+  padding: 10px 22px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  text-align: center;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 140%;
+  color: white;
+  border-radius: 10px;
+  border: none;
+  background: #0075ff;
+  cursor: pointer;
+  transition: 0.2s ease-in;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,203 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+.entry-form {
+    @include form-field-states;
+
+    display: flex;
+    flex-direction: column;
+    row-gap: 0;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 0;
+    background: #fff;
+    overflow: hidden;
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 0;
+      border-top: 1px solid var(--color-line-primary);
+    }
+  
+    &__field {
+      display: flex;
+      align-items: center;
+      column-gap: 8px;
+      min-height: 48px;
+      padding: 0 8px 0 0;
+      box-sizing: border-box;
+      border-right: 1px solid var(--color-line-primary);
+      border-bottom: 1px solid var(--color-line-primary);
+      min-width: 0;
+      /* 값 칸 바탕 — ver.2/Background/White/Secondary (Figma 6128:61631) */
+      background: var(--color-bc-light-secondary);
+  
+      &--full {
+        align-items: flex-start;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+  
+      .custom__select {
+        width: 100%;
+
+        /* 작업장·작업자·설비·금형 콤보(CodeSelectBox = dx-dropdownbox) — 시안 6128:61413 의
+           입력칸 32. 아래 .dx-selectbox 규칙은 이 콤보에 걸리지 않아 28 로 보였다 */
+        .custom__select-dropdown {
+          height: 32px;
+        }
+  
+        .dx-selectbox {
+          height: 32px;
+          min-height: 32px;
+  
+          .dx-texteditor-input {
+            height: 100%;
+            min-height: 32px;
+            padding-top: 0;
+            padding-bottom: 0;
+          }
+        }
+      }
+  
+      .customer-input__wrapper {
+        display: inline-block !important;
+
+        .entry-form__input {
+          height: 32px;
+          min-height: 32px;
+          padding-top: 0;
+          padding-bottom: 0;
+          box-sizing: border-box;
+        }
+      }
+    }
+  
+    /* Figma 6128:61630 — 라벨 120 · Body-14-R, VER.4 폼 라벨 (#434A4F · 흰 글자 · 선 #A4A7A9) */
+    &__label {
+      width: 120px;
+      flex-shrink: 0;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      /* 행 사이 선은 칸(`__field`)의 아래 선 · 표 위 선(#D6D6D6)이다 — 라벨 몫만 위아래 1 씩
+         넘쳐 #A4A7A9 로 덮는다 ([1304] 폼처럼 라벨 칸의 선은 #A4A7A9) */
+      margin: -1px 0;
+      border-top: 1px solid var(--form-label-line);
+      border-right: 1px solid var(--form-label-line);
+      border-bottom: 1px solid var(--form-label-line);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--form-label-text);
+      background: var(--form-label-bg);
+    }
+
+    &__readonly-control {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+
+    &__lock-icon {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      width: 12px;
+      height: 15px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+  
+    &__input,
+    &__textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #d9dee8;
+      border-radius: 8px;
+      padding: 0 12px;
+      min-height: 32px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+      background: #fff;
+    }
+  
+    &__input {
+      height: 32px;
+
+      &.dx-texteditor {
+        min-height: 32px;
+
+        .dx-texteditor-input {
+          min-height: 32px;
+          padding-top: 0;
+          padding-bottom: 0;
+        }
+      }
+  
+      &--readonly {
+        background: #f0f2f5;
+      }
+    }
+  
+    &__textarea {
+      resize: none;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: none;
+      outline: none;
+      border-radius: 8px;
+      border: 1px solid var(--color-line-primary);
+      background: #fff;
+  
+      &:focus {
+        border: 1px solid #0075ff;
+        box-shadow: 0 0 0 4px #0075ff1a !important;
+      }
+  
+      &.error-input {
+        border-color: #ff5b5b;
+      }
+    }
+  
+    .custom-input__shadow {
+      box-shadow:
+        0 1px 2px 0 #1018280a,
+        0 1px 2px 0 rgba(16, 24, 40, 0.04);
+    }
+  
+    .entry-form__field--full {
+      height: auto;
+      min-height: 0;
+      padding: 0 8px 8px 0;
+      border-bottom: 0;
+
+      .entry-form__label {
+        padding-top: 8px;
+      }
+
+      .entry-form__textarea {
+        align-self: stretch;
+        height: calc(100% - 8px);
+        min-height: 120px;
+        margin-top: 8px;
+      }
+    }
+  }

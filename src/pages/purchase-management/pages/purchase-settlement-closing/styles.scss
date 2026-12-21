@@ -1,0 +1,84 @@
+/* 두 패널을 ResizableLayout 하나로 감싸므로 스플리터가 크기를 담당한다 */
+.settlement-closing {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  .resizable-layout__pane > .settlement-supplier-list,
+  .resizable-layout__pane > .settlement-purchase-detail {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/*
+ * 조건 영역은 시안(6425:91220)대로 2열 × 2행 —
+ * 왼쪽 열: 마감년월 / 마감유무, 오른쪽 열: 거래처 / 검색.
+ * 기본 `검색` 줄을 끄고 두 열을 children 으로 직접 넣었으므로,
+ * FilterGroup 의 [라벨 | 필드] 그리드는 한 칸만 쓰면 된다.
+ */
+.settlement-closing-page .filter__fields-children {
+  column-gap: 16px;
+}
+
+.settlement__filter-col {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px; /* 시안 y92 · y128 — 28 + 8 + 28 */
+}
+
+.settlement__filter-field {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+/* 시안 치수 — 라벨 45, 왼쪽 입력 127, 오른쪽 입력 270 */
+.settlement-closing-page .filter__label {
+  width: 45px;
+}
+
+.settlement__closed {
+  width: 127px;
+}
+
+.settlement__customer {
+  width: 270px;
+}
+
+/* `.filter .filter__search` 가 280px 을 잡고 있어 클래스 하나로는 못 이긴다 */
+.settlement-closing-page .filter__search {
+  width: 270px;
+}
+
+/*
+ * 스플리터가 두 그리드에 pane 높이를 그대로 주므로, 행이 적으면 DevExtreme 이
+ * 남은 높이를 `.dx-freespace-row` 한 줄로 채운다. showColumnLines 를 켜 둔 탓에
+ * 그 빈 줄의 셀에도 컬럼 선이 그려져, 세로줄이 패널 바닥까지 늘어져 보였다
+ * (2026-08-27 지적 — 이 화면과 구매발주등록에서만 눈에 띈다. 다른 화면은
+ *  그리드가 행 높이만큼만 자라서 빈 줄이 생기지 않는다).
+ *
+ * 다른 화면들이 쓰는 처리와 같다 — 생산실적등록, 품목마스터관리, 자주검사항목관리.
+ */
+.settlement-closing .dx-freespace-row {
+  display: none !important;
+}
+
+/*
+ * 리본 — 시안(6425:91392)은 마감 · 마감취소 · 인쇄를 한 묶음으로 두고 간격이
+ * 모두 8 이다. 공통 규칙(화면 고유 버튼끼리 12, 묶음 경계 24 — [1402] [1502]
+ * [1201])은 이 화면에만 맞지 않아 여기서만 덜어낸다.
+ */
+.settlement-closing-page {
+  .ribbon-actions__item--group-start,
+  .ribbon-actions__item--custom + .ribbon-actions__item--custom {
+    margin-left: 0;
+  }
+}
+
+/* 마감된 행 — 노션 설명의 "마감 → 비활성화" */
+.settlement-row--closed td {
+  color: #a6a6a6;
+}

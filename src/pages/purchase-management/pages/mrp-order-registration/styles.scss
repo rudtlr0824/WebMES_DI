@@ -1,0 +1,104 @@
+/* [1506] MRP발주등록 — 시안 6507:66745 */
+
+/* 조회 조건 — 시안 6507:66897: 라벨 열 + 칸 열의 두 줄. 공용 FilterGroup 의 DOM 은
+   그대로 두고 윗줄 기간(발주일자) 아래에 수주일자 · 수주번호 줄을 놓는다
+   (PPT 2쪽: 수주번호는 수주일자 옆으로 — 소요량 전개와 같은 방식) */
+.mrp-order-filter {
+  .filter__row-fields:first-of-type {
+    display: contents;
+  }
+
+  .filter__date-wrapper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .mrp-order__filter-label {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .mrp-order__filter-row {
+    display: flex;
+    grid-column: 2;
+    grid-row: 2;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  .mrp-order__date-range {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  /* 기간과 수주번호 사이 16 (시안 323 → 339) */
+  .mrp-order__order-label {
+    margin-left: 8px;
+  }
+
+  /* 검색(검수3 #66) — 시안에 없는 칸. 공통 자리(셋째 줄)에 두면 리본이 88 → 124 로
+     높아져, 비어 있는 윗줄 기간 옆에 둔다. 아랫줄 `수주번호` 와 같은 열에서 시작한다 */
+  .filter__fields {
+    grid-template-columns: minmax(45px, max-content) max-content max-content max-content;
+  }
+
+  .mrp-order__filter-row {
+    grid-column: 2 / -1;
+  }
+
+  .filter__fields > .filter__label:last-of-type {
+    grid-column: 3;
+    grid-row: 1;
+    margin-left: 8px;
+  }
+
+  .filter__fields > .filter__row-fields:last-of-type {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+
+/* 시안 칸은 123 이지만 수주번호(`S261007-0031` 89px)와 지우기 단추(34)가 함께
+   들어가지 않아 150 에서도 `S261007-…` 로 잘렸다 */
+.mrp-order__order-no {
+  width: 170px;
+}
+
+.mrp-order-registration {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 발주 마스터 정보 · 매입처 목록 · 소요량 목록 — 헤더 아래 표가 남은 높이를 다 쓰고
+   그 안에서 굴러 머리글이 고정된다 */
+.mrp-list {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* 행이 적으면 남은 높이를 채우는 빈 줄에도 세로선이 그려졌다 (구매발주등록과 같다) */
+  .dx-freespace-row {
+    display: none !important;
+  }
+
+  /* 소요량 목록 머리글 `추가` — 시안 Button 24 · Body-12-R (6507:67103) */
+  &__header-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+/* 상세정보 넷째 줄의 `발주비고` — 시안 6507:67002 는 두 칸 폭(887) */
+.mrp-order-details .order-info-form__field--span2 {
+  grid-column: span 2;
+}

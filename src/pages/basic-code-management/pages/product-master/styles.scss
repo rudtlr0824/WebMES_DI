@@ -1,0 +1,463 @@
+@use "@/shared/assets/styles/grid-cell-states" as cell;
+
+.product-master-page {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 세 줄이 최소 높이(ProductMasterWorkspace 의 MIN_ROW_HEIGHT)까지 줄어도
+   모자랄 만큼 화면이 낮을 때만 화면 전체를 세로로 스크롤한다. 예전에는
+   .page-wrapper 의 overflow hidden 에 맨 아래 줄(공정유형·맵핑)이 잘려 볼 수
+   없었다 (2026-10-06) */
+.page-wrapper.product-master-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* VER.3 [1109] 제품마스터관리 (4867:30124) — 줄 높이 288.5 · 288.5 · 303
+   (제품목록 / BOM / 공정유형·맵핑) 비율로 화면을 나누고, 줄 사이 스플리터로
+   높이를 바꾼다. 예전에는 줄마다 시안 높이를 최소로 묶어(합계 896) 화면 비율
+   100% (1920 × 1080 브라우저)에서도 맨 아래 줄이 잘려 스크롤해야 했다 (검수4 #36) */
+.product-master__workspace {
+  display: flex;
+  flex: 1 0 0;
+  /* 세 줄 × 150 + 스플리터 8 × 2 + 이중선 2 × 4 */
+  min-height: 474px;
+}
+
+.product-master__row {
+  display: grid;
+  flex: 1 1 0;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+
+  &--full {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 공정유형 | 이동 · 생산구분 | 맵핑 — 좌우 같은 폭 */
+  &--bottom {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.product-master__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+  /* 리스트 헤더(.panel__header)가 카드 위쪽에 딱 붙도록 안쪽 여백 제거
+     (유진선 2026-08-07) */
+  overflow: hidden;
+}
+
+/* 패널 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+
+/*
+ * VER.3 [1109] 네 그리드 공통 (제품목록 4867:30125 · BOM 4880:30524 ·
+ * 공정유형 4867:30217 · 맵핑 4867:30258):
+ * 그리드가 리스트 헤더 바로 아래에서 패널 끝까지 채우고 안쪽 테두리가 없다.
+ * 컬럼 헤더는 Body-12-M #2C313A. 왼쪽 20px 손잡이 열 — 머리칸은 헤더
+ * 배경, 행마다 좌우 1px 선. 순서를 옮기는 목록(BOM·맵핑)에만 ••/••/••
+ * (Pretendard Light 8px #111). 선택 행에서는 손잡이 칸도 행 색이 된다.
+ * (설비금형연계관리가 같은 클래스를 빌려 쓰므로 이 화면으로 한정한다)
+ */
+.product-master-page {
+  .product-master__panel-scroll {
+    min-height: 0;
+    overflow: hidden;
+    border: none;
+  }
+
+  .dx-datagrid-headers .dx-header-row > td {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 135%;
+    color: #2c313a;
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+  }
+
+  .dx-datagrid .dx-command-drag,
+  .dx-datagrid td.product-master__row-handle {
+    width: 20px !important;
+    min-width: 20px !important;
+    padding: 0 !important;
+  }
+
+  .dx-datagrid-rowsview .dx-row > td.dx-command-drag,
+  .dx-datagrid-rowsview .dx-row > td.product-master__row-handle {
+    border-left: 1px solid var(--color-line-primary) !important;
+    border-right: 1px solid var(--color-line-primary) !important;
+    text-align: center;
+  }
+
+  .dx-datagrid-headers .dx-header-row > td.dx-command-drag,
+  .dx-datagrid-headers .dx-header-row > td.product-master__row-handle {
+    border-left: 1px solid var(--color-line-primary);
+  }
+}
+
+.product-master__drag-dots {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 300;
+  line-height: 4px;
+  color: #111;
+  letter-spacing: -1px;
+}
+
+/* 품번은 고정 열 — DevExtreme 이 고정 경계에 2px #DDD 선을 그어 품번|품명
+   사이가 두 줄처럼 보였다. 시안([1109])은 다른 열과 같은 1px 선 */
+.product-master__table--product-list-cols
+  .dx-datagrid
+  .dx-datagrid-sticky-columns
+  .dx-datagrid-table
+  .dx-row
+  td.dx-datagrid-sticky-column-border-right {
+  border-right: 1px solid var(--color-line-primary);
+}
+
+.product-master__panel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &--mapping {
+    flex-wrap: nowrap;
+  }
+}
+
+.product-master__toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.product-master__toolbar-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.product-master__header-btn {
+  padding: 5px;
+}
+
+.product-master__panel-error {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #e11d48;
+  background: #fff1f2;
+  border-radius: 6px;
+}
+
+.product-master__panel-scroll {
+  flex: 1;
+  min-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--color-line-primary);
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+}
+
+/*
+ * BOM jadvali — class nomlari (`mold-code__*`) JSX bilan mos;
+ * stillar faqat shu sahifada, tashqi mold papkasiga bog‘liq emas.
+ */
+/* BOM 도 다른 패널과 같이 리스트 헤더가 패널 끝에 붙는다 (시안 [1109]) —
+   예전 12px 안쪽 여백 때문에 BOM 만 안으로 들어가 보였다 */
+.product-master__panel--bom-mold {
+
+  .mold-code__table-error {
+    margin: 0 0 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #e11d48;
+    background: #fff1f2;
+  }
+
+  .mold-code__table-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+
+    .mold-code__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 20px;
+
+      &-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        column-gap: 8px;
+      }
+
+      &-btn {
+        padding: 5px;
+      }
+
+      .product-master__bom-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+
+        .mold-code__table-info {
+          font-size: 14px;
+          color: #666;
+          font-weight: 500;
+        }
+      }
+    }
+
+    /* VER.3 [1109] BOM (4880:30524) — 그리드가 패널 아래 끝까지 채우고,
+       안쪽 테두리 없이 리스트 헤더 바로 아래에 붙는다 */
+    /* 금형코드관리의 같은 이름 규칙(1px 테두리)이 전역으로 실려 와서 없앤다 */
+    .mold-code__table-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border: none;
+    }
+
+    .dx-datagrid-headers {
+      border-left: none;
+      border-right: none;
+    }
+
+    .dx-data-row.mold-code__row--new {
+      outline: 1px solid #0075ff !important;
+
+      > td {
+        border-bottom: 1px solid #0075ff !important;
+      }
+
+      > td:first-child {
+        border-left: 1px solid #0075ff !important;
+      }
+
+      > td:last-child {
+        border-right: 1px solid #0075ff !important;
+      }
+    }
+  }
+
+  /* 편집 셀 상태 — 공통 D-4 (편집 중 #F1F4F9 + 아래 파란 1.5px,
+     수정됨 #FFFBF1, 필수 누락 #FFF2F2 + 경고 아이콘). 시안 6120:75494 와 같다 */
+  @include cell.grid-cell-states;
+
+}
+
+.product-master__transfer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 4px;
+  min-width: 100px;
+}
+
+.product-master__transfer-arrows {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+
+.product-master__transfer-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 36px;
+  border: 1px solid var(--color-line-primary);
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background: var(--color-status-select);
+    border-color: #cbd5e1;
+  }
+}
+
+/*
+ * 공정유형 ↔ 맵핑 이동 열 — Figma [1109] 4867:30247.
+ * 36 폭 · 버튼 36×36 (#FCFCFC, 0.5px #D6D6D6, r2) · 간격 4 · 세로 가운데.
+ * (설비금형연계관리도 같은 클래스를 쓴다)
+ */
+.process-transfer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 4px;
+  width: 36px;
+}
+
+.process-transfer__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #414956;
+  background: var(--color-bc-light-secondary);
+  border: 0.5px solid var(--color-line-primary);
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+/* 시안의 4 × 8 은 너무 작다는 의견으로 8 × 12 (검수4 #36) — 원본 svg 는 8 × 4 라
+   쓰는 쪽에서 preserveAspectRatio="none" 으로 늘린 뒤 돌린다 */
+.process-transfer__triangle {
+  width: 12px;
+  height: 8px;
+
+  &--left {
+    transform: rotate(90deg);
+  }
+
+  &--right {
+    transform: rotate(-90deg);
+  }
+}
+
+/* 제품마스터관리 — 위에 생산구분 콤보, 아래 ◀ ▶ (검수4 #37). 콤보는 공통 Select
+   (높이 28, 오른쪽 여백 31) 라 `사내제작` 이 다 보이도록 열을 96 으로 넓힌다 */
+.process-transfer--with-kind {
+  align-items: center;
+  width: 96px;
+
+  .custom__select {
+    width: 100%;
+  }
+
+  /* 화살표 자리는 DevExtreme 버튼 칸(34)이 이미 비워 둔다 — 공통 여백 31 까지
+     더하면 글자 칸이 22 뿐이라 `사내제작`(49)이 `사...` 로 잘렸다 */
+  .custom__select-dropdown .dx-texteditor-input {
+    padding-right: 0;
+  }
+}
+
+.product-master__transfer-triangle {
+  display: block;
+  flex-shrink: 0;
+}
+
+.product-master__table {
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+
+    .dx-data-row .dx-texteditor-input {
+      background: var(--color-status-select) !important;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-top: none !important;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-datagrid-headers .dx-header-row > td,
+  .dx-header-row.dx-datagrid-headers > th {
+    border-top: none !important;
+  }
+
+  .dx-datagrid-rowsview .dx-data-row:last-child > td {
+    border-bottom: none !important;
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+}
+
+@media (max-width: 1200px) {
+  .product-master__row--bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .product-master__transfer {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .process-transfer {
+    flex-direction: row;
+    justify-self: center;
+    width: auto;
+  }
+
+  .product-master__transfer-arrows {
+    flex-direction: row;
+  }
+}
+
+/* 조회 조건 구분 — 공용 리본(FilterGroup) 안. 아랫줄 검색과 같은 모양·자리
+   (Figma 4790:40010: 라벨 45 Body-12-R #FFF · 간격 8 · 입력칸 270×28).
+   예전에는 라벨이 14px #111 이라 어두운 리본 위에서 검게 보였고, 셀렉트도
+   190×36 회색이라 검색 칸과 시작 위치·높이가 어긋났다 (2026-10-06 피드백).
+   셀렉트의 높이·테두리·흰 바탕은 리본 공통 규칙(filter.scss)을 그대로 쓴다 */
+.product-master-filter {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+
+  .product-master-filter__label {
+    flex-shrink: 0;
+    width: 45px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .product-master-filter__select {
+    width: 270px;
+  }
+}

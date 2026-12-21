@@ -1,0 +1,22 @@
+/*
+ * 테두리는 공통 `.panel` 하나만 — 예전에는 패널 안쪽 여백 16 과 #E0E2E6 테두리가
+ * 겹쳐 리스트 헤더가 패널 위에서 17px 내려와 떠 보였다 (하산 2026-10-17 PPT 9쪽).
+ * [1600] 품목 가입고 · [1601] 품목 정입고와 같은 처리 (#497 · #501).
+ * 그리드 바깥 선과 머리글 위 선은 `.panel` 안 그리드 공통 규칙이 지운다 (overrides.scss).
+ *
+ * 클래스 이름은 이 화면만의 것 — 기타출고(other-items-shipped)도 전역 `.item-management`
+ * 에 옛 여백·테두리를 주고 있어, 그 화면 스타일이 먼저 실리면 이 규칙을 덮었다
+ * ([1600] `.order-information` → `.order-subscription-info` 와 같은 이유).
+ */
+.other-items-detail {
+  position: relative;
+  contain: strict;
+  width: 100%; /* VER.3 D-2: 폭은 스플리터가 정한다 */
+
+  /* 헤더는 공통 리스트 헤더(.panel__header)로 대체 — 유진선 2026-08-07 */
+  .table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+}

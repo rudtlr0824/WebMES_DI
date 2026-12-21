@@ -1,0 +1,55 @@
+.membership-status {
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 20px;
+
+    &-text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #666;
+    }
+
+    &-btn {
+      width: 76px;
+      padding: 6px;
+    }
+  }
+
+  /* 목록 패널이 화면 높이를 다 쓰고, 그리드는 그 안에서 스크롤한다 */
+  > .panel {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .table-wrapper {
+    position: relative;
+    contain: strict;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+/* 조회단의 `거래처` — 기간 오른쪽에 라벨 + 드롭다운 (가입고 내역 팝업과 같은 조건).
+   기간 끝에서 16, 라벨 칸 45 · 간격 8 · 칸 270 — [1604] · [1609] 와 같은 값
+   (전에는 8 만 띄우고 라벨이 글자 폭 31 이라 칸이 당겨졌다) */
+.membership-status__filter-field {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  margin-left: 8px;
+
+  > .filter__label {
+    min-width: 45px;
+  }
+}
+
+.membership-status__customer {
+  width: 270px;
+}

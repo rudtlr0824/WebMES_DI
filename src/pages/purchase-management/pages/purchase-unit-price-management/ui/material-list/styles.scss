@@ -1,0 +1,16 @@
+.unit-price-material-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  /* 시안은 각진 모서리 — 래퍼에는 radius 없음 (2026-08-07) */
+
+  &__table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__table {
+    height: 100%;
+  }
+}

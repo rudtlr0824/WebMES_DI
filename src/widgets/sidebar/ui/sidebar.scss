@@ -1,0 +1,348 @@
+/*
+ * VER.4 왼쪽 메뉴 — 시안 7284:75311 · 7069:69937 · 7257:75047 · 7069:70364 실측.
+ * 2026-10-26 시안 수정 반영 (유진선 [Front] 수정사항 2: 글자색 더 어둡게 · 하위 메뉴 펼침 ·
+ * 구분선 대신 배경색) — 7257:75047 · 7069:70364 다시 잼.
+ *
+ * 아이콘 메뉴 68: #FCFCFC, 위·오른쪽·아래 1px #D6D6D6.
+ *   `메뉴` 머리 32 (Regular 14 #111, 아래 선) · 1뎁스 60 (아이콘 24 + 2 + 글자, 가운데)
+ *   기본 아이콘 #666 · 글자 Medium 11 #666 / 고름 바탕 #97C5E4 20% · 아이콘 #0075FF ·
+ *   글자 SemiBold 12 #0075FF.
+ * 펼침 메뉴 240: #FCFCFC, 오른쪽·아래 1px #D6D6D6.
+ *   머리 32 (안쪽 8 / 12, 제목 Regular 14 #111, 오른쪽 핀 · 닫기 16 사이 8)
+ *   2뎁스 38 (왼쪽 12, Regular 14 #111) / 고름 #97C5E4 20% · SemiBold 14 #0075FF
+ *   묶음 38 (왼쪽 8 + 화살표 16 + 8, Regular 14 #111) — 펼친 묶음은 선 없이 바탕 #F1F4F9
+ *   (묶음 머리 Medium). 그 안 3뎁스 38 (왼쪽 32, Regular 14 #111) /
+ *   고름 #97C5E4 40% · Medium 14 #0075FF.
+ */
+.sidebar {
+  --rail-width: 68px;
+  --flyout-width: 240px;
+  --sidebar-line: var(--color-line-primary); /* #D6D6D6 */
+  /* 아이콘 메뉴 글자 · 아이콘 */
+  --sidebar-text: #666666;
+  /* 펼침 메뉴 글자 — 더 어둡게 (2026-10-26) */
+  --flyout-text: #111111;
+  --sidebar-active: var(--color-primary); /* #0075FF */
+
+  display: flex;
+  flex-shrink: 0;
+  height: calc(100vh - var(--header-height));
+  background: var(--color-bc-light-secondary); /* #FCFCFC */
+
+  /* ---------- 아이콘 메뉴 (68) ---------- */
+  &__rail {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--rail-width);
+    height: 100%;
+    /* 선은 안쪽 그림자로 — border 는 1뎁스 칸 폭을 67 로 줄인다 */
+    box-shadow:
+      inset 0 1px 0 var(--sidebar-line),
+      inset -1px 0 0 var(--sidebar-line),
+      inset 0 -1px 0 var(--sidebar-line);
+  }
+
+  &__rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--flyout-text);
+    border-bottom: 1px solid var(--sidebar-line);
+  }
+
+  &__rail-list {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__rail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 2px;
+    width: 100%;
+    height: 60px;
+    padding: 0;
+    font-family: inherit;
+    color: var(--sidebar-text);
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &.is-active {
+      color: var(--sidebar-active);
+      background: rgb(151 197 228 / 20%);
+
+      .sidebar__rail-label {
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__rail-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__rail-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 펼침 메뉴 (240) ---------- */
+.flyout {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--flyout-width);
+  height: 100%;
+  box-shadow:
+    inset 0 1px 0 var(--sidebar-line),
+    inset -1px 0 0 var(--sidebar-line),
+    inset 0 -1px 0 var(--sidebar-line);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 4px;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 12px;
+    margin-right: 1px;
+    border-bottom: 1px solid var(--sidebar-line);
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--flyout-text);
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  &__icon-btn {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    color: var(--sidebar-text);
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* 시안은 고정된 모습(#666 채운 핀)만 그렸다 — 풀면 흐린 색으로 둔다 */
+    &[aria-pressed="false"] {
+      color: #b4b5b9;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    margin-right: 1px;
+    margin-bottom: 1px;
+    overflow-y: auto;
+  }
+
+  /* 검색 — 안쪽 8 / 12, 입력 215×32 흰 바탕 1px #D6D6D6 r4, 돋보기 16 오른쪽 */
+  &__search {
+    position: relative;
+    padding: 8px 12px;
+  }
+
+  &__search-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 24px 0 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #111;
+    background: #fff;
+    border: 1px solid var(--sidebar-line);
+    border-radius: 4px;
+    outline: none;
+
+    &:focus {
+      border-color: var(--sidebar-active);
+    }
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    /* 2뎁스 메뉴 38 — 글자 왼쪽 12 */
+    &--item {
+      height: 38px;
+      padding-left: 12px;
+      color: var(--flyout-text);
+
+      &.is-active {
+        font-weight: 600;
+        color: var(--sidebar-active);
+        background: rgb(151 197 228 / 20%);
+      }
+    }
+
+    /* 묶음 38 — 화살표 16 (왼쪽 8) + 8 + 글자 */
+    &--group {
+      column-gap: 8px;
+      height: 38px;
+      padding-left: 8px;
+      color: var(--flyout-text);
+    }
+
+    /* 묶음 안 3뎁스 38 — 글자 왼쪽 32 */
+    &--nested {
+      height: 38px;
+      padding-left: 32px;
+      color: var(--flyout-text);
+
+      &.is-active {
+        font-weight: 500;
+        color: var(--sidebar-active);
+        background: rgb(151 197 228 / 40%);
+      }
+    }
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* 펼친 묶음 — 위아래 선 대신 바탕색으로 나눈다 */
+  &__group.is-open {
+    background: #f1f4f9;
+
+    > .flyout__row--group {
+      font-weight: 500;
+    }
+  }
+
+  /* 최근 검색 머리 (시안 7437:80659) — 위 1px 선, 안쪽 8 / 12,
+     `최근` Regular 12 #666 · 오른쪽 `전체 삭제` Regular 10 #666 */
+  &__recent-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #666;
+    border-top: 1px solid var(--sidebar-line);
+  }
+
+  &__recent-clear {
+    padding: 0;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.35;
+    color: #666;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--flyout-text);
+    }
+  }
+
+  /* 검색 결과 · 최근 검색 한 줄 — 올리거나 ↑↓ 로 고르면 #97C5E4 20% (시안 Menu/2Depth/Hover),
+     최근 검색은 그때 오른쪽 12 에 휴지통 16 이 나온다 */
+  &__search-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    > .flyout__row {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &:hover,
+    &.is-cursor {
+      background: rgb(151 197 228 / 20%);
+
+      .flyout__recent-delete {
+        visibility: visible;
+      }
+    }
+  }
+
+  &__recent-delete {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: flex;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transform: translateY(-50%);
+    visibility: hidden;
+
+    &:focus-visible {
+      visibility: visible;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

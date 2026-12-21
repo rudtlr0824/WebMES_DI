@@ -1,0 +1,103 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 var(--header-height);
+  height: var(--header-height);
+  padding: 0 24px;
+  background: var(--color-bc-light-tertiary);
+
+  .header__heading {
+    margin: 0;
+    /* Figma [1109] TOP 6010:182513 — Headline 1, Text-icon/Black/Secondary */
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+    color: var(--color-tertiary); /* #414956 */
+  }
+
+  /* 글자 모양은 제목 그대로 — 버튼 기본 모양만 지운다 */
+  .header__home {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .header__dropdown {
+    .dx-button {
+      border-width: 0;
+    }
+  }
+
+  .header__dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    column-gap: 4px;
+
+    .header__dropdown-trigger {
+      display: flex;
+      align-items: center;
+      column-gap: 4px;
+      /* Figma 6010:182514: 이름·화살표가 오른쪽 여백 24 에 바로 붙는다 */
+      padding: 4px 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .dropdown__text {
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 135%; /* Body-14-M */
+      color: #111;
+    }
+
+    .header__dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 1000;
+      margin-top: 4px;
+      min-width: 120px;
+      padding: 4px 0;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header__dropdown-item {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      background: none;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: #111;
+
+      &:hover:not(:disabled) {
+        background: #f3f4f6;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* 사용자 메뉴 화살표 — Figma TOP `Icon/Arrow down` (6010:182519) 은 선 굵기 1.5
+   (select 의 같은 아이콘은 1.25 라 파일 기본값이 1.25) */
+.header .header__dropdown-trigger svg path {
+  stroke-width: 1.5;
+}

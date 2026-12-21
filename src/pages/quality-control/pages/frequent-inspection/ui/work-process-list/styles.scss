@@ -1,0 +1,184 @@
+.work-process-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  border: 1px solid var(--color-line-primary);
+  overflow: hidden;
+
+  /* 스크롤은 표가 한다 (height 100%) — 이 칸은 표 자리와 불러오는 중 덮개만 잡는다 */
+  &__scroll {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__grid {
+    min-width: 100%;
+  }
+
+  /* 진행이력 `완료` — 자주검사 현황의 OK 배지와 같은 색 (#CDF1DF · #10C469) */
+  &__stage-done {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: normal;
+    color: #10c469;
+    background: #cdf1df;
+    border-radius: 100px;
+  }
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #2c313a;
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  &__spinner {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid #d8e1ee;
+    border-top-color: #3b82f6;
+    animation: work-process-spin 0.8s linear infinite;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 20px;
+    padding: 12px 20px;
+    background-color: #f1f4f9;
+  }
+
+  &__header-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__header-right {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  &__heading {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 150%;
+    color: #08192d;
+  }
+
+  &__text {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #666;
+  }
+
+  .dx-header-row {
+    border-bottom: none !important;
+  }
+
+  .dx-bordered-bottom-view {
+    border: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #fff;
+    box-shadow: 0 1px 0 var(--color-line-primary);
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+
+  /* 머리글 — 시안 6097:52283: 두 줄(진행이력 / 초물·중물·종물)이 18 씩 36,
+     나머지 칸은 두 줄을 합친 36. 글자는 공통 머리글과 같은 12/500.
+     예전에는 줄마다 24(28) 라 49 였고 진행이력 줄만 14px 였다 */
+  .dx-header-row td {
+    vertical-align: middle !important;
+    height: 18px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-color: var(--color-line-primary) !important;
+  }
+
+  /* `진행이력` 과 초물 · 중물 · 종물 사이 가로선 — 공통 머리글이 `border-bottom: none !important`
+     라 선이 지워져 두 줄이 한 칸처럼 보였다 (자주검사 현황 검수3 #117 과 같은 규칙) */
+  .dx-header-row td.work-process-list__stage-band {
+    border-bottom: 1px solid #a4a7a9 !important;
+  }
+
+  .dx-data-row {
+    & td {
+      height: 48px !important;
+      border-bottom: 1px solid var(--color-line-primary) !important;
+    }
+
+    // &:nth-last-child(2) td {
+    //   border-bottom: none !important;
+    // }
+  }
+
+  .dx-row.dx-selection > td {
+    background-color: var(--color-status-select) !important;
+    color: var(--color-t-dark-primary) !important;
+  }
+
+  .dx-header-row .progress-history {
+    padding: 0 !important;
+  }
+
+  /* 정렬 표시 칸(빈 칸이어도 20) 이 18 줄을 20.7 로 밀어 올렸다 — 글자 줄(16.2)에 맞춘다 */
+  .dx-header-row .dx-column-indicators {
+    height: 16px;
+    line-height: 16px;
+  }
+
+  .progress-history.top {
+    border-bottom: 1px solid var(--color-line-primary) !important;
+  }
+}
+
+@keyframes work-process-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

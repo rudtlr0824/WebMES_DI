@@ -1,0 +1,18 @@
+@mixin dimmed-unused-row {
+  // 화면 스타일시트가 `.dx-row.dx-data-row > td` 에 `color: #111 !important` 를
+  // 주는 곳이 있어(시스템분류코드·품목그룹관리 등) `.row-disabled > td` 만으로는
+  // 같은 !important 끼리 특정도에서 밀려 흐린 색이 전혀 먹지 않았다.
+  // 행 클래스를 함께 걸어 한 단계 올린다.
+  // 미사용 행 글자 — 시안 [1004] 6175:56141: #A4A7A9 (ver.2/Line/Secondary)
+  .row-disabled > td,
+  .dx-row.dx-data-row.row-disabled > td {
+    color: #a4a7a9 !important;
+  }
+
+  // A selected row must remain visually selected even when it is inactive.
+  .dx-row.dx-data-row.dx-selection.row-disabled > td,
+  .dx-row.dx-data-row.row-disabled.row-selected > td,
+  .row-disabled.row-selected > td {
+    color: #111 !important;
+  }
+}

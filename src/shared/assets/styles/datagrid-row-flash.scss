@@ -1,0 +1,19 @@
+/**
+ * 추가/저장 후 스크롤로 데려온 행을 잠깐 강조한다 (`useGridRowFocus`).
+ *
+ * 선택 행 배경은 overrides.scss 에서 `!important` 라 배경 애니메이션이 먹지
+ * 않는다 — 배경 위에 그려지는 inset 그림자로 덮었다가 걷어 낸다.
+ */
+@keyframes grid-row-flash {
+  from {
+    box-shadow: inset 0 0 0 100vmax rgba(0, 117, 255, 0.35);
+  }
+
+  to {
+    box-shadow: inset 0 0 0 100vmax rgba(0, 117, 255, 0);
+  }
+}
+
+.dx-datagrid .dx-datagrid-rowsview .dx-data-row.grid-row-flash > td {
+  animation: grid-row-flash 1.6s ease-out;
+}

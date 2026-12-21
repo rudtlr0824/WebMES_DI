@@ -1,0 +1,30 @@
+/* 구분 — 리본 조회칸 공통 폭 270 (시안 [1802] 6100:54424) */
+.equipment-management__filter-select {
+  width: 270px;
+}
+
+/* 이 화면만의 뿌리 클래스 — 예전에는 [1801] 품목도면관리와 같은
+   `.container.document-management` 를 써서 두 화면의 scss 가 서로에게 섞였다 */
+.container.equipment-management {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+
+  .equipment-management__split {
+    flex: 1;
+  }
+
+  /* 위 목록도 패널 끝까지 그리드가 채운다 — 행이 적어도 본문이 이어진다.
+     아래 이력 표는 공통 DrawingHistoryPanel (features/drawing-history) */
+  .equipment-list {
+    width: 100%;
+    height: 100%;
+  }
+
+  .equipment-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+  }
+}

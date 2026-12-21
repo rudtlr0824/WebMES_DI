@@ -1,0 +1,201 @@
+.equipment-mold-link-page {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+
+  .product-master__panel-scroll {
+    position: relative;
+    /* 표 바깥 선은 패널 테두리가 낸다 — 제품마스터관리([1109])처럼 안쪽 상자 선을 없앤다.
+       있으면 바깥 선과 헤더 아래 선이 2px 로 겹쳤다 (2026-10-14) */
+    border: none;
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+.equipment-mold-link__loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  color: #64748b;
+}
+
+.equipment-mold-link__workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.equipment-mold-link__row {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  flex: 1 1 0;
+
+  /* Yuqori/pastki bloklar o‘rtadan (50/50) bo‘linsin */
+  &--top {
+    min-height: 0;
+  }
+
+  &--bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
+    min-height: 0;
+    min-width: 0;
+  }
+}
+
+/* Top panel ham row balandligini to‘liq egallasin */
+.equipment-mold-link__row--top .product-master__panel {
+  height: 100%;
+}
+
+/* Bottom chap/o‘ng table panellari teng bo‘lib cho‘zilsin */
+.equipment-mold-link__row--bottom .product-master__panel {
+  height: 100%;
+}
+
+/* Ichki scroll konteynerlar parent balandligiga moslashsin */
+.equipment-mold-link__row--top .product-master__panel-scroll {
+  min-height: 0;
+  max-height: none;
+}
+
+.equipment-mold-link__row--bottom .product-master__panel-scroll {
+  min-height: 0;
+}
+
+.equipment-mold-link__tree-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* system-management/user-management — TreeView andoza */
+/* 줄(마우스 올림 · 선택 배경)이 패널 끝에서 끝까지 닿게 감싸는 여백은 두지 않는다.
+   예전 안쪽 여백 16 때문에 줄 배경이 패널 왼쪽·오른쪽·위에서 16 떨어져 떠 보였다
+   (하산 2026-10-17 PPT 15쪽). 글자·아이콘 자리는 그대로 — 그 16 은 줄 안쪽 여백으로
+   옮긴다 (아래 `.dx-treeview-item`). [1003] 사용자관리 트리처럼 줄 전체가 칠해진다 */
+.equipment-mold-link__treeview-wrapper {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.equipment-mold-link__treeview {
+  .tree-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-right: 16px;
+
+    .tree-item__left {
+      display: flex;
+      align-items: center;
+      column-gap: 6px;
+    }
+  }
+
+  .dx-treeview-item-without-checkbox.dx-state-focused > .dx-treeview-item {
+    color: black;
+    background-color: transparent;
+  }
+
+  /* 고른 금형 — 위 두 목록의 선택 행과 같은 색 (VER.3 #97C5E4).
+     포커스가 다른 곳으로 가도 선택 표시는 남는다 (DevExtreme 기본은 옅은 회색) */
+  .dx-treeview-node-is-leaf.dx-state-focused > .dx-treeview-item,
+  .dx-treeview-node-is-leaf.dx-state-selected > .dx-treeview-item {
+    background-color: var(--color-status-select);
+  }
+
+  .dx-item.dx-treeview-item {
+    padding: 0 0 0 16px;
+    height: 37px;
+    gap: 4px;
+  }
+
+  /* 금형 줄 — 들여쓰기 20 을 줄(li)이 아니라 칸 안쪽 여백으로 둔다. li 에 두면
+     마우스 올림·선택 배경이 20 들어간 곳부터 칠해졌다. 16 + 20 = 36 이라 연결선과
+     글자는 예전 자리 그대로다 */
+  .dx-treeview-node-is-leaf {
+    display: flex;
+    align-items: center;
+    height: 37px;
+    padding-left: 0;
+    color: #111;
+
+    > .dx-item.dx-treeview-item {
+      padding-left: 36px;
+    }
+
+    .dx-item.dx-treeview-item {
+      width: 100%;
+      gap: 12px;
+    }
+
+    .dx-treeview-expander-icon-stub {
+      position: relative;
+      height: 100%;
+      width: 1px;
+      background-color: var(--color-line-primary);
+
+      &::before {
+        position: absolute;
+        top: 50%;
+        content: "";
+        width: 12px;
+        height: 1px;
+        background-color: var(--color-line-primary);
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  /* 연계된 금형이 없으면 설비(뿌리)도 잎으로 그려져 연결선(|—)이 붙었다.
+     구버전 시안(4555:43076)의 뿌리에는 연결선이 없다 — 금형 줄에만 둔다 */
+  .dx-treeview-root-node.dx-treeview-node-is-leaf .dx-treeview-expander-icon-stub {
+    background-color: transparent;
+
+    &::before {
+      content: none;
+    }
+  }
+}
+
+.equipment-mold-link__tree-empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+@media (max-width: 1200px) {
+  .equipment-mold-link__row--bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-mold-link__row--bottom .process-transfer {
+    flex-direction: row;
+    justify-self: center;
+    width: auto;
+  }
+}

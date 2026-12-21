@@ -1,0 +1,15 @@
+/* 리본의 `구분` 조건 — FilterGroup 의 `검색` 줄과 같은 치수
+   (Figma 4790:40010: 라벨 45 · 간격 8 · 입력칸 270×28) */
+.item-master-filter__field {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.item-master-filter__label {
+  width: 45px;
+}
+
+.item-master-filter__select {
+  width: 270px;
+}

@@ -1,0 +1,72 @@
+.app-datepicker {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+
+  &__label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #666;
+  }
+
+  &__wrapper {
+    position: relative;
+  }
+
+  /* VER.3 Component 3 Date (Figma 6227:69187 `퇴사일`): 높이 28 · 1px #D6D6D6 · r4 · Drop shadow/XSmall.
+     값 Body-12-M #111 가운데 (시안 `flex-1 text-center`), 오른쪽은 [8 · 달력 16 · 8] 이라 여백 31 */
+  &__box {
+    height: 28px;
+    border-radius: 4px !important;
+    border: 1px solid var(--color-line-primary) !important;
+    box-shadow:
+      0 1px 2px 0 rgba(16, 24, 40, 0.04),
+      0 1px 2px 0 rgba(16, 24, 40, 0.04);
+
+    & .dx-dropdowneditor-icon {
+      &::before {
+        display: none;
+      }
+    }
+
+    & .dx-texteditor-input {
+      height: 26px;
+      min-height: 0;
+      padding: 0 31px 0 7px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 26px;
+      color: #111;
+      text-align: center;
+    }
+
+    &.error {
+      border-color: #ff5b5b !important;
+    }
+
+    .dx-button-content {
+      display: none !important;
+    }
+  }
+
+  &--disabled .app-datepicker__box {
+    background-color: #ebedf0 !important;
+  }
+
+  &__error-text {
+    font-size: 12px;
+    color: #ff5b5b;
+  }
+
+  &__icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* 그림일 뿐이라 클릭을 받지 않게 한다 — 이 아이콘이 날짜 칸 위를 덮어서
+       달력 아이콘을 눌러도 달력이 열리지 않았다 (2-test 수주등록 "달력 버튼
+       안눌림"). 클릭은 아래 날짜 칸으로 가서 달력이 열린다 */
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,30 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+/* VER.3 D-4: 품목 목록(편집 그리드) 셀 상태 — 왼쪽 트리는 편집 불가라 제외 */
+.bom-multi-level {
+  @include grid-cell-states;
+}
+
+/* 리본 조건 — 두 줄 (윗줄 분류 · 상위품번, 아랫줄 품명 · 규격). 리본 시안처럼
+   28 + 8 + 28 이라 리본 높이 88 은 그대로다. 한 줄이면 1615px 보다 좁은 창에서
+   조건이 오른쪽 추가·삭제 버튼 밑으로 들어가 검색 버튼이 가려졌다 (10-06).
+   [라벨 | 칸] 열을 맞춰 아랫줄 칸이 윗줄 칸과 같은 자리에서 시작한다.
+   `.bom-registration__filter` 는 다른 화면도 같이 쓰므로 이 화면 표시 클래스로만 건다 */
+.filter .bom-registration__filter.bom-registration__filter--two-rows {
+  display: grid;
+  /* 윗줄 끝에 검색(검수3 #66) — 셋째 [라벨 | 칸] 열 */
+  grid-template-columns: repeat(3, max-content max-content);
+  align-items: center;
+  justify-items: start;
+  column-gap: 8px;
+  row-gap: 8px;
+
+  .bom-select__wrapper {
+    display: contents;
+  }
+
+  /* 검색칸은 200 — 윗줄이 셋이라 270 이면 좁은 창에서 리본 버튼 쪽으로 밀린다 */
+  .bom-registration__search {
+    width: 200px;
+  }
+}

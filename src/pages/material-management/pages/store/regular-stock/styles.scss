@@ -1,0 +1,10 @@
+/*
+ * 리본 — [1600] 품목 가입고와 같이(디자이너: "[1601] 은 [1600] 과 같다")
+ * 정입고 내역 · 입고 · 인쇄 사이를 모두 24 로 둔다. 공통 규칙은 화면 고유
+ * 버튼끼리 12 라 이 화면에서만 16 을 더한다.
+ */
+.regular-stock-page
+  .ribbon-actions__item--custom
+  + .ribbon-actions__item--custom {
+  margin-left: 16px;
+}

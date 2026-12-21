@@ -1,0 +1,185 @@
+/* 두 패널을 위아래로 — 사이 8 (시안 6227:68883). 유저 정보 패널은 내용 높이,
+   메뉴권한 패널이 남은 높이를 채운다 */
+.add-user-form {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  .add-user-form__card {
+    flex: none;
+  }
+
+  /* 표가 패널 가장자리에 바로 붙으므로 바깥 선은 패널 테두리가 맡는다 —
+     표의 왼쪽·오른쪽·아래 선까지 그리면 가장자리가 2px 이 된다 */
+  .add-user-form__card .user-info {
+    border-bottom: none;
+
+    .user-info__label:nth-of-type(3n + 1) {
+      border-left: none;
+    }
+
+    .user-info__field:nth-child(6n),
+    .user-info__field--memo {
+      border-right: none;
+    }
+  }
+
+  /* VER.3 [1003] 유저 정보 — 시안 `6227:69185`.
+     라벨 120 / 입력 230 을 한 쌍(350)으로 한 행에 세 쌍, 행 높이 36.
+     라벨이 칸 안 왼쪽으로 들어가므로 입력 컴포넌트 자체 라벨은 숨긴다.
+     치수 규칙은 `shared/ui/form-popup` 과 같다 */
+  /* 선은 시안처럼 칸의 위쪽에 둔다 (Figma 선은 안쪽이라 자리를 차지하지 않는다):
+     칸 36 = 위 선 1 + 여백 3 + 입력 28 + 여백 4 → 행 간격 36, 입력은 칸 위에서 4.
+     예전에는 아래 선 1 이 칸 36 바깥에 붙어 행 간격이 37 이었다 (4행에서 4px) */
+  .user-info {
+    display: grid;
+    grid-template-columns: repeat(3, 120px minmax(0, 1fr));
+    grid-auto-rows: minmax(36px, auto);
+    border-bottom: 1px solid var(--color-line-primary);
+
+    /* 라벨 칸 — 시안 `Lable` (4777:97320), VER.4 폼 라벨 (#434A4F · 흰 글자 · 선 #A4A7A9),
+       Body-14-R #414956 가운데 */
+    .user-info__label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px 4px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--form-label-text);
+      text-align: center;
+      background: var(--form-label-bg);
+      border-top: 1px solid var(--form-label-line);
+      border-right: 1px solid var(--form-label-line);
+
+      /* 행의 첫 라벨(아이디·부서·이름·주소·메모)은 왼쪽 선도 라벨 120 안에 둔다 —
+         표 바깥에 선을 두면 뒤 칸이 모두 1px 밀린다 */
+      &:nth-of-type(3n + 1) {
+        border-left: 1px solid var(--form-label-line);
+      }
+    }
+
+    /* 값 칸 — 바탕 #FCFCFC, 여백 4/8 (위는 선 1 + 3) */
+    .user-info__field {
+      display: flex;
+      align-items: center;
+      column-gap: 8px;
+      min-width: 0;
+      padding: 3px 8px 4px;
+      background: var(--color-bc-light-secondary);
+      border-top: 1px solid var(--color-line-primary);
+      border-right: 1px solid var(--color-line-primary);
+
+      > *:not(.custom-button):not(.user-info__retired-checkbox) {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      /* 라벨은 표의 왼쪽 칸이 대신한다 */
+      .custom-input__label,
+      .custom__select-label,
+      .app-datepicker__label {
+        display: none;
+      }
+
+      input:not([type="checkbox"]),
+      .dx-texteditor,
+      .dx-texteditor-container,
+      .dx-texteditor-input {
+        height: 28px !important;
+        min-height: 28px !important;
+      }
+
+      .customer-input__wrapper {
+        row-gap: 0;
+      }
+    }
+
+    /* 시안(6227:69208) — 입력 오른쪽에 37×24 "변경": 바탕 #FCFCFC · 1px #D6D6D6 ·
+       r5 · Regular 12 / 135% #414956 */
+    .user-info__field--password .user-info__password-btn {
+      flex: 0 0 auto;
+      width: 37px;
+      min-width: 37px;
+      height: 24px;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #414956;
+      background: var(--color-bc-light-secondary);
+      border: 1px solid var(--color-line-primary);
+      border-radius: 5px;
+    }
+
+    /* 시안(6227:69230) — 퇴사일 입력 오른쪽에 "퇴사" 체크박스.
+       상자와 글자 사이 4 · 글자 Regular 12 / 135% #414956 */
+    .user-info__retired-checkbox {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      /* 다른 입력과 같은 28px — 그렇지 않으면 이 행만 높아진다 */
+      height: 28px;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+
+      span {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #414956;
+      }
+
+      /* 상자 16 — 끔: 흰 바탕 · 1px #E2E8F0 · r3 (6227:69732),
+         켬: #0075FF 바탕에 흰 체크 (선 2.5, 6227:69231 · 컴포넌트 201:3642 의 18 그림을 16 으로) */
+      input[type="checkbox"] {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        min-width: 16px;
+        margin: 0;
+        cursor: pointer;
+        appearance: none;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 3px;
+
+        &:checked {
+          border: none;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='3' fill='%230075FF'/%3E%3Cpath d='M4 9.333L7.077 12L14 6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 16px 16px;
+        }
+      }
+    }
+
+    /* 메모는 마지막 행을 모두 쓴다 — 시안 `6227:69263` 은 높이 242 */
+    .user-info__label--memo {
+      grid-column: 1;
+    }
+
+    .user-info__field--memo {
+      grid-column: 2 / -1;
+      align-items: stretch;
+      min-height: 242px;
+    }
+
+    /* 메모 입력칸 — 시안 1.7: 흰 바탕 · 1px #D6D6D6 · r4 · 안쪽 4/8 (선 1 포함이라 3/7) ·
+       칸 높이 - 8. 값은 공용 입력칸과 같은 Body-14-R #414956 */
+    .user-info__textarea {
+      width: 100%;
+      height: auto !important;
+      min-height: 0;
+      padding: 3px 7px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #414956;
+      resize: none;
+      border: 1px solid var(--color-line-primary);
+      border-radius: 4px;
+    }
+  }
+}

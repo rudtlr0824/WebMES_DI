@@ -1,0 +1,64 @@
+/* 목록 패널이 남은 높이를 모두 쓴다 (시안 [1201] 6207:63089 — 패널이 화면 아래까지).
+   예전에는 패널이 표 높이만큼(333)만 차지했다 */
+.transaction-statement {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  contain: strict;
+
+  > .panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .table-wrapper {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+}
+
+/* VER.3 [1201] 조회단 배치 (6207:63089) — 윗줄 `출고일자 [날짜 ~ 날짜]` · `검색 [칸]`,
+   아랫줄 `거래처 [전체]`. 공용 FilterGroup 의 DOM 은 그대로 두고 자리만 바꾼다
+   ([1603] 생산불출과 같은 방식) */
+.transaction-statement-filter {
+  /* 라벨 열은 최소 45 (공통 리본 규칙) — 그래야 칸이 시안처럼 x269 · x608 에서 시작한다 */
+  .filter__fields {
+    grid-template-columns: minmax(45px, max-content) max-content max-content max-content;
+  }
+
+  /* 날짜 묶음과 조건(children) 을 각각 그리드 칸에 놓기 위해 감싼 줄을 편다 */
+  .filter__row-fields:first-of-type {
+    display: contents;
+  }
+
+  .filter__date-wrapper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* 거래처 — 라벨과 함께 아랫줄 왼쪽으로 */
+  .bom-registration__filter {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  /* `검색` 라벨과 입력칸 — 첫 줄 오른쪽. 날짜 묶음과는 16 떨어진다 (그리드 사이 8 + 8) */
+  .filter__label:nth-of-type(2) {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 45px;
+    margin-left: 8px;
+  }
+
+  .filter__row-fields:last-of-type {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  /* 거래처 콤보 · 검색칸 — 시안 둘 다 270 */
+  .bom-filter__select,
+  .filter__search {
+    width: 270px;
+  }
+}

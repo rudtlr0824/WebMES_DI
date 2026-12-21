@@ -1,0 +1,9 @@
+/* VER.3 D-2: 위(자재 목록) / 아래(수불 내역 + 창고)를 중첩 ResizableLayout 으로
+   감싸므로 패널 사이 간격과 크기는 스플리터가 담당한다.
+   main 은 남은 높이를 모두 차지하는 flex 컨테이너여야 한다. */
+.inventory-status.container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}

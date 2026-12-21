@@ -1,0 +1,126 @@
+/* 개발요청 상세 — 표 모양은 공통 `.board-detail` (app/styles/index.scss),
+   [1000] 공지사항(notice-detail.scss)과 같은 틀이다.
+   여기에는 위(상세)·아래(답변) 나눔과 답변 패널만 둔다. 작성·수정 폼은 공통 BoardForm */
+.development-details__wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+
+  .development-details__split {
+    flex: 1;
+  }
+
+  .development-details {
+    .development-details__cancel-btn {
+      height: 24px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+
+  /* 작성 폼 (Editor) — 답변 패널 없이 상세 패널 하나가 높이를 다 쓴다 */
+  .development-details--create {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* 답변 패널 — 시안 7026:73229 · 7026:73542 · 7026:72908.
+     머리글은 공용 PanelHeader (32 · #F0F0F0). 본문 #FCFCFC, 글은 왼쪽 16 · 위 8
+     (본문 왼쪽 8 + 안쪽 8). 오른쪽 20 세로 스크롤 막대는 공통 작업으로 미룬다 */
+  .development-reply {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* 머리글 버튼 — 37×24 · #FCFCFC · 1px #D6D6D6 · r5 · Body-12-R #414956 (안쪽 8 = 선 1 + 7) */
+  .development-reply__header-btn {
+    height: 24px;
+    padding: 0 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #414956;
+    white-space: nowrap;
+    background: var(--color-bc-light-secondary);
+    border: 1px solid var(--color-line-primary);
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+  }
+
+  .development-reply__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 8px 8px 16px;
+    background: var(--color-bc-light-secondary);
+  }
+
+  /* 저장된 답변 · 작성 중 입력 — Body-14-R #111, 테두리 없이 본문 그대로 (7026:73559) */
+  .development-reply__text,
+  .development-reply__input {
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #111;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .development-reply__input {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+  }
+
+  /* 답변 없음 — 가운데에 안내문 10 `작성` (7026:73236) */
+  .development-reply__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 10px;
+    height: 100%;
+  }
+
+  .development-reply__placeholder {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #b4b5b9;
+  }
+
+  /* 본문 `작성` — 45×24 · #FCFCFC · 1px #D6D6D6 · r5 · 안쪽 4/12 · Body-12-R #666 (7026:73238) */
+  .development-reply__write-btn {
+    height: 24px;
+    padding: 3px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #666;
+    white-space: nowrap;
+    background: var(--color-bc-light-secondary);
+    border: 1px solid var(--color-line-primary);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+}

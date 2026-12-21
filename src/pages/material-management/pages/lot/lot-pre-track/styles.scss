@@ -1,0 +1,30 @@
+.lot-pre-track {
+  display: flex;
+  flex-direction: column;
+  /* 화면 높이를 넘지 않는다 — 없으면 행이 많을 때 내용 크기만큼 늘어나
+     화면 전체가 스크롤되면서 리본과 목록 머리글이 위로 밀려 올라갔다.
+     그리드는 height="100%" 라 남은 높이 안에서 스크롤한다 (2026-10-06) */
+  min-height: 0;
+  overflow: hidden;
+
+  /* 공용 `.table-wrapper` 는 min-height 300 만 있고 늘어나지 않는다 —
+     패널이 더 높으면 표가 300 에서 끊긴다 */
+  .table-wrapper {
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* 마지막 행 아래 빈 자리에도 세로 컬럼선이 그려져, 행이 적으면 긴 선이 화면
+   아래까지 내려갔다. DevExtreme 이 남는 높이를 `dx-freespace-row` 로 채우면서
+   컬럼선을 함께 그리기 때문이다. 시안에는 행이 끝나면 빈 흰 면이다. */
+.lot-pre-track .dx-datagrid-rowsview .dx-freespace-row > td {
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+/* 시안 6718:70076 조회단 — `검색` 칸 294 (공통 270), 그래서 검색 버튼이 x579 */
+.filter.lot-pre-track-filter .filter__search {
+  width: 294px;
+}

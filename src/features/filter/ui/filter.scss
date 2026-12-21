@@ -1,0 +1,399 @@
+.filter {
+  /* VER.3: 리본(Ribbon) — 활성 탭과 동일한 단색 그라파이트 바 (434A4F, 2026-07-10 디자이너 수정)
+     좌측 = 검색 영역(조건 윗줄 / 검색 아랫줄 + 세로 검색 버튼), 우측 = 액션 버튼(RibbonActions) */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  /* Figma "Menu" 바 4790:40007: 높이 88 = 12 + 64 + 12, 아래 선 1px 은 88 안쪽.
+     시안의 리본은 모두 88 — 조건이 한 줄뿐인 화면도 높이를 맞춰 아래 패널이
+     같은 자리(y176)에서 시작하게 한다 */
+  min-height: 88px;
+  padding: 12px 16px 11px;
+  background: var(--color-main-primary);
+  border-bottom: 1px solid #d6d6d6; /* Figma "Menu" 바 하단 라인 (ver.2/Line/Primary) */
+
+  /* 좌측 검색 영역: [조건/검색 필드 묶음] + [세로로 걸친 검색 버튼] */
+  /* Figma 4790:40008: [필드 묶음 323] + 16 + [검색 버튼 58×60, 세로 가운데] */
+  & .filter__search-area {
+    display: flex;
+    align-items: center;
+    column-gap: 16px;
+    /* 액션 버튼(우측)이 항상 보이도록, 폭이 모자라면 검색 영역이 먼저 줄어든다 */
+    min-width: 0;
+  }
+
+  /* 라벨(1열 45) + 필드(2열) 2열 그리드 — Figma 4790:40010:
+     라벨 45 · 간격 8 · 행 간격 8 (28 + 8 + 28 = 64 → 리본 12 + 64 + 12 = 88) */
+  & .filter__fields {
+    display: grid;
+    grid-template-columns: minmax(45px, max-content) max-content;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+
+  & .filter__row-fields {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  /* 날짜 없이 조건(구분/거래처 select 등)만 있을 때 — 전체 폭을 차지해
+     조건 라벨이 아랫줄 검색 라벨과 같은 왼쪽에서 시작하도록 정렬 */
+  & .filter__fields-children {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  /* 윗줄 [기간] · 검색 [270], 아랫줄 [조건 하나] — 시안 [1505] 거래처별 매입현황
+     6425:91480 의 배치. 조건은 children 에 `.filter__second-row` (라벨 + 칸) 로 넣는다.
+     검색을 공통 자리(아랫줄)에 두면 조건과 함께 세 줄이 되어 리본이 88 → 124 로
+     높아진다 (검수3 #66 · #74). 기간 끝 → `검색` 라벨 16 이라 셋째 열은 라벨 45 + 8 */
+  &.filter--search-beside-dates {
+    & .filter__fields {
+      grid-template-columns: 45px max-content 53px max-content;
+    }
+
+    & .filter__row-fields:first-of-type {
+      display: contents;
+    }
+
+    & .filter__date-wrapper {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    & .filter__second-row {
+      display: contents;
+
+      > .filter__label {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      > :not(.filter__label) {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+      }
+    }
+
+    /* 아랫줄 콤보 — 시안 [1505] `거래처` 270 (윗줄 검색칸과 같은 폭) */
+    & .filter__second-row-select {
+      width: 270px;
+    }
+
+    & .filter__fields > .filter__label:last-of-type {
+      grid-column: 3;
+      grid-row: 1;
+      margin-left: 8px;
+    }
+
+    & .filter__fields > .filter__row-fields:last-of-type {
+      grid-column: 4;
+      grid-row: 1;
+    }
+  }
+
+  /* 리본 위에 children 으로 들어오는 조건 줄(.bom-registration__filter /
+     .bom-select__wrapper — 여러 화면이 같이 쓴다).
+     시안 [1620] 6564:66691 · [1603] 6547:67232: 라벨 Body-12-R #FFF,
+     라벨 → 칸 8, 칸 → 다음 라벨 8, 첫 라벨은 아랫줄 검색 라벨과 같은 열(45).
+     예전에는 BOM등록 화면 scss 에 v2 값(14px #111 · 36px 회색 칸)이 있었고,
+     그 화면을 한 번 연 뒤에만 적용돼 화면마다·순서마다 모양이 달랐다 (2026-10-06) */
+  & .bom-registration__filter,
+  & .bom-select__wrapper {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  & .bom-select__label {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  & .bom-select__wrapper:first-child .bom-select__label {
+    min-width: 45px;
+  }
+
+  /* 공용 Input(검색·읽기 전용 칸)도 리본 안에서는 날짜·검색 칸과 같은 모양
+     (28 · 흰 바탕 · 1px #D6D6D6 · r4 · Body-12-M #111). 라벨은 칸 왼쪽에 따로
+     있으므로 Input 의 위쪽 라벨은 쓰지 않는다 */
+  & .customer-input__wrapper {
+    width: auto;
+    row-gap: 0;
+
+    .custom-input__label {
+      display: none;
+    }
+
+    /* 안쪽 8 은 테두리 1px 을 포함한 값 — 여백 7 이어야 글자가 칸 끝에서 8 */
+    .custom-input {
+      height: 28px;
+      padding: 4px 7px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #111;
+      border: 1px solid var(--color-line-primary);
+      border-radius: 4px;
+    }
+
+    /* 고른 값을 보여 주기만 하는 칸(품명·규격 등) — 다른 잠긴 칸과 같은 색 */
+    .custom-input[readonly],
+    .custom-input:disabled {
+      color: #666;
+      background-color: #ebedef;
+    }
+  }
+
+  /* 날짜 123 · 8 · ~ · 8 · 날짜 123 = 270 (Figma 4790:40013) */
+  & .filter__date-wrapper {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  /* 커스텀 필터(예: 휴무일관리)용 단일 행 래퍼 */
+  & .filter__wrapper {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  /* `~` 칸 8 (Figma 4790:40016) */
+  & .filter__label--tilde {
+    width: 8px;
+    text-align: center;
+  }
+
+  /* Figma Body-12-R #FFF */
+  & .filter__label {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* 날짜 칸 (Figma Component 3, 4790:40015): 123×28, 안쪽 8, 내용은 오른쪽 정렬
+     [값 · 8 · 달력 16]. 달력은 Figma 벡터 그대로 (16 박스) */
+  & .dx-datebox .dx-texteditor-input {
+    text-align: right;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  & .dx-datebox .dx-dropdowneditor-button {
+    width: 24px;
+    min-width: 24px;
+    padding: 0 8px 0 0;
+  }
+
+  & .dx-datebox .dx-dropdowneditor-icon {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+
+  & .dx-dropdowneditor-icon::before {
+    content: url("./calendar-16.svg");
+    position: static;
+    margin: 0;
+    width: 16px;
+    height: 16px;
+    line-height: 0;
+  }
+
+  & .dx-datebox.dx-state-hover .dx-dropdowneditor-icon,
+  & .dx-datebox.dx-state-active .dx-dropdowneditor-icon {
+    background: transparent;
+  }
+
+  /* 인풋 높이 34 → 28px (2026-07-10 디자이너 피드백).
+     조건 셀렉트(shared `Select` / `CodeSelectBox`)는 이 규칙에 걸리지 않아
+     DevExtreme 기본 40px 로 남아 있었고, 한 리본 안에서 날짜·검색(28px)과
+     높이가 어긋났다 (2026-08-19 확인: [1503]/[1504]/[1505] 모두 28/40/28).
+     BOM등록 계열(`.bom-filter__select`)도 같은 28 칸이다 — 36 은 v2 시안 값이었다. */
+  /* Figma: 흰 바탕 · 1px #D6D6D6 · r4 · Body-12-M #111 (날짜는 Drop shadow/XSmall) */
+  & .dx-datebox,
+  & .custom__select-dropdown,
+  & .filter__search {
+    height: 28px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #111;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  & .dx-datebox {
+    box-shadow:
+      0 1px 1px rgba(16, 24, 40, 0.04),
+      0 1px 1px rgba(16, 24, 40, 0.04);
+  }
+
+  & .dx-datebox .dx-texteditor-input,
+  & .filter__search .dx-texteditor-input {
+    font-size: 12px;
+    font-weight: 500;
+    color: #111;
+  }
+
+  /* dx 에디터 내부 인풋도 28px 에 맞춤 (테마 기본 min-height 34px 재정의) */
+  & .dx-datebox .dx-texteditor-input,
+  & .custom__select-dropdown .dx-texteditor-input,
+  & .filter__search .dx-texteditor-input {
+    min-height: 0;
+    height: 26px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    line-height: 20px;
+  }
+
+  /* 안내문(placeholder)도 같은 상자에 맞춘다.
+     DevExtreme 은 인풋의 placeholder 속성을 쓰지 않고 `.dx-placeholder` 라는
+     형제 요소를 그린다. 그래서 바로 위 인풋 규칙이 닿지 않아 테마 기본값
+     (`padding: 7px 9px 8px`, 줄높이 21px)이 그대로 남았고, 안내문 상자가
+     28px 짜리 칸보다 커진 만큼 글자가 아래로 밀렸다.
+     같은 리본에서 값이 든 칸(날짜)은 가운데인데 안내문만 내려앉아 보인 이유다
+     (2026-08-27 지적, [1502] 소요량 전개의 `수주번호 선택`).
+
+     가로 여백은 아래에서 인풋과 같은 7 로 맞춘다 (조건 셀렉트·검색). 그래야
+     값을 고른 순간 글자가 가로로 튀지 않는다. */
+  & .dx-datebox .dx-placeholder::before,
+  & .custom__select-dropdown .dx-placeholder::before,
+  & .filter__search .dx-placeholder::before {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    line-height: 20px;
+  }
+
+  /* Figma Component 3 (6010:182668): 안쪽 8 · Body-12-M #111 —
+     칸 테두리 1px 이 있어 인풋 여백은 7 (그래야 글자가 칸 끝에서 8) */
+  & .custom__select-dropdown .dx-texteditor-input,
+  & .filter__search .dx-texteditor-input {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  & .custom__select-dropdown .dx-texteditor-input {
+    font-size: 12px;
+    font-weight: 500;
+    color: #111;
+  }
+
+  & .custom__select-dropdown .dx-placeholder::before,
+  & .filter__search .dx-placeholder::before {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  /* select.scss 는 테두리와 반경을 `!important` 로 못 박아 두었다 (폼 안에서 쓰는
+     기본 모양). 리본 안에서는 날짜·검색과 같은 모양이어야 해서 여기서 되돌린다. */
+  & .custom__select-dropdown {
+    border: 1px solid var(--color-line-primary) !important;
+    border-radius: 4px !important;
+    box-shadow: none;
+  }
+
+  /* Figma 4790:40021: 검색 칸 270 */
+  & .filter__search {
+    width: 270px;
+  }
+
+  & .dx-datebox.dx-state-focused,
+  & .dx-datebox.dx-state-active,
+  & .custom__select-dropdown.dx-state-focused,
+  & .custom__select-dropdown.dx-state-active,
+  & .filter__search.dx-state-focused,
+  & .filter__search.dx-state-active,
+  & .filter__search:focus,
+  & .filter__search:focus-within {
+    border: 1px solid #0075ff !important;
+    box-shadow: 0 0 0 4px #0075ff1a;
+  }
+
+  /* 세로 검색 버튼 — 아이콘 위 / 라벨 아래, 검색 영역 높이만큼 세로로 걸침(두 줄 = 60px).
+     Figma "ver.2/Main color/Secondary" 그라데이션 버튼 + 흰 라벨
+     (2026-07-10 디자이너 피드백: 버튼 색상·높이 수정) */
+  & .filter__search-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 var(--action-tile-width);
+    row-gap: 2px;
+    width: var(--action-tile-width);
+    height: var(--action-tile-height);
+    min-width: var(--action-tile-width);
+    min-height: var(--action-tile-height);
+    padding: 8px;
+    background: var(--gradient-button);
+    border: 0.5px solid #a4a7a9;
+    border-radius: 5px;
+    box-shadow: 0 4px 2px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: filter 0.15s ease;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+
+    &:active {
+      filter: brightness(0.92);
+    }
+  }
+
+  /* 돋보기 아이콘 24×24 — Figma 스펙 (디자이너 제공 에셋) */
+  & .filter__search-btn-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  /* 라벨 — Figma Body-14-M (Text-icon/White/Primary #FFF, 14px 500 135%) */
+  & .filter__search-btn-label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 135%;
+    color: #fff;
+    white-space: nowrap;
+    word-break: keep-all;
+  }
+
+  /* 커스텀 필터의 조회 버튼(예: 휴무일관리) */
+  & .filter__btn {
+    height: 34px;
+    width: 68px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #fff;
+    border-radius: 5px;
+    border: 1px solid #5a6065;
+    background: var(--color-main-primary);
+
+    &:hover {
+      border-color: #7d8286;
+    }
+  }
+}
+
+/* VER.3 C-4: 리본 접힘 — 리본 바 숨김(콘텐츠 영역 확장) */
+.filter--collapsed {
+  display: none;
+}

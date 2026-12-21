@@ -1,0 +1,86 @@
+.performance-status {
+  /* 목록 패널이 화면 높이를 다 쓰고, 그리드는 남은 높이 안에서 스크롤한다
+     (구매발주현황과 같은 방식) — 목업일 때는 행이 적어 드러나지 않았다 */
+  > .panel {
+    flex: 1 1 auto;
+  }
+
+  .table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .status__outer {
+    display: flex;
+    justify-content: center;
+
+    .status__wrapper {
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      column-gap: 8px;
+      /* 시안 [1403] 은 "완료" 하나라 72 고정이었다 — 서버 이름(생산대기 ·
+         생산중 · 생산완료)은 네 글자라 잘리지 않게 늘어난다 */
+      min-width: 72px;
+      padding: 4px 12px;
+      white-space: nowrap;
+      border-radius: 100px;
+      background: #d9fcea;
+
+      .status__dot {
+        width: 12px;
+        height: 12px;
+        background-color: #10c469;
+        border-radius: 50%;
+      }
+
+      .status__text {
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 150%;
+        color: #10c469;
+      }
+
+      &.pending {
+        background: #fcf7d9;
+
+        .status__dot {
+          background-color: #f9c851;
+        }
+
+        .status__text {
+          color: #f9c851;
+        }
+      }
+
+      /* 생산대기 — 자주검사 현황 시안의 `미검사` 회색 (7380:116393), 바탕은 같은 카드의
+         막대 바탕 #EDF1F5 (7380:116348) */
+      &.waiting {
+        background: #edf1f5;
+
+        .status__dot {
+          background-color: #aab3c1;
+        }
+
+        .status__text {
+          color: #aab3c1;
+        }
+      }
+    }
+  }
+
+  .dx-data-row td {
+    .custom-table-cell {
+      display: flex;
+      justify-content: center;
+
+      &.right {
+        justify-content: end;
+      }
+
+      &.left {
+        justify-content: left;
+      }
+    }
+  }
+}

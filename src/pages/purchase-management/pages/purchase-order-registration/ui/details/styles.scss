@@ -1,0 +1,46 @@
+/* 오른쪽 열 — 위 상세 정보 패널 · 아래 발주 물품 내역 패널.
+   시안 MRP발주서등록 6507:66956: 상세정보 / 발주 목록이 각자 테두리를 가진
+   패널로 위아래로 놓인다. 사이는 스플리터 (10-06 테스트) */
+.purchase-order-details {
+  width: 100%; /* VER.3 D-2: 폭은 스플리터가 정한다 */
+  height: 100%;
+  min-height: 0;
+
+  /* 위아래 패널 모두 스플리터가 정한 칸을 다 채운다 */
+  &__info,
+  &__empty,
+  .purchase-order-details__datagrid {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 칸을 줄이면 표가 패널 안에서 굴러간다 — 머리글은 그대로.
+     표는 품목마스터관리처럼 패널 가장자리까지 붙는다 (여백 없음, 바깥 선은 패널 테두리) */
+  &__info-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  /* 상세를 못 받은 발주 — 빈 폼만 두면 고장으로 보여 이유를 적는다 */
+  &__notice {
+    flex: 0 0 auto;
+    margin: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 150%;
+    color: #8a6d1f;
+    background: #fdf6e3;
+    border: 1px solid #f0dfa8;
+    border-radius: 6px;
+  }
+}

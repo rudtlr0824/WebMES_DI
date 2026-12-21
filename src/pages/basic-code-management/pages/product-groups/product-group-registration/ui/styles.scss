@@ -1,0 +1,144 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+@use "@/shared/assets/styles/grid-row-states" as *;
+
+.product-group__table-wrapper {
+  display: flex;
+  flex-direction: column;
+
+  /* VER.3 D-4: 셀 상태 (노랑=수정, 빨강=필수 누락) — 공통 믹스인 */
+  @include grid-cell-states;
+  @include dimmed-unused-row;
+
+  .product-group__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+
+    &-right {
+      display: flex;
+      column-gap: 8px;
+    }
+
+    .product-group__header-btn {
+      padding: 5px;
+    }
+  }
+
+  .product-group__table-info {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+  }
+
+  .product-group__table-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* 표 바깥 선은 패널 테두리가 낸다 — 표 상자에도 1px 이 있으면 왼쪽·오른쪽·아래·머리글 아래가
+     2px 로 겹쳤다 ([1100] 과 같은 문제, 2026-10-13). [1105] 공정코드관리 스타일이 같은 클래스
+     이름(`.product-group__table-scroll`)에 테두리를 주고 전역으로 남아 있어, 이 화면 클래스로 한 단계 올려 지운다 */
+  &.product-group-registration .product-group__table-scroll {
+    border: none;
+  }
+
+  /* 머리글 `*` — [1101] 과 같이 글자와 같은 색 · 사이 4 */
+  .header-custom-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 4px;
+  }
+
+  .product-group__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0;
+
+    .product-group__switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        width: 40px;
+        height: 20px;
+        appearance: none;
+        background: var(--color-line-primary);
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &:checked {
+          background: #0075ff;
+        }
+
+        &:checked::before {
+          transform: translateX(20px);
+        }
+
+        &::before {
+          content: "";
+          position: absolute;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: #fff;
+          top: 2px;
+          left: 2px;
+          transition: transform 0.3s;
+        }
+      }
+
+      .product-group__switch-label {
+        font-size: 14px;
+        color: #414956;
+        user-select: none;
+      }
+    }
+  }
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-color: var(--color-line-primary);
+
+    .dx-header-row td {
+      .dx-datagrid-text-content {
+        .header-custom-title {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          column-gap: 4px;
+        }
+      }
+    }
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+
+  .product-group__cell-left {
+    text-align: left;
+  }
+}

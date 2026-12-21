@@ -1,0 +1,13 @@
+/* DevExtreme DataGrid: useImmutableCellStyle — barcha jadvallarda bir xil “immutable” katak ko‘rinishi */
+
+/*
+ * 선택된 행 안의 "바꿀 수 없는 칸"(설비코드 · 금형번호 · 공정코드 등)도 같은 선택색으로
+ * 칠한다. 예전엔 이 칸만 회색(#ebedef)으로 남겨서, 행을 고르면 첫째/둘째 칸만 색이 달라
+ * 보였다 (2026-09-30 지적 — 공정코드관리 · 금형코드관리 · 설비코드관리 공통).
+ * 편집 금지는 각 화면의 onEditingStart / onEditorPreparing 가 맡고, 색으로는 구분하지 않는다.
+ */
+.dx-datagrid .dx-data-row td.immutable-cell--disabled,
+.dx-datagrid .dx-data-row.dx-selection > td.immutable-cell--disabled {
+  background-color: var(--color-status-select) !important;
+  color: inherit !important;
+}

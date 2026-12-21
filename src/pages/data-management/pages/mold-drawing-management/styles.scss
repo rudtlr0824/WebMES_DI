@@ -1,0 +1,23 @@
+.container.mold-drawing-management {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+
+  .mold-drawing-management__split {
+    flex: 1;
+  }
+
+  /* 위 목록도 패널 끝까지 그리드가 채운다 — 행이 적어도 본문이 이어진다.
+     아래 이력 표는 공통 DrawingHistoryPanel (features/drawing-history) */
+  .mold-list {
+    width: 100%;
+    height: 100%;
+  }
+
+  .mold-list__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+  }
+}

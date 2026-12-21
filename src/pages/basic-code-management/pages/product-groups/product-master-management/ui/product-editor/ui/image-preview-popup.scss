@@ -1,0 +1,110 @@
+/* [1100] 미리보기 팝업 — 시안 7030:74432.
+   Figma 선은 안쪽(inside)이라 자리를 차지하지 않는다 — CSS 테두리가 있는 쪽은 여백을 1 줄인다. */
+
+/* 상자 — 800×600 · r8 · 흰 바탕 · 그림자 없음 (7030:74433) */
+.image-preview-popup__wrapper .dx-overlay-content {
+  border-radius: 8px !important;
+  box-shadow: none;
+  background: #fff;
+  overflow: hidden;
+}
+
+.image-preview-popup__wrapper .dx-popup-content {
+  padding: 0 !important;
+}
+
+.image-preview-popup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+
+  /* 제목줄 — 36 · #F0F0F0 · 1px #D6D6D6 왼쪽·오른쪽·위 · 안쪽 4/16 ·
+     제목 Headline 1 (16 Medium / 150%) #111 가운데 (7030:74434) */
+  &__header {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 3px 15px 4px;
+    background: var(--color-bc-light-primary);
+    border: 1px solid var(--color-line-primary);
+    border-bottom: none;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #111;
+  }
+
+  /* 닫기 — Icon/Close 16, 오른쪽 끝에서 16 (테두리 1 + 15), 위에서 10 (7030:74442).
+     위 테두리 1 아래가 기준이라 9 — top 50% 로 두면 10.5 가 된다 */
+  &__close {
+    position: absolute;
+    top: 9px;
+    right: 15px;
+    cursor: pointer;
+  }
+
+  /* 본문 — 남은 높이 · 안쪽 위·양옆 20 (7030:74443) */
+  &__body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 20px 20px 0;
+  }
+
+  /* 이미지 칸 — #F0F0F0 · 가득 채움 (7030:74444). 그림은 비율을 지켜 칸 안에 맞춘다 */
+  &__image {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-bc-light-primary);
+
+    img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  /* 그림이 없을 때 — Headline 2 (16 Regular / 150%) #B4B5B9 (7030:74445) */
+  &__placeholder {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #b4b5b9;
+  }
+
+  /* 푸터 — 안쪽 16/8 · 가운데 (7030:74446) */
+  &__footer {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    padding: 16px 8px;
+  }
+
+  /* 확인 — 흰 바탕 · 1px #E2E8F0 · r5 · 안쪽 8/36 · Headline 2 #111 (7030:74449) */
+  &__confirm {
+    height: 40px;
+    padding: 7px 35px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #111;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+}

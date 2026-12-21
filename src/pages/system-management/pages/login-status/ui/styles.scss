@@ -1,0 +1,20 @@
+.login-status__table-wrapper {
+  /* 패널 = 헤더 + 그리드 세로 스택. 그리드가 남은 높이를 다 먹고 그 안에서
+     스크롤해야 한다 — 높이를 주지 않으면 행 수만큼 늘어나 화면 밖으로 잘린다 */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+
+  .login-status__table {
+    flex: 1;
+    min-height: 0;
+    border-bottom: 1px solid var(--color-line-primary);
+  }
+
+  .dx-bordered-bottom-view,
+  .dx-datagrid-headers {
+    border: none;
+  }
+}

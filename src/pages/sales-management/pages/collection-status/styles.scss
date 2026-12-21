@@ -1,0 +1,226 @@
+/* [1305] 수금현황 — 시안 7321:83144 (유진선 2026-10-21 수정), 내용은 개발명세서 (2026-10-26) */
+
+/* 조회단 — 시안 7321:83296: 두 열, 사이 16.
+   왼쪽 열 `조회년월` [88] / `거래처` [200] (라벨 45 · 8 · 칸, 줄 사이 8),
+   오른쪽 열 `영업지역` [123] (라벨 45 · 12 · 칸). 날짜 · 검색 줄을 끈 FilterGroup 의
+   children 자리(.filter__fields-children)에 두 열을 넣는다 ([1615] 정산마감과 같은 방식) */
+.collection-status-filter {
+  .filter__fields-children {
+    align-items: flex-start;
+    column-gap: 16px;
+  }
+
+  .filter__label {
+    width: 45px;
+  }
+}
+
+.collection-status-filter__col {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+.collection-status-filter__field {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  height: 28px;
+
+  &--area {
+    column-gap: 12px;
+  }
+}
+
+/* 조회년월 칸 88 — 달력 버튼 24 를 빼면 글자 자리가 46 인데 `2026-10` (Medium 12)이
+   47 이라 `2026-…` 로 잘렸다. 시안처럼 가운데 맞추고 오른쪽 여백을 4 로 줄인다 */
+.collection-status-filter .collection-status-filter__month .dx-texteditor-input {
+  padding-right: 4px;
+  text-align: center;
+}
+
+.collection-status-filter__customer {
+  width: 200px;
+}
+
+.collection-status-filter__area {
+  width: 123px;
+}
+
+/* 검색 — 거래처 칸과 같은 200 */
+.collection-status-filter__search {
+  width: 200px;
+}
+
+/* 본문 — 카드 줄 84 + 사이 8 + [왼쪽 집계 | 오른쪽 표 둘] (시안 7321:83318) */
+.container.collection-status {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  row-gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+
+  /* 표 머리글 — 100 칸에 다섯 글자(`최근수금일` 60)가 들어가야 하는데 쓰지 않는 정렬
+     표시 자리(16 ×2)가 글자 칸을 줄여 잘린다. 이 화면 표는 정렬을 끄고 그 자리를 뺀다 */
+  .collection-status-grid .dx-header-row td {
+    .dx-column-indicators {
+      display: none;
+    }
+
+    .dx-datagrid-text-content {
+      max-width: none;
+      margin: 0;
+    }
+  }
+
+  .collection-status__body {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .resizable-layout__pane > .panel {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 왼쪽 20 손잡이 열 — 안쪽 여백 없이 20 그대로 */
+  .collection-status-grid td.collection-status__row-handle {
+    width: 20px !important;
+    min-width: 20px !important;
+    padding: 0 !important;
+  }
+}
+
+/* 카드 — 높이 84 · 위→아래 #F5F5F5 → #E6E6E6 · 1px #D6D6D6 · 4 · 그림자 0 6 6.5 4%,
+   안쪽 좌우 24, 카드 사이 8. 제목은 왼쪽, 값은 오른쪽 — 한 줄 */
+.collection-summary {
+  display: flex;
+  flex-shrink: 0;
+  column-gap: 8px;
+  height: 84px;
+
+  &__card {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+    min-width: 0;
+    padding: 0 24px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f5f5f5 0%, #e6e6e6 100%);
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+    box-shadow: 0 6px 6.5px rgb(0 0 0 / 4%);
+  }
+
+  &__title {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #414956;
+    white-space: nowrap;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #111;
+    text-align: right;
+    white-space: nowrap;
+
+    &--collected {
+      color: #0075ff;
+    }
+
+    &--balance {
+      color: #ff5b5b;
+    }
+  }
+}
+
+.collection-status-panel {
+  flex: 1 1 0;
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+  }
+}
+
+/* 거래처별 합계 줄 — [1615] 정산마감 합계 줄과 같은 모양: 높이 40, #F0F0F0 바탕 · 칸 사이
+   #D6D6D6 선, 값은 칸 안쪽 흰 상자(28 · 1px #D6D6D6 · r4) · Medium 12 #111 오른쪽 */
+.collection-status-grid--total .dx-datagrid-total-footer {
+  padding: 0 !important;
+  background: #f0f0f0;
+
+  .dx-datagrid-content {
+    padding: 0 !important;
+  }
+
+  td {
+    height: 39px;
+    padding: 5px 8px 6px !important;
+    vertical-align: middle;
+    border-left: 1px solid var(--color-line-primary);
+
+    &:first-child {
+      border-left: none;
+    }
+  }
+
+  .dx-datagrid-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 135%;
+    color: #111;
+    background: #fff;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+  }
+
+  /* `합계` 글자 칸 — 상자 없이 가운데 */
+  td:nth-child(4) .dx-datagrid-summary-item {
+    justify-content: center;
+    font-weight: 600;
+    background: none;
+    border: none;
+  }
+}
+
+/* 합계 줄 위 선 — `.panel` 안 그리드 공통 규칙이 합계 줄 테두리를 모두 지우므로
+   (overrides.scss) 그보다 구체적인 선택자로 위 선만 되살린다 */
+.panel .collection-status-grid--total .dx-datagrid-borders > .dx-datagrid-total-footer {
+  border-top: 1px solid var(--color-line-primary) !important;
+}
+
+/* 수금상태 — SemiBold 12: 미수 #FF5B5B · 부분수금 #0075FF · 완납 #10C469,
+   초과수금 · 금액없음은 기본 글자색 */
+.collection-state {
+  font-size: 12px;
+  font-weight: 600;
+
+  &--unpaid {
+    color: #ff5b5b;
+  }
+
+  &--partial {
+    color: #0075ff;
+  }
+
+  &--paid {
+    color: #10c469;
+  }
+}

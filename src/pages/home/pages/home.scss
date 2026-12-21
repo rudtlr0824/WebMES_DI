@@ -1,0 +1,946 @@
+/* 메인홈 종합 대시보드 — 시안 7400:146779 (1920×1080 기준: 리본 88, 내용 8 여백,
+   KPI 180 · 차트 380 · 아래 320, 칸 사이 8) */
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 리본 — 바 모양 · 날짜 · 콤보 칸은 `.filter` 그대로 (시안 7400:146882) */
+.home-ribbon {
+  flex-shrink: 0;
+
+  .home-ribbon__heading {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* Title 2 — Medium 22 · 1.4 · #FFF */
+  .home-ribbon__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* Body-14-R · Text-icon/White/Tertiary */
+  .home-ribbon__subtitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #b4b5b9;
+    white-space: nowrap;
+  }
+
+  .home-ribbon__controls {
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+  }
+
+  /* 사업장 콤보 88×28 (Component 4) */
+  .home-ribbon__site .custom__select-dropdown {
+    width: 88px;
+  }
+
+  /* 버튼 — ver.2/Main color/Secondary 그라데이션, 0.5 #A4A7A9, r5, 8/16, Body-14-M 흰색 */
+  .home-ribbon__button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+    background: var(--gradient-button);
+    border: 0.5px solid #a4a7a9;
+    border-radius: 5px;
+    box-shadow: 0 4px 2px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: filter 0.15s ease;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+
+    &:active {
+      filter: brightness(0.92);
+    }
+  }
+}
+
+/* 내용 | 설정 패널 — 사이 8 (시안 7400:147531: 내용 1556 · 패널 1564 부터 288) */
+.home__body {
+  display: flex;
+  flex: 1;
+  column-gap: 8px;
+  min-height: 0;
+  background: var(--color-bc-light-secondary);
+}
+
+.home__content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  /* 브라우저 100% 에서 스크롤 없이 다 보여야 한다 (유진선 2026-10-26) — 시안 비율 180 · 380 · 320
+     으로 높이를 나누되 KPI 는 내용보다 작아지지 않고, 차트 · 아래 줄은 0 까지 줄어든다.
+     1920×1080 창(내용 896)에서 시안 그대로 180 · 380 · 320 이 된다 */
+  grid-template-rows: minmax(min-content, 180fr) minmax(0, 380fr) minmax(0, 320fr);
+  row-gap: 8px;
+  padding: 8px;
+  overflow: auto;
+  background: var(--color-bc-light-secondary);
+}
+
+.home__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 8px;
+}
+
+.home__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+  min-height: 0;
+}
+
+/* 아래 줄 670 · 480 · 670 — 품질 현황은 도넛 + 범례가 들어가야 해 폭을 고정한다 */
+.home__bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 480px minmax(0, 1fr);
+  column-gap: 8px;
+  min-height: 0;
+}
+
+/* KPI 카드 — 머리 32, 아래 8 띄우고 내용, 바닥 12 */
+.home-kpi {
+  padding-bottom: 12px;
+}
+
+.home-kpi__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 12px;
+  padding-top: 8px;
+}
+
+.home-kpi__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.home-kpi__label-row {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+}
+
+/* Body-14-M · Text-icon/Black/Secondary */
+.home-kpi__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #414956;
+  white-space: nowrap;
+}
+
+/* 증감 배지 — SemiBold 12, 1/4, r20 */
+.home-kpi__badge {
+  padding: 1px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 20px;
+  white-space: nowrap;
+
+  &--up {
+    color: #ff5b5b;
+    background: rgba(255, 91, 91, 0.2);
+  }
+
+  &--down {
+    color: #0075ff;
+    background: rgba(0, 117, 255, 0.12);
+  }
+
+  &--neutral {
+    padding: 1px 6px;
+    color: #414956;
+    background: #f1f4f9;
+  }
+}
+
+.home-kpi__value-row {
+  display: flex;
+  align-items: baseline;
+  column-gap: 4px;
+}
+
+/* Bold 38 · 1.4 — 수주 빨강, 출하 파랑, 생산 · 재고 #414956 */
+.home-kpi__value {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  &--order {
+    color: #ff5b5b;
+  }
+
+  &--shipment {
+    color: #0075ff;
+  }
+
+  &--plain {
+    color: #414956;
+  }
+}
+
+.home-kpi__unit {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #414956;
+}
+
+/* 1920 화면(카드 453)에서는 한 줄 — 좁으면 알약이 다음 줄로 내려간다 */
+.home-kpi__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  max-width: 100%;
+  padding: 0 8px;
+}
+
+/* 알약 — #F1F4F9, r20, 4/20, Body-12-R #414956 */
+.home-kpi__pill {
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+  padding: 4px 20px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #414956;
+  white-space: nowrap;
+  background: #f1f4f9;
+  border-radius: 20px;
+
+  &--change {
+    column-gap: 6px;
+  }
+
+  b {
+    font-weight: 700;
+  }
+}
+
+.home-kpi__pill-count {
+  color: #ff5b5b;
+
+  &--plain {
+    color: #414956;
+  }
+
+  &--short {
+    color: #0075ff;
+  }
+}
+
+.home-kpi__change {
+  display: flex;
+  align-items: center;
+  column-gap: 2px;
+
+  /* 값은 Medium #111 */
+  b {
+    font-weight: 500;
+    color: #111;
+  }
+}
+
+.home-kpi__dot {
+  width: 2px;
+  height: 2px;
+  margin: 0 -2px;
+  border-radius: 50%;
+  background: #414956;
+}
+
+/* 달성률 — 트랙 #F1F4F9 r20 높이 20, 채움 #97C5E4, 오른쪽에 Body-14-M */
+.home-kpi__progress {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  height: 20px;
+  padding: 0 24px;
+}
+
+.home-kpi__progress-track {
+  flex: 1;
+  height: 20px;
+  overflow: hidden;
+  background: #f1f4f9;
+  border-radius: 20px;
+}
+
+.home-kpi__progress-fill {
+  display: block;
+  height: 100%;
+  background: #97c5e4;
+  border-radius: 20px;
+}
+
+.home-kpi__progress-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #414956;
+}
+
+/* 막대 차트 — 안쪽 위 16 · 좌우 16 · 아래 24, 범례 → 차트 16 */
+.home-chart {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+  padding: 16px 16px 24px;
+}
+
+/* 차트 패널 — 높이를 재려고 컨테이너로 둔다 (시안 380 · 320) */
+.home-panel {
+  container-type: size;
+}
+
+/* 낮은 화면(창이 1080 보다 낮을 때 줄어든 패널) — 그래프 칸을 넓히려고 여백을 줄인다 */
+@container (max-height: 300px) {
+  .home-chart {
+    row-gap: 8px;
+    padding: 8px 16px 12px;
+  }
+}
+
+.home-chart__legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+/* Body-12-R · Text-icon/Black/Tertiary */
+.home-chart__unit,
+.home-chart__legend-item,
+.home-chart__y,
+.home-chart__x {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #666;
+}
+
+.home-chart__legend-items {
+  display: flex;
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-chart__legend-item {
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+  padding: 4px 0;
+}
+
+/* 범례 네모 12 — 흰 1px 테두리 (SquareFill) */
+.home-chart__swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fff;
+}
+
+.home-chart__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: 2px;
+}
+
+.home-chart__y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 23px;
+  padding: 0 4px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 눈금선은 글자 가운데(8) 높이에 — #D6D6D6 2/2 점선, 바닥은 실선, 왼쪽 세로 점선 */
+.home-chart__plot {
+  position: relative;
+  min-height: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    width: 1px;
+    background: repeating-linear-gradient(180deg, #d6d6d6 0 2px, transparent 2px 4px);
+  }
+}
+
+.home-chart__grid {
+  position: absolute;
+  inset: 8px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.home-chart__grid-line {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #d6d6d6 0 2px, transparent 2px 4px);
+
+  &:last-child {
+    background: #d6d6d6;
+  }
+}
+
+.home-chart__slots {
+  position: absolute;
+  inset: 8px 0 9px;
+  display: flex;
+}
+
+.home-chart__slot {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.home-chart__group {
+  display: flex;
+  align-items: flex-end;
+  column-gap: 2px;
+  width: 64%;
+  height: 100%;
+}
+
+.home-chart__bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-chart__tooltip {
+  position: absolute;
+  bottom: calc(100% - 8px);
+  left: 50%;
+  z-index: 1;
+  min-width: 120px;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(16, 24, 40, 0.08);
+  pointer-events: none;
+}
+
+.home-chart__tooltip-title {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #111;
+}
+
+.home-chart__tooltip-row {
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #414956;
+  white-space: nowrap;
+
+  b {
+    margin-left: auto;
+    padding-left: 12px;
+    font-weight: 500;
+    color: #111;
+  }
+}
+
+.home-chart__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #666;
+}
+
+.home-chart__x {
+  grid-column: 2;
+  display: flex;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+}
+
+/* 품질 현황 — 안쪽 16/24, 왼쪽(전체 + 도넛) · 32 · 오른쪽 범례.
+   패널이 낮아지면 도넛 · 간격이 같이 줄어든다 — 시안 내용 높이 256 기준 비율 (cqh) */
+.home-quality__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 32px;
+  padding: 16px 24px;
+  background: #fff;
+  container-type: size;
+}
+
+.home-quality__chart {
+  --quality-gap: clamp(4px, 6.25cqh, 16px);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: var(--quality-gap);
+}
+
+.home-quality__total {
+  display: flex;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.home-quality__total-label {
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #414956;
+}
+
+.home-quality__total-count {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #414956;
+}
+
+.home-quality__dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  &--total {
+    background: #b4b5b9;
+  }
+}
+
+/* 도넛 200 — 남는 높이(전체 줄 19 · 간격 제외)보다 크지 않게 */
+.home-quality__donut {
+  --donut-size: min(200px, calc(100cqh - 19px - var(--quality-gap)));
+  position: relative;
+  width: var(--donut-size);
+  height: var(--donut-size);
+  flex-shrink: 0;
+  container-type: size;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.home-quality__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 가운데 글자도 도넛 크기를 따라 줄어든다 (200 일 때 14 · 32) */
+.home-quality__center-label {
+  font-size: clamp(11px, 7cqmin, 14px);
+  line-height: 1.35;
+  color: #666;
+}
+
+/* SemiBold 32 · 1.2 · #111 */
+.home-quality__rate {
+  font-size: clamp(18px, 16cqmin, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111;
+}
+
+.home-quality__legend {
+  display: flex;
+  flex-direction: column;
+  row-gap: clamp(4px, 4.7cqh, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 범례 항목 — #F1F4F9, r8, 8/16, 이름 · 36 · 건수 */
+.home-quality__legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 36px;
+  padding: clamp(3px, 3.125cqh, 8px) 16px;
+  background: #f1f4f9;
+  border-radius: 8px;
+}
+
+.home-quality__legend-label {
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #414956;
+  white-space: nowrap;
+}
+
+.home-quality__legend-value {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #111;
+  white-space: nowrap;
+}
+
+/* 주요 알림 — 구분 배지 SemiBold 12 흰색, r100, 2/16, 최소 38 */
+.home-alerts__grid {
+  flex: 1;
+  min-height: 0;
+}
+
+.home-alerts__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 2px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+  border-radius: 100px;
+  white-space: nowrap;
+
+  &--delay {
+    background: #ff5b5b;
+  }
+
+  &--stock {
+    background: #f99f51;
+  }
+
+  &--equipment {
+    background: #414956;
+  }
+
+  &--order {
+    background: rgba(174, 0, 255, 0.8);
+  }
+}
+
+/* 대시보드 설정 — 시안 7400:148056: 폭 288, 좌우 1px #D6D6D6, 그림자 4 4 8.7 4%, 바닥 24.
+   머리 42 (아래 선, 왼쪽 16 · 오른쪽 12) 다음 8 띄워 내용. 내용은 왼쪽 16 · 오른쪽 4,
+   그 안쪽 8 띄워 스크롤바 8 (#EAEDF2, r20) */
+.home-settings {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  row-gap: 8px;
+  width: 288px;
+  min-height: 0;
+  padding-bottom: 24px;
+  background: var(--color-bc-light-secondary);
+  border-right: 1px solid var(--color-line-primary);
+  border-left: 1px solid var(--color-line-primary);
+  box-shadow: 4px 4px 8.7px rgb(0 0 0 / 4%);
+
+  &__header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    height: 42px;
+    padding: 0 12px 0 16px;
+    border-bottom: 1px solid var(--color-line-primary);
+  }
+
+  /* Body-14-M · Text-icon/Black/Secondary */
+  &__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #414956;
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    row-gap: 20px;
+    min-height: 0;
+    margin-right: 4px;
+    padding: 0 8px 0 16px;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #eaedf2;
+      border-radius: 20px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #b4b5b9;
+      border-radius: 20px;
+    }
+
+    /* 화면 공통 VER.4 스크롤바(index.scss — 선 · 손잡이 여백 · 화살표 단추)는 이 패널에 쓰지 않는다
+       (시안 7400:148131 은 8 굵기 둥근 막대) */
+    &::-webkit-scrollbar-track:vertical,
+    &::-webkit-scrollbar-thumb:vertical {
+      border: none;
+    }
+
+    &::-webkit-scrollbar-button:vertical:start:decrement,
+    &::-webkit-scrollbar-button:vertical:end:increment {
+      display: none;
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+
+    &--default {
+      row-gap: 8px;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Body-12-M #414956 / 설명 Regular 10 #B4B5B9 */
+  &__heading-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #414956;
+  }
+
+  &__heading-desc {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #b4b5b9;
+  }
+
+  &__widgets {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 위젯 줄 — 12 · 10, r8. 쓰는 위젯 rgba(151,197,228,.2), 더할 위젯 .08 · Regular 12 #111 */
+  &__widget {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #111;
+    background: rgb(151 197 228 / 8%);
+    border-radius: 8px;
+
+    &--added {
+      background: rgb(151 197 228 / 20%);
+    }
+  }
+
+  /* 빼기 · 더하기 — 16, 1px #97C5E4, r4. 빼기는 #FCFCFC, 더하기는 #97C5E4 바탕 */
+  &__toggle {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    padding: 1px;
+    overflow: hidden;
+    background: #fcfcfc;
+    border: 1px solid #97c5e4;
+    border-radius: 4px;
+
+    &--add {
+      background: #97c5e4;
+    }
+  }
+
+  &__layouts {
+    display: flex;
+    column-gap: 4px;
+    height: 68px;
+  }
+
+  /* 레이아웃 칸 — 8 · 6, r4, #FCFCFC · 1px #D6D6D6. 고른 칸은 #F1F4F9 · 1px #0075FF */
+  &__layout {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 4px;
+    min-width: 0;
+    padding: 6px 8px;
+    background: #fcfcfc;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+
+    &--selected {
+      background: #f1f4f9;
+      border-color: #0075ff;
+
+      .home-settings__block {
+        background: #97c5e4;
+      }
+
+      .home-settings__layout-label {
+        font-weight: 500;
+        color: #0075ff;
+      }
+    }
+  }
+
+  &__layout-label {
+    font-size: 12px;
+    line-height: 18px;
+    color: #666;
+    text-align: center;
+  }
+
+  /* 미리보기 막대 — #F0F0F0 (고르면 #97C5E4). 1단 29, 2단 · 혼합 32 (사이 2), 3단 8 × 3 (사이 4) */
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2px;
+    width: 100%;
+    height: 32px;
+
+    &--three {
+      row-gap: 4px;
+      height: auto;
+
+      .home-settings__block {
+        flex: none;
+        height: 8px;
+      }
+    }
+
+    &--mixed {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+  }
+
+  &__block {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    background: var(--color-bc-light-primary);
+    border-radius: 2px;
+
+    &--one {
+      flex: none;
+      width: 100%;
+      height: 29px;
+      border-radius: 4px;
+    }
+  }
+
+  /* 체크 16 + 8 + Regular 12 #414956 */
+  &__check {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #414956;
+  }
+}

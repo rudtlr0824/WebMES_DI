@@ -1,0 +1,131 @@
+.frequent-inspection-page {
+  display: flex;
+  padding: 8px;
+  min-height: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &__split {
+    flex: 1;
+  }
+
+  & > main.container {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: row;
+    column-gap: 16px;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+
+    .work-process-list {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 표는 패널 높이를 채운다 (height 100%). 스플리터로 패널을 줄이면 DevExtreme 가 행 아래 빈 칸
+     (freespace) 높이를 예전 값으로 둬 행이 하나여도 스크롤이 생겼다 — 빈 칸은 선도 없는 칸이라
+     그리지 않는다 */
+  .dx-freespace-row {
+    display: none;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--color-line-primary);
+    overflow: auto;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+
+    /* 정성적/정량적 검사 줄 — 위 초물/중물/종물 줄과 같은 VER.4 탭. 사이 선은 시안 탭의
+       위 선(7402:148660, #D6D6D6)과 같은 색 */
+    .frequent-inspection-page__type-tabs {
+      border-top: 1px solid var(--color-line-primary);
+    }
+
+    /* 정성적 · 정량적 표의 래퍼 테두리는 지운다 — 바깥은 패널 선, 위는 `전체 N건` 줄의 아래
+       선이 그린다. 남겨 두면 네 변 모두 선이 두 겹(2px)이었다 (공통 `.panel > .table-wrapper`
+       와 같은 이유 — 이 래퍼는 패널의 바로 아래 자식이 아니라 그 규칙이 닿지 않는다) */
+    .table-wrapper {
+      border: none;
+    }
+  }
+}
+
+/* VER.3 수정사항: 입력값1~5 편집 가능 컬럼 헤더 — 캡션 뒤 파란 별표 */
+.frequent-inspection-editable-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  &__star {
+    color: #0075ff;
+    font-weight: 500;
+  }
+}
+
+/* [1706] 현장 터치 화면: Figma node 6097:52103 전용 Ribbon 치수 */
+.frequent-inspection-layout > .filter {
+  box-sizing: border-box;
+  height: 84px;
+
+  .filter__search-area {
+    align-items: center;
+  }
+
+  .filter__fields {
+    grid-template-columns: max-content max-content max-content max-content;
+    row-gap: 0;
+  }
+
+  /* 날짜값이 잘리지 않도록 폭 확보 ("2026-01-01" + 달력 아이콘)
+     — [1706] 리뷰(VER.3) "날짜값은 다 보여줘야 됩니다 (현재 짤려있음)" */
+  .dx-datebox {
+    width: 138px !important;
+  }
+
+  .filter__search {
+    width: 270px;
+  }
+
+  .dx-datebox,
+  .filter__search {
+    height: 44px;
+    border-radius: 4px;
+  }
+
+  .dx-datebox .dx-texteditor-input,
+  .filter__search .dx-texteditor-input {
+    height: 42px;
+  }
+
+  .filter__search-btn,
+  .ribbon-actions__btn {
+    height: 60px;
+  }
+}

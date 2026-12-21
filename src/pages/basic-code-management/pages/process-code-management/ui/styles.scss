@@ -1,0 +1,207 @@
+@use "@/shared/assets/styles/grid-cell-states" as *;
+
+/* VER.3 D-4: 셀 상태 (노랑=수정, 빨강=필수 누락) — 공통 믹스인 */
+.process-code__table-wrapper {
+  @include grid-cell-states;
+}
+
+.process-code__table-error {
+  margin: 0 0 8px 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #e11d48;
+  background: #fff1f2;
+}
+
+.process-code__table-wrapper {
+  display: flex;
+  flex-direction: column;
+
+  .process-code__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+
+    &-right {
+      display: flex;
+      column-gap: 8px;
+    }
+
+    &-btn {
+      padding: 5px;
+    }
+  }
+
+  .process-code__table-info {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+  }
+
+  /* 표 바깥 선은 패널 테두리가 낸다 — 표 상자에도 1px 이 있으면 바깥 선이 2px 로 겹쳤다 (2026-10-14) */
+  .process-code__table-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* 머리글 `*` — [1101]·[1102] 와 같이 글자와 같은 색 · 사이 4 */
+  .header-custom-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 4px;
+  }
+
+  .process-code__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0;
+
+    .process-code__switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        width: 40px;
+        height: 20px;
+        appearance: none;
+        background: var(--color-line-primary);
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &:checked {
+          background: #0075ff;
+        }
+
+        &:checked::before {
+          transform: translateX(20px);
+        }
+
+        &::before {
+          content: "";
+          position: absolute;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: #fff;
+          top: 2px;
+          left: 2px;
+          transition: transform 0.3s;
+        }
+      }
+
+      .process-code__switch-label {
+        font-size: 14px;
+        color: #414956;
+        user-select: none;
+      }
+    }
+  }
+
+  .dx-bordered-bottom-view {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+
+    .dx-row td {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #2c313a;
+    }
+
+    .dx-data-row {
+      .dx-texteditor-input {
+        background: var(--color-status-select) !important;
+      }
+    }
+  }
+
+  /* Tahrir / Lookup: mold-code-management bilan bir xil och ko‘k fon */
+  .process-code__table-scroll {
+    .dx-editor-cell .dx-texteditor .dx-texteditor-input,
+    .dx-edit-cell .dx-texteditor .dx-texteditor-input,
+    .dx-editor-cell .dx-texteditor-container,
+    .dx-edit-cell .dx-texteditor-container,
+    .dx-editor-cell .dx-selectbox .dx-texteditor-input,
+    .dx-editor-cell .dx-selectbox .dx-texteditor-container,
+    .dx-edit-cell .dx-selectbox .dx-texteditor-input,
+    .dx-edit-cell .dx-selectbox .dx-texteditor-container,
+    .dx-editor-cell .dx-dropdowneditor .dx-texteditor-input,
+    .dx-editor-cell .dx-dropdowneditor .dx-texteditor-container,
+    .dx-edit-cell .dx-dropdowneditor .dx-texteditor-input,
+    .dx-edit-cell .dx-dropdowneditor .dx-texteditor-container {
+      background-color: var(--color-status-select) !important;
+    }
+  }
+
+  .dx-datagrid-headers {
+    border-top: none !important;
+    border-left: none;
+    border-right: none;
+    border-color: var(--color-line-primary);
+  }
+
+  .dx-datagrid-headers .dx-header-row > td,
+  .dx-header-row.dx-datagrid-headers > th {
+    border-top: none !important;
+  }
+
+  .dx-datagrid-rowsview .dx-data-row:last-child > td {
+    border-bottom: none !important;
+  }
+
+  .dx-row td {
+    border-color: var(--color-line-primary);
+  }
+
+  /*
+   * 선택(포커스)된 행은 모든 칸을 같은 선택색으로 칠한다.
+   * 예전엔 바꿀 수 없는 공정코드(routCd) 칸만 회색(immutable)으로 남겨서,
+   * 행을 고르면 두 번째 칸만 색이 달라 보였다 (2026-09-30 지적).
+   * 공정코드는 여전히 편집되지 않는다 — 색으로만 구분하지 않는다.
+   */
+  .process-code__table-scroll {
+    .dx-datagrid-rowsview
+      .dx-data-row.dx-selection:not(.process-code__row--new)
+      > td,
+    .dx-datagrid-rowsview
+      .dx-data-row.dx-row-focused:not(.process-code__row--new)
+      > td {
+      background-color: var(--color-status-select) !important;
+    }
+
+    .dx-datagrid-rowsview
+      .dx-data-row.dx-selection:not(.process-code__row--new)
+      > td.immutable-cell--disabled,
+    .dx-datagrid-rowsview
+      .dx-data-row.dx-row-focused:not(.process-code__row--new)
+      > td.immutable-cell--disabled {
+      color: inherit !important;
+    }
+  }
+
+  /* Yangi qator — mold-code `mold-code__row--new` bilan bir xil ko‘rinish */
+  .dx-data-row.process-code__row--new {
+    outline: 1px solid #0075ff !important;
+
+    > td {
+      border-bottom: 1px solid #0075ff !important;
+    }
+
+    > td:first-child {
+      border-left: 1px solid #0075ff !important;
+    }
+
+    > td:last-child {
+      border-right: 1px solid #0075ff !important;
+    }
+  }
+}

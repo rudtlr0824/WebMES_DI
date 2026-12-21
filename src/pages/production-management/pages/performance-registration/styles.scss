@@ -1,0 +1,177 @@
+.performance-registration-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 12px;
+  /* Figma 6128:61564: 높이 84 (아래 선 1px 포함) = 12 + 60 + 11 + 1 */
+  min-height: 84px;
+  padding: 12px 16px 11px;
+  border-bottom: 1px solid var(--color-line-primary);
+  /* 다른 화면의 공통 필터 영역과 같은 진회색 — 이 화면만 흰색이었다
+     (Figma 6128:61413) */
+  background: var(--color-main-primary);
+
+  &__left {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* 바코드 라벨 — 진회색 바 위에 놓이므로 흰색 (Figma 6128:61567, 45×16) */
+  /* Figma 6128:61567 Body-12-R #FFF, 폭 45 */
+  &__label {
+    width: 45px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  /* 확인·취소 — 리본 버튼과 같은 타일 (Figma 6128:61570/61571, 58×60, 간격 12px) */
+  &__actions {
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
+  /* Figma 6128:61568 — 270×44, 진회색 바 위의 흰 입력창 */
+  &__input {
+    flex: 0 0 auto;
+    width: 270px;
+    height: 44px;
+    min-height: 44px;
+    /* Figma Component 3 (6128:61568): 1px #D6D6D6 · r4 · 여백 8 · Body-12-M */
+    padding: 0 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-line-primary);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #111;
+    background-color: #fff;
+
+    &::placeholder {
+      color: #b4b5b9;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-line-primary);
+      background-color: #fff;
+    }
+  }
+
+  /* 리본 타일과 동일한 외형 — 아이콘 위, 라벨 아래 */
+  &__btn {
+    width: 58px !important;
+    min-width: 58px;
+    height: 60px !important;
+    min-height: 60px !important;
+    padding: 8px 4px !important;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 2px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff !important;
+    background: var(--gradient-button) !important;
+    border: 0.5px solid #a4a7a9 !important;
+    border-radius: 5px !important;
+    box-shadow: 0 4px 2px rgb(0 0 0 / 4%);
+
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  /* 취소 아이콘은 시안에서 빨강 (공용 undo 아이콘은 진회색으로 들어 있다) */
+  &__btn--cancel svg path {
+    fill: var(--color-status-error);
+  }
+}
+
+/* 시안 [1402] 6128:61413 — 28 높이 · 안쪽 여백 4 8 0 · Medium 16 / 150% · #414956, 밑줄 없음 */
+.performance-registration-work-order {
+  height: 28px;
+  min-height: 28px;
+  padding: 4px 8px 0;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #414956;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #fff;
+}
+
+.container.performance-registration {
+  /* VER.3 D-2: 네 패널을 중첩 ResizableLayout 으로 감싸므로 스플리터가 크기를
+     담당한다. main 은 남은 높이를 모두 차지하는 flex 컨테이너여야 한다. */
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow: hidden;
+
+  /* 패널이 스플리터 페인을 가득 채우도록 (기존 flex: 0 0 35.21% 재정의) */
+  .resizable-layout__pane > .work-order-table,
+  .resizable-layout__pane > .entry-form,
+  .resizable-layout__pane > .performance-table,
+  .resizable-layout__pane > .input-material-table {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .dx-datagrid {
+    .dx-datagrid-rowsview {
+      background-color: #fff;
+    }
+
+    .dx-header-row > td,
+    .dx-data-row > td {
+      height: 48px;
+      vertical-align: middle;
+    }
+
+    .dx-freespace-row,
+    .dx-datagrid-rowsview .dx-freespace-row,
+    .dx-datagrid-content-fixed .dx-freespace-row {
+      display: none;
+    }
+
+    .dx-datagrid-rowsview .dx-freespace-row > td,
+    .dx-datagrid-content-fixed .dx-freespace-row > td {
+      border: none !important;
+      height: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  /* 예전(07-16)에는 패널 안 버튼을 110 × 48 로 키우는 `button` 규칙이 여기 있었다.
+     버튼이 리본으로 옮겨 간 뒤로는 패널 머리글의 검색·인쇄 아이콘(16)만 걸려,
+     아이콘이 110 폭 버튼 가운데에 놓여 오른쪽 끝에서 54px 안으로 들어가 있었다
+     (하산 2026-10-17 PPT 11쪽). 규칙을 지워 공통 `.panel__header-icon-btn` 을 따른다 */
+}

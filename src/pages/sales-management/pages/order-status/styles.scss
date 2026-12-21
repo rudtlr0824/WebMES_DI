@@ -1,0 +1,38 @@
+.order-status__page {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  position: relative;
+  contain: strict;
+
+  .order-status__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 20px;
+
+    .order-status__text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 150%;
+      color: #666;
+    }
+
+    .order-status__btn {
+      width: 76px;
+      padding: 7px;
+    }
+  }
+
+  /* 목록 패널이 화면 높이를 다 쓰고, 그리드는 그 안에서 스크롤한다 (검수3 #56).
+     구매발주현황(같은 클래스)의 스타일시트에만 있던 규칙이라, 그 화면을 먼저 열지
+     않으면 적용되지 않았다 */
+  > .panel {
+    flex: 1 1 auto;
+  }
+
+  .table-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
