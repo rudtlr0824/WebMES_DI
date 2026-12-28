@@ -1,0 +1,37 @@
+name: DI 187 web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: di-187-web
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'rudtlr0824/WebMES_DI' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, di-187-web]
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          check-latest: true
+      - name: Build DI
+        shell: powershell
+        env:
+          VITE_API_URL: /api
+        run: |
+          npm.cmd ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm.cmd run build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Publish web
+        shell: powershell
+        run: |
+          & (Get-Content 'E:\DI_MES\shared\python.txt' -First 1) 'E:\DI_MES\shared\di.py' web
+          exit $LASTEXITCODE
