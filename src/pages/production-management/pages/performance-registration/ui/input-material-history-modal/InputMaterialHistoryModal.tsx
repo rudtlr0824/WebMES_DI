@@ -237,7 +237,7 @@ export const InputMaterialHistoryModal = ({
     const inaudDt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     saveInaud(
       {
-        coNo: "SY",
+        coNo: "DI",
         areaCd: "001",
         ordTpCd: "IGF",
         rqstEmpeId,

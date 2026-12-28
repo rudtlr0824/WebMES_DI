@@ -67,7 +67,7 @@ flowchart TD
 
 | Parametr      | Manba                         | Qiymat (test)      |
 |---------------|-------------------------------|--------------------|
-| `prodOrdNo`   | 바코드 / 작지번호              | `C250915-SY0013`   |
+| `prodOrdNo`   | 바코드 / 작지번호              | `C260701-DI0013`   |
 | `procLotNo`   | null (yuborilmasligi mumkin)  | —                  |
 
 **Grid ustunlari (한글명 → field):**

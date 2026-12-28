@@ -62,7 +62,7 @@ export const ApprovalManagement = () => {
       warehouse: new Map(
         (warehouseQuery.data ?? []).map((code) => [code.clssCd, code.clssDesc.trim()]),
       ),
-      // 사용자 목록의 이름은 `SY 시스템관리자` 처럼 ID 를 앞에 붙여 온다 — 이름만 쓴다
+      // 사용자 목록의 이름은 `DI 시스템관리자` 처럼 ID 를 앞에 붙여 온다 — 이름만 쓴다
       user: new Map(
         (usersQuery.data ?? [])
           .filter((u) => u.usrId && u.usrN1stNm)

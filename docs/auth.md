@@ -25,8 +25,8 @@ Bu hujjat tizim autentifikatsiyasi (login, token, refresh, logout) qanday ishlas
 
 ```json
 {
-  "chnlCd": "C250915-SY",
-  "usrId": "**",
+  "chnlCd": "C260701-DI",
+  "usrId": "DI",
   "usrPwd": "*"
 }
 ```

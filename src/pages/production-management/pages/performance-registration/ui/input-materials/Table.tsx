@@ -173,7 +173,7 @@ export const InputMaterialsTable = ({
           areaCd: "001",
           inaudDt,
           rqstEmpeId,
-          coNo: "SY",
+          coNo: "DI",
           ordTpCd: "IGF",
           inaudOrgNo: "",
           insertList,

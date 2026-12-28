@@ -7,7 +7,7 @@ import { getStoredLoginHint, getStoredRemember } from "@/entities/auth";
 /**
  * 개발 서버에서만 쓰는 초기값 — `.env` 의 VITE_DEV_LOGIN_* 를 읽는다.
  * `.env` 는 커밋되지 않으므로 비밀번호가 저장소에 들어가지 않고,
- * 배포 빌드에서는 `import.meta.env.DEV` 가 false 라 항상 빈 값이다.
+ * 배포 빌드에서는 대일전자 회사코드만 기본으로 표시한다.
  */
 const devLogin = {
   companyCode: import.meta.env.DEV
@@ -22,11 +22,14 @@ const devLogin = {
 export const LoginForm = () => {
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   // 지난번 로그인 값(자동로그인을 켰을 때만 남는다) → 없으면 개발용 .env 기본값
-  const hint = getStoredLoginHint();
+  const saved = getStoredLoginHint();
+  const companyCode = devLogin.companyCode || "C260701-DI";
+  // 다른 회사로 저장된 계정과 비밀번호는 새 회사 로그인에 사용하지 않는다.
+  const hint = saved.chnlCd === companyCode ? saved : undefined;
   const [values, setValues] = useState({
-    companyCode: hint.chnlCd || devLogin.companyCode,
-    id: hint.usrId || devLogin.id,
-    password: hint.usrPwd || devLogin.password,
+    companyCode,
+    id: hint?.usrId || devLogin.id,
+    password: hint?.usrPwd || devLogin.password,
     // 지난번에 자동로그인을 켰다면 체크 상태를 그대로 보여준다.
     autoLogin: getStoredRemember(),
   });

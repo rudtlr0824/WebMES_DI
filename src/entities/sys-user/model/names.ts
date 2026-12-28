@@ -13,7 +13,7 @@ export type SysUserNames = {
 /**
  * `/sys/user` 는 부서(그룹)와 사용자가 섞인 트리다.
  * - 부서: `isGroup === "G"` 행의 grpId → grpNm
- * - 사용자: usrId → 이름. 표시명(usrN1stNm)은 `"SY 시스템관리자"` 처럼 ID 가
+ * - 사용자: usrId → 이름. 표시명(usrN1stNm)은 `"DI 시스템관리자"` 처럼 ID 가
  *   앞에 붙어 와 떼어 낸다 (반품 승인관리와 같은 처리)
  * - 사용자의 소속 부서는 prntGrpId 다 — 사용자 행의 grpId 에는 사용자 ID 가
  *   들어올 수 있어 부서로 쓰면 안 된다 (자재청구 명세 9.2)
