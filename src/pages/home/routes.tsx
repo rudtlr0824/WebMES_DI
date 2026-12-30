@@ -1,6 +1,6 @@
 import { Outlet, type RouteObject } from "react-router";
 import { HomeLayout } from "./layout/home-layout";
-import { Home } from "./pages/home";
+import { FactoryHome as Home } from "./pages/FactoryHome";
 
 export const homeRoutes: RouteObject = {
   path: "/",
