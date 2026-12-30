@@ -38,7 +38,7 @@ test("구성도 58개 및 대일 수주등록과 기존 화면을 분리하고 �
     available.push(...await rows.locator("button:enabled:not([aria-expanded])").allTextContents());
   }
   expect(available.sort()).toEqual(menuPages.filter((m) => !["/home", "/agent"].includes(m.path)).map((m) => m.name).sort());
-  expect(available.length).toBe(100);
+  expect(available.length).toBe(109);
   expect(app.writeCalls).toEqual([]);
 });
 

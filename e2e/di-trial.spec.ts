@@ -44,7 +44,7 @@ test("구성도 전용 화면 전체가 시험 데이터를 표시한다", async
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const paths = menuPages.filter((m) => m.path.startsWith("/di/"));
-  expect(paths.length).toBe(33);
+  expect(paths.length).toBe(42);
   for (const { path } of paths) {
     await page.goto(path);
     if (path === "/di/sales-order") {
@@ -53,6 +53,7 @@ test("구성도 전용 화면 전체가 시험 데이터를 표시한다", async
     }
     const grid = page.locator(".di-panel");
     await expect(grid).toBeVisible();
+    await expect(page.locator(".di-tabs")).toHaveCount(0);
     const from = page.getByLabel("시작일", {exact:true});
     const to = page.getByLabel("종료일", {exact:true});
     if (await from.count()) {
@@ -129,20 +130,19 @@ test("조회 사용자는 등록할 수 없고 승인자는 다른 사용자의 
   await expect(button("추가")).toHaveCount(0);
   await page.getByLabel("시험 사용자").selectOption("LEAD");
   await expect(page.getByText("시험 LEAD", {exact:true})).toBeVisible();
-  await button("부자재 청구").click();
+  await page.goto("/material-management/other-bills");
   await page.locator(".dx-data-row").getByText("REQ-02", {exact:true}).first().click();
   page.once("dialog", (dialog) => dialog.accept());
   await button("승인").click();
   await expect(page.locator(".di-panel")).not.toContainText("대기");
-  await page.locator(".di-tabs").getByRole("button", {name:"부자재 발주서등록", exact:true}).click();
+  await page.goto("/di/sub-order");
   await button("추가").click();
   await page.locator(".di-entry").getByLabel("승인 청구").click();
   await expect(page.locator(".dx-list-item:visible").filter({hasText:"REQ-02"}).first()).toBeVisible();
 });
 
 test("일괄 등록 양식과 시험 로그", async ({page}) => {
-  await page.goto("/di/monitor");
-  await page.getByRole("button", {name:"설비 로그", exact:true}).click();
+  await page.goto("/di/signals");
   await page.getByRole("button", {name:"일괄 등록"}).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("link")).toHaveAttribute("download", "설비 로그.csv");
@@ -161,7 +161,7 @@ test("기존 수주등록은 수주 목록과 상세를 직접 열고 작업지�
   await page.goto("/production-management/custom-production");
   const tabs = page.locator(".di-tabs");
   await expect(page.locator(".di-panel")).toContainText("작업지시등록(주문)");
-  await expect(tabs.locator("button:not(.di-legacy)")).toHaveCount(0);
+  await expect(tabs).toHaveCount(0);
   const rail = page.getByRole("navigation",{name:"메뉴"});
   await rail.getByRole("button",{name:"영업/경영",exact:true}).click();
   await page.locator(".flyout").getByRole("button",{name:"수주등록",exact:true}).click();
@@ -171,4 +171,25 @@ test("기존 수주등록은 수주 목록과 상세를 직접 열고 작업지�
   await expect(original).toContainText("수주 목록");
   await expect(original).toContainText("상세정보");
   await expect(page.locator(".di-root:visible")).toHaveCount(0);
+});
+
+test("품목마스터는 원본 상세정보를 열고 간편 품목과 자재는 독립 메뉴로 연다", async ({page}) => {
+  await page.goto("/home");
+  const rail = page.getByRole("navigation", {name:"메뉴"});
+  const menu = page.locator(".flyout");
+  const click = async (name:string) => menu.getByRole("button",{name,exact:true}).click();
+  await rail.getByRole("button",{name:"기준정보",exact:true}).click();
+  await click("품목마스터관리");
+  await expect(page.getByRole("heading", {name:"품목 목록"})).toBeVisible();
+  // 로컬 시험 DB에는 원본 원장이 없으므로 추가로 빈 상세 폼을 연다.
+  await page.getByRole("button", {name:"추가",exact:true}).click();
+  await expect(page.getByText("상세정보", {exact:true})).toBeVisible();
+  await expect(page.getByText("품질검사대상", {exact:true})).toBeVisible();
+  await expect(page.locator(".di-root")).toHaveCount(0);
+  await click("품목 간편등록");
+  await expect(page.locator(".di-panel")).toContainText("품목 간편등록");
+  await rail.getByRole("button",{name:"자재",exact:true}).click();
+  await click("원판·부자재·스페어");
+  await expect(page.locator(".di-panel")).toContainText("원판·부자재·스페어");
+  await expect(page.locator(".di-tabs")).toHaveCount(0);
 });

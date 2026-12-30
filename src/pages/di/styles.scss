@@ -9,28 +9,9 @@
   &.di-fullscreen { position: fixed; inset: 0; z-index: 1600; }
 }
 .di-package { min-height: 0; flex: 1; overflow: auto; }
-.di-tabs {
-  display: flex;
-  gap: 2px;
-  background: white;
-  border-bottom: 1px solid #d7e0eb;
-  padding: 0 16px;
-  overflow-x: auto;
-  flex-shrink: 0;
-  button {
-    min-height: 40px;
-    padding: 0 15px;
-    white-space: nowrap;
-    background: none;
-    color: #526276;
-    font: inherit;
-    cursor: pointer;
-    border: none;
-    border-bottom: 3px solid transparent;
-    &:hover { background: #f0f7ff; }
-    &[aria-pressed=true] { color: #006bcd; border-color: #0a80df; font-weight: 700; }
-  }
-  .di-legacy { margin-left: auto; color: #456488; }
+.di-return {
+  align-self: flex-end; padding: 5px 12px; cursor: pointer; font: inherit;
+  background: var(--gradient-button); color: white; border: 1px solid #a4a7a9;
 }
 .di-period, .di-dialog footer, .di-dialog header, .di-actions {
   display:flex; align-items:center; gap:8px; flex-wrap:wrap;
@@ -49,10 +30,6 @@
   .di-actions { flex-shrink:0; flex-wrap:nowrap; }
   .di-actions .di-bulk { background:var(--gradient-button); border:1px solid #a4a7a9; color:white;
     height:var(--action-tile-height); font-size:13px; padding:0 8px; }
-  .di-tabs { padding:0 8px; gap:0; background:#eceef0; border-bottom:1px solid var(--color-line-primary); }
-  .di-tabs button { min-height:30px; padding:0 13px; font-size:13px; border:0; border-right:1px solid var(--color-line-primary); color:#35424e; }
-  .di-tabs button[aria-pressed=true] { background:var(--color-main-primary); color:white; }
-  .di-tabs .di-legacy { border-left:1px solid var(--color-line-primary); background:white; }
 }
 .di-dialog, .di-error {
   input, select, textarea, button {
@@ -147,7 +124,7 @@
 .di-error, .di-loading { margin: 16px; line-height: 1.55; }
 .di-error { color: #a43125; button { margin-left: 16px; } }
 @media(max-width: 620px) { .di-dialog fieldset { grid-template-columns: 1fr; } }
-@media print { .di-tabs, .di-toolbar { display: none; } }
+@media print { .di-return, .di-toolbar { display: none; } }
 
 .di-lookup {
   display: flex;
@@ -237,7 +214,6 @@
 @media print { .di-entry, .di-order-start { display: none; } }
 
 
-.di-tabs:empty { display:none; }
 .di-sales-scroll {
   overflow:auto;
   table { width:100%; background:white; border-collapse:collapse; font-size:13px; }

@@ -17,14 +17,11 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
   const errors:string[] = [];
   page.on("pageerror",e=>errors.push(e.message));
   page.on("response",r=>{ if (r.status()>=400 && r.url().includes("/api/di/")) errors.push(r.status()+" "+r.url()); });
-  async function go(path:string,tab?:string) {
-    console.log(path,tab || "");
+  async function go(path:string) {
+    console.log(path);
     await page.goto(base+"/"+path);
     await expect(page.locator(".di-panel")).toBeVisible();
-    if (tab) {
-      await page.locator(".di-tabs").getByRole("button",{name:tab,exact:true}).click();
-      await expect(page.locator(".di-panel")).toBeVisible();
-    }
+    await expect(page.locator(".di-tabs")).toHaveCount(0);
   }
   async function pick(label:string,q:string) {
     const input = page.getByLabel(label,{exact:true});
@@ -64,7 +61,7 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
     console.log("확인",q,values);
   }
   const code=tag+"-P", cust=tag+"-CO", machine=tag+"-C", lot=tag+"-LOT";
-  const parts="basic-code-management/product-groups/product-master-management";
+  const parts="di/parts";
   const product="basic-code-management/product-master";
   const order="production-management/custom-production";
   const run="production-management/performance-registration";
@@ -102,11 +99,20 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
     await button("추가").click();
     await pick("고객사",cust);
     await fill({"납기일":next,"제품 1":"@"+code,"수주량 1":"20"});
+    const saved = page.waitForResponse(r=>r.request().method()==="POST" && r.url().endsWith("/api/di/sales-order/save"));
     await button("저장").click();
-    await expect(page.locator(".di-sales-panel tbody button").first()).toHaveText(/^SO-/);
-    const so = await page.locator(".di-sales-panel tbody button").first().innerText();
+    const response = await saved;
+    expect(response.status()).toBe(200);
+    const so = (await response.json()).data.code;
+    await expect(button("취소")).toHaveCount(0);
+    await expect(page.locator(".di-sales-panel tbody tr").filter({hasText:cust}).getByRole("button",{name:so,exact:true})).toBeVisible();
     await go(order);
-    await add({"수주번호":"@"+so,"LOT 번호":lot},"order");
+    await button("추가").click();
+    await fill({"수주번호":"@"+so,"LOT 번호":lot});
+    await expect(page.getByLabel("수주 상세",{exact:true})).toHaveValue(new RegExp(code));
+    await expect(page.getByLabel("지시 수량 (장)",{exact:true})).toHaveValue("20");
+    await page.screenshot({path:info.outputPath("order.png")});
+    await save();
     await see(lot,"WO-"+lot,code);
     await go(run);
     await add({"LOT / 수주":"@"+lot,"설비":"@"+machine,"시작 시각":"12:00","종료 시각":"12:30"},"run");
@@ -142,12 +148,12 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
     await add({"LOT / 수주":"@"+lot,"출하번호":tag+"-OUT","출하량 (장)":"8"});
     await go("sales-management/order-status");
     await see(lot,"부분 출하","12");
-    await go("quality-control/shipping-inspection","출하등록");
+    await go("material-management/sales-delivery");
     await add({"LOT / 수주":"@"+lot,"출하번호":tag+"-OUT2"});
     await go("di/delivery");
     await page.getByLabel("종료일",{exact:true}).fill(next);
     await see(lot,"준수");
-    await go(run,"작업완료 매출");
+    await go("di/completions");
     await add({"LOT / 수주":"@"+lot});
     await go("di/daily");
     await see(lot,cust,"4,000","20,000");
@@ -160,21 +166,21 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
     await go(parts);
     for (const [id,name] of [[bit,"검증 비트"],[spare,"검증 스페어"]])
       await add({"품목코드":id,"품목명":name,"단위":"개","용도":"=자재"});
-    await go(po,"원판·부자재·스페어");
+    await go("di/items");
     for (const [id,kind] of [[bit,"비트"],[spare,"스페어"]])
       await add({"품목코드":"@"+id,"자재 구분":"="+kind,"단가 (원)":"1000","안전 재고":"2"});
-    await go(po,"부자재 청구");
+    await go("material-management/other-bills");
     await add({"청구번호":tag+"-REQ","품목":"@"+bit,"수량":"10","요청 부서":"검증 생산팀","납기일":next});
     await see(tag+"-REQ","10,000","대기");
     await page.getByLabel("시험 사용자").selectOption("LEAD");
     await expect(page.getByText("시험 LEAD",{exact:true})).toBeVisible();
-    await page.locator(".di-tabs").getByText("부자재 청구",{exact:true}).click();
     await grid.getByText(tag+"-REQ",{exact:true}).first().click();
     page.once("dialog",d=>d.accept());
     await button("승인").click();
     await expect(grid.first().locator(".dx-data-row").filter({hasText:tag+"-REQ"})).toContainText("승인");
     await page.getByLabel("시험 사용자").selectOption("DEMO");
     await expect(page.getByText("시험 DEMO",{exact:true})).toBeVisible();
+    await go(po);
     await add({"발주번호":tag+"-PO","승인 청구":"@"+tag+"-REQ","공급사":"@"+cust});
     await go("quality-control/material-import-inspection");
     await add({"발주번호":"@"+tag+"-PO","불량 수량":"1","불량 사유":"시험 치수 불량"});
@@ -205,7 +211,7 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
   await add({"정비 계획":"@"+machine,"점검·조치 내용":"체결 상태 확인"});
   await go("di/eq-pm");
   await see(machine,dayjs().add(7,"day").format("YYYY-MM-DD"));
-  await go("di/monitor","설비 로그");
+  await go("di/signals");
   for (const clock of ["12:05","12:10"]) await add({"LOT":"@"+lot,"설비":"@"+machine,"발생 시각":clock,"이벤트":"=비트파손","온도 (℃)":"46"});
   await go("di/eq-alarm");
   await see(machine,"반복 비트파손","온도 상한 초과");

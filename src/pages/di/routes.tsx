@@ -6,7 +6,6 @@ const Page = lazy(() => import("./Page"));
 
 /** 원본 업무 컴포넌트는 변경하지 않고 같은 경로에서 대일전자 서식과 전환한다. */
 const extensions: Record<string, string> = {
-  "basic-code-management/product-groups/product-master-management": "parts",
   "basic-code-management/business-partner-management": "partners",
   "basic-code-management/equipment-code": "equipment",
   "quality-control/import-inspection-status": "incoming_list",
@@ -46,9 +45,22 @@ export function withDiPages(routes: RouteObject[]): RouteObject[] {
   });
 }
 
+// 한 경로에 하나의 업무만 표시한다. 저장 API와 권한 검사는 기존 화면과 공유한다.
+const singleSheets = new Map<string, string>([
+  ["items", "parts"],
+  ["moves", "ledger"],
+  ["supplied", "sub-stock"],
+  ["shipped", "dispatch_list"],
+  ["settlement", "daily"],
+  ["completions", "run"],
+  ["rules", "sub-order"],
+  ["signals", "monitor"],
+]);
+
 function DedicatedPage() {
   const { page = "" } = useParams();
   if (page === "sales-order") return <SalesOrder />;
-  return <Page key={page} page={page} />;
+  const parent = singleSheets.get(page);
+  return <Page key={page} page={parent ?? page} sheet={parent ? page : ""} />;
 }
 export const diRoute: RouteObject = { path: "di/:page", element: <DedicatedPage /> };

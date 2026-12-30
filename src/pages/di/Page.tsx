@@ -18,46 +18,31 @@ import type { Action, Mutation, Row, View } from "./model";
 import { message } from "./model";
 import "./styles.scss";
 
-type Props = { page: string; original?: ReactNode };
+type Props = { page: string; sheet?: string; original?: ReactNode };
 type Filter = { start: string; end: string; search: string };
 const defaultFilter = ():Filter => ({...defaultPeriod(), search:""});
 
-export default function Page({ page, original }: Props) {
-  const [sheet, selectSheet] = useState("");
-  const [writing, setWriting] = useState(false);
-  function switchTo(next: string) {
-    if (next === sheet || (!sheet && next === tabs[0]?.key)) return;
-    if (writing && !window.confirm("저장하지 않은 행을 닫고 이동하시겠습니까?")) return;
-    setWriting(false);
-    selectSheet(next);
-  }
-  const [tabs, setTabs] = useState<View["tabs"]>([]);
+export default function Page({ page, sheet = "", original }: Props) {
+  const [legacy, showLegacy] = useState(false);
   const [full, setFull] = useState(false);
   return <section className={"di-root" + (full ? " di-fullscreen" : "")}>
-    <div className="di-tabs">
-      {tabs.length > 1 && page !== "product" && tabs.map((tab, i) => <button key={tab.key} type="button"
-        aria-pressed={sheet ? sheet === tab.key : i === 0} onClick={() => switchTo(tab.key)}>
-        {tab.title}
-      </button>)}
-      {original && <button type="button" className="di-legacy" aria-pressed={sheet === "original"}
-        onClick={() => switchTo(sheet === "original" ? "" : "original")}>
-        {sheet === "original" ? "대일전자 화면" : "기존 화면"}
-      </button>}
-      {page === "monitor" && <button type="button" className="di-legacy"
-        onClick={() => setFull(!full)}>{full ? "전체 화면 종료" : "모니터 전체 화면"}</button>}
-    </div>
-    {sheet === "original" ? <div className="di-package">{original}</div>
-      : <Sheet key={sheet} page={page} sheet={sheet} setTabs={setTabs} setWriting={setWriting} />}
+    {legacy ? <>
+      <button type="button" className="di-return" onClick={() => showLegacy(false)}>대일전자 화면</button>
+      <div className="di-package">{original}</div>
+    </> : <Sheet page={page} sheet={sheet} full={full} toggleFull={() => setFull(!full)}
+      openOriginal={original ? () => showLegacy(true) : undefined} />}
   </section>;
 }
 
-function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => void; page: string; sheet: string; setTabs: (tabs: View["tabs"]) => void}) {
+function Sheet({page, sheet, full, toggleFull, openOriginal}: {
+  page: string; sheet: string; full: boolean; toggleFull: () => void; openOriginal?: () => void;
+}) {
   const client = useQueryClient();
   const [filter, setFilter] = useState<Filter>(defaultFilter);
   const [draft, setDraft] = useState<Filter>(defaultFilter);
   const [selected, setSelected] = useState<Row>();
   const [detailEditing, setDetailEditing] = useState("");
-  const startDetail = (sheet:string) => { setDetailEditing(sheet); setWriting(!!sheet); };
+  const startDetail = (sheet:string) => { setDetailEditing(sheet); };
   const [revision, setRevision] = useState(0);
   const [editing, edit] = useState<Row | null | undefined>();
   const collapsed = useRibbonCollapse((s) => s.collapsed);
@@ -69,7 +54,8 @@ function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => v
       const response = await apiClient.get<{ data: View }>("/di/" + page, { params, signal });
       const value = response.data.data;
       if (!Array.isArray(value?.tabs)) throw new Error("대일전자 업무 API가 연결되지 않았습니다.");
-      setTabs(value.tabs);
+      if (page === "parts" && !sheet) return { ...value, title: "품목 간편등록",
+        note: "대일 간편등록 품목만 표시합니다. 상세 정보가 필요한 신규 품목은 기준정보관리의 품목마스터관리에서 등록하세요. 두 목록의 품목 모두 제품과 자재 등록에서 선택할 수 있습니다." };
       return value;
     },
   });
@@ -84,7 +70,6 @@ function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => v
         setDraft(initial);
       }
       edit(undefined);
-      setWriting(false);
       setSelected(undefined);
       setRevision(n => n + 1);
       toast.success(res.data?.data?.lot ? "작업지시 저장 완료 · "+res.data.data.lot : "처리했습니다.");
@@ -101,7 +86,6 @@ function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => v
     if (editing !== undefined || detailEditing || change.isPending) return;
     change.reset();
     edit(row);
-    setWriting(true);
     void query.refetch();
   };
   const act = (action: Action, label: string) => {
@@ -127,9 +111,10 @@ function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => v
     else setFilter(next);
   }
   if (query.error) return <div className="di-error" role="alert">{message(query.error)}
-    <button type="button" onClick={() => void query.refetch()}>다시 조회</button></div>;
+    <button type="button" onClick={() => void query.refetch()}>다시 조회</button>
+    {openOriginal && <button type="button" onClick={openOriginal}>기존 화면</button>}</div>;
   if (!data) return <div className="di-loading" role="status">자료를 조회하고 있습니다.</div>;
-  const editorProps = {close:()=>{edit(undefined); setWriting(false);}, save:change.mutate,
+  const editorProps = {close:()=>edit(undefined), save:change.mutate,
     busy:change.isPending, error:change.error ? message(change.error) : ""};
   const table = <Table key={revision} data={data} locked={!!detailEditing} selectedId={currentProduct?.id} select={r=>{if (!detailEditing) setSelected(r);}} edit={open}>
         {editing !== undefined && (key === "orders" ?
@@ -137,7 +122,7 @@ function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => v
           <Editor data={data} sheet={key} row={editing} product="" {...editorProps}/>)}
       </Table>;
   return <>
-    {!collapsed && <div className="filter di-toolbar">
+    {(!collapsed || full) && <div className="filter di-toolbar">
       <form className="filter__search-area" onSubmit={(e) => {e.preventDefault(); apply(draft);}}>
         <div className="filter__fields">
           {data.dateLabel && <>
@@ -165,6 +150,10 @@ function Sheet({page, sheet, setTabs, setWriting}: {setWriting: (v:boolean) => v
         </button>
       </form>
       <div className="di-actions">
+        {openOriginal && <button type="button" className="di-bulk" disabled={busy} onClick={openOriginal}>기존 화면</button>}
+        {page === "monitor" && !sheet && <button type="button" className="di-bulk" onClick={toggleFull}>
+          {full ? "전체 화면 종료" : "모니터 전체 화면"}
+        </button>}
         {data.bulk && !detailEditing && editing === undefined && <Bulk data={data} sheet={key} page={page} />}
         <RibbonActions />
       </div>
