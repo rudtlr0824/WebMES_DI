@@ -1,6 +1,9 @@
+import "./masterVisibility";
 import { lazy } from "react";
 import { Navigate, useParams, type RouteObject } from "react-router";
 
+const Receipts = lazy(() => import("./collection-management/Page").then(m => ({ default: m.CollectionManagement })));
+const Receivables = lazy(() => import("./collection-status/Page").then(m => ({ default: m.CollectionStatus })));
 const SalesOrder = lazy(() => import("./sales-order/Page"));
 const Page = lazy(() => import("./Page"));
 
@@ -37,6 +40,8 @@ export function withDiPages(routes: RouteObject[]): RouteObject[] {
     if (parent.index || !parent.children) return parent;
     return { ...parent, children: parent.children.map((child) => {
       const path = parent.path + "/" + child.path;
+      if (path === "sales-management/collection-management") return { ...child, element: <Receipts /> };
+      if (path === "sales-management/collection-status") return { ...child, element: <Receivables /> };
       const page = extensions[path];
       if (!page) return child;
       return { ...child, element: <Page key={path} page={page} original={child.element} /> };

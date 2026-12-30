@@ -1,0 +1,312 @@
+/* [1304] 수금관리 — 시안 7281:74434 · 7281:108233 */
+
+/* 리본 — 윗줄 `수주일자`(수금일자) [기간], 아랫줄 `거래처` [270].
+   공용 FilterGroup 의 DOM 은 그대로 두고 2열 그리드에 옮긴다 ([1505] 와 같은 방식) */
+.collection-management-filter {
+  .filter__row-fields:first-of-type {
+    display: contents;
+  }
+
+  .filter__date-wrapper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .collection-management__filter-field {
+    display: contents;
+
+    > .filter__label {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    > .custom__select {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+    }
+  }
+
+  /* 검색(검수3 #66) — 시안에 없는 칸. 공통 자리(셋째 줄)에 두면 리본이 88 → 124 로
+     높아져, 윗줄 기간 옆에 둔다 (MRP발주등록 · 소요량 전개와 같다) */
+  .filter__fields {
+    grid-template-columns: 45px max-content max-content max-content;
+  }
+
+  .filter__fields > .filter__label:last-of-type {
+    grid-column: 3;
+    grid-row: 1;
+    margin-left: 8px;
+  }
+
+  .filter__fields > .filter__row-fields:last-of-type {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+
+.collection-management__customer {
+  width: 270px;
+}
+
+.container.collection-management {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  .resizable-layout__pane > .panel {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 표 머리글 — 90·100 칸에 네 글자(48)가 들어가야 하는데 쓰지 않는 정렬 표시 자리
+     (16 ×2)가 글자 칸을 줄여 `수…` 로 잘린다. 이 화면 표는 정렬을 끄고 그 자리를 뺀다 */
+  .collection-grid .dx-header-row td {
+    .dx-column-indicators {
+      display: none;
+    }
+
+    .dx-datagrid-text-content {
+      max-width: none;
+      margin: 0;
+    }
+  }
+}
+
+/* 왼쪽 목록 — 탭 줄 28 + `전체 N건` 줄 28 (시안 7402:148658). 탭 · 건수 줄 모양은 공통
+   `.panel-tabs` (index.scss) */
+.collection-list {
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+  }
+}
+
+.collection-allocation__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* 할인액 — 계산 값이라 회색 글자 (시안 #B4B5B9, 고른 줄 위에서는 #EAEBEB).
+   전역 `.dx-data-row > td { color: #111 !important }` 를 이겨야 해서 !important */
+.collection-grid .dx-data-row > td.collection-grid__discount {
+  color: #b4b5b9 !important;
+}
+
+.collection-grid .dx-data-row.dx-selection > td.collection-grid__discount {
+  color: #eaebeb !important;
+}
+
+/* 상태 — SemiBold 12 */
+.collection-status {
+  font-size: 12px;
+  font-weight: 600;
+
+  &--unpaid {
+    color: #ff5b5b;
+  }
+
+  &--partial {
+    color: #0075ff;
+  }
+
+  &--paid {
+    color: #10c469;
+  }
+}
+
+/*
+ * 수금등록 — 시안 7402:148479 (유진선 2026-10-26 등록폼 디자인).
+ * 라벨 칸 120: #434A4F 바탕 · Regular 14 흰색 · 좌우 · 위 선 #A4A7A9 / 값 칸: 위 선 #D6D6D6, 여백 4/8.
+ * 칸 안 입력: 높이 28 · 흰 바탕 · 1px #D6D6D6 · r4 · Regular 12 #111, 잠금 칸은 #EBEDEF · #666.
+ */
+.collection-form {
+  /* 수금번호 줄 — 28 · #434A4F · Regular 12 #EAEBEB (없으면 `-`) */
+  &__no {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--form-title-row-text);
+    background: var(--form-label-bg);
+  }
+
+  &__table {
+    .board-detail__row {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px 1fr 120px 1fr;
+
+      > * {
+        border-top: 1px solid var(--color-line-primary);
+      }
+
+      > .board-detail__label {
+        border-top-color: var(--form-label-line);
+      }
+    }
+
+    /* 담당자 · 입금정보 — 입금정보 라벨은 수금일자 아래, 값(방법 + 계좌)은 끝까지 */
+    .collection-form__pay {
+      grid-column: span 3;
+    }
+
+    /* 수금방법 줄 — 수금방법 칸 뒤 나머지는 빈 칸 (위 선만) */
+    .collection-form__filler {
+      grid-column: span 4;
+    }
+
+    .collection-form__row--amounts,
+    .board-detail__row--content {
+      grid-template-columns: 120px 1fr;
+    }
+
+    .board-detail__input {
+      height: 28px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: #111;
+      border: 1px solid var(--color-line-primary);
+      border-radius: 4px;
+    }
+
+    /* 공용 Select · DatePicker 를 표 칸 높이 28 에 맞춘다 ([1100] 폼과 같은 방식) */
+    .custom__select,
+    .app-datepicker {
+      width: 100%;
+    }
+
+    .custom__select-dropdown,
+    .custom__select-dropdown .dx-texteditor-input,
+    .dx-texteditor {
+      height: 28px !important;
+      min-height: 28px !important;
+    }
+
+    .app-datepicker__wrapper {
+      width: 100%;
+    }
+
+    .app-datepicker__box {
+      width: 100% !important;
+      height: 28px !important;
+      min-height: 28px !important;
+    }
+
+    .app-datepicker .dx-texteditor-input {
+      height: 26px !important;
+      min-height: 26px !important;
+    }
+  }
+
+  /* 입금정보 — 방법 120 + 8 + 계좌 */
+  &__pay {
+    column-gap: 8px;
+  }
+
+  &__pay-method {
+    flex: 0 0 120px;
+  }
+
+  &__account {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* 총수금액 줄 — 칸 안에 총수금액 150 · 16 · 할인율 · 16 · 할인액 · 16 · 차손처리 */
+  &__amounts {
+    column-gap: 16px;
+  }
+
+  &__amount-box {
+    flex: 0 1 150px;
+    min-width: 72px;
+  }
+
+  &__inline {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 1 auto;
+    column-gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  &__inline-label {
+    font-size: 12px;
+    line-height: 1.35;
+    color: #414956;
+  }
+
+  /* 잠금 칸 — 바탕 #EBEDEF · 선 #D6D6D6 · Regular 12 #666 */
+  &__locked {
+    font-weight: 400;
+    color: #666 !important;
+    background: #ebedef;
+    cursor: default;
+
+    &:focus {
+      border-color: var(--color-line-primary);
+      outline: none;
+    }
+  }
+
+  &__amount {
+    width: 100%;
+    text-align: right;
+  }
+
+  /* 할인율 150 — 칸 안 오른쪽에 `%` (#B4B5B9) */
+  &__rate {
+    position: relative;
+    display: block;
+    flex: 0 1 150px;
+    width: 150px;
+    min-width: 72px;
+
+    .board-detail__input {
+      width: 100%;
+      padding-right: 24px;
+      text-align: right;
+    }
+  }
+
+  &__unit {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    font-size: 12px;
+    color: #b4b5b9;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* 차손처리 체크 16 — 흰 바탕 · 1px #D6D6D6 · r3 */
+  &__checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #0075ff;
+  }
+
+  &__remark {
+    height: 100% !important;
+    resize: none;
+  }
+
+  .board-detail__input:disabled {
+    background: #fff;
+    cursor: default;
+  }
+
+  .board-detail__input.collection-form__locked:disabled,
+  .board-detail__input.collection-form__locked {
+    background: #ebedef;
+  }
+}
