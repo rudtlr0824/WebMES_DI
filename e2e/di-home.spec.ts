@@ -13,10 +13,12 @@ test("안산공장 홈, 설비 사진, 예시 대시보드와 업무 바로가�
   await expect(page.locator(".factory-links button")).toHaveCount(6);
   await expect(page.locator(".factory-gallery button")).toHaveCount(5);
   await expect.poll(()=>page.locator(".factory img:visible").evaluateAll(images=>images.filter(el=>el instanceof HTMLImageElement && el.complete && el.naturalWidth>0).length)).toBe(7);
-  for(const [width,height] of [[1600,900],[1280,720],[960,720]]){
+  for(const [width,height] of [[1920,1080],[1600,900],[1280,720],[960,720],[640,730]]){
     await page.setViewportSize({width,height});
     await expect(overview).toBeVisible();
     expect(await overview.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.clientHeight>280)).toBeTruthy();
+    const site=page.locator(".factory-site");
+    expect(await site.evaluate((el:HTMLImageElement)=> el.clientWidth<=el.naturalWidth && el.clientHeight<=el.naturalHeight)).toBeTruthy();
     await page.screenshot({path:info.outputPath("home-"+width+".png")});
   }
   await page.setViewportSize({width:1600,height:900});
