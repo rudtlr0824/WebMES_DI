@@ -244,14 +244,6 @@ const settingsMenus: SidebarItem[] = [
     aliases: ["자료관리 금형도면관리"],
     path: "/data-management/drawing-management",
   },
-  {
-    id: "di-parts",
-    name: "품목 간편등록",
-    categoryId: "2",
-    type: "settings",
-    startsRelated: true,
-    path: "/di/parts",
-  },
 ];
 
 const salesMenus: SidebarItem[] = [
@@ -310,8 +302,16 @@ const salesMenus: SidebarItem[] = [
     path: "/sales-management/collection-management",
   },
   {
+    id: "di-completions",
+    name: "작업완료 매출",
+    categoryId: "5",
+    type: "sales",
+    path: "/di/completions",
+  },
+  {
     id: "di-daily",
     name: "일자별 매출현황",
+    aliases: ["월별 사급 정산"],
     categoryId: "5",
     type: "sales",
     path: "/di/daily",
@@ -382,21 +382,6 @@ const salesMenus: SidebarItem[] = [
     type: "sales",
     path: "/financial-management/transaction-statement-issue",
   },
-  {
-    id: "di-completions",
-    name: "작업완료 매출",
-    categoryId: "5",
-    type: "sales",
-    startsRelated: true,
-    path: "/di/completions",
-  },
-  {
-    id: "di-settlement",
-    name: "월별 사급 정산",
-    categoryId: "5",
-    type: "sales",
-    path: "/di/settlement",
-  },
 ];
 
 const materialMenus: SidebarItem[] = [
@@ -407,6 +392,13 @@ const materialMenus: SidebarItem[] = [
     customIcon: <MenuMaterialIcon />,
     expandable: true,
     type: "material",
+  },
+  {
+    id: "di-items",
+    name: "원판·부자재·스페어",
+    categoryId: "8",
+    type: "material",
+    path: "/di/items",
   },
   {
     id: "8-1-1",
@@ -490,7 +482,7 @@ const materialMenus: SidebarItem[] = [
     name: "출고현황",
     categoryId: "8-2",
     type: "material",
-    aliases: ["품목출고 출고현황"],
+    aliases: ["품목출고 출고현황", "출하 내역"],
     path: "/material-management/delivery-status",
   },
   {
@@ -524,6 +516,7 @@ const materialMenus: SidebarItem[] = [
   {
     id: "8-4-2",
     name: "자재수불장",
+    aliases: ["원판사급 재공", "자재 수불등록"],
     categoryId: "8",
     type: "material",
     path: "/di/ledger",
@@ -610,35 +603,6 @@ const materialMenus: SidebarItem[] = [
     type: "material",
     path: "/material-management/non-payment-bills",
   },
-  {
-    id: "di-items",
-    name: "원판·부자재·스페어",
-    categoryId: "8",
-    type: "material",
-    startsRelated: true,
-    path: "/di/items",
-  },
-  {
-    id: "di-moves",
-    name: "자재 수불등록",
-    categoryId: "8",
-    type: "material",
-    path: "/di/moves",
-  },
-  {
-    id: "di-supplied",
-    name: "원판사급 재공",
-    categoryId: "8",
-    type: "material",
-    path: "/di/supplied",
-  },
-  {
-    id: "di-shipped",
-    name: "출하 내역",
-    categoryId: "8",
-    type: "material",
-    path: "/di/shipped",
-  },
 ];
 
 const productionMenus: SidebarItem[] = [
@@ -721,6 +685,13 @@ const purchaseMenus: SidebarItem[] = [
     path: "/purchase-management/purchase-order-status",
   },
   {
+    id: "di-rules",
+    name: "금액별 결재 기준",
+    categoryId: "7",
+    type: "purchase",
+    path: "/di/rules",
+  },
+  {
     id: "di-sub-order",
     name: "부자재 발주서등록",
     categoryId: "7",
@@ -770,14 +741,6 @@ const purchaseMenus: SidebarItem[] = [
     type: "purchase",
     path: "/purchase-management/mrp-order-registration",
   },
-  {
-    id: "di-rules",
-    name: "금액별 결재 기준",
-    categoryId: "7",
-    type: "purchase",
-    startsRelated: true,
-    path: "/di/rules",
-  },
 ];
 
 const equipmentMenus: SidebarItem[] = [
@@ -802,6 +765,13 @@ const equipmentMenus: SidebarItem[] = [
     categoryId: "di-equipment",
     type: "equipment",
     path: "/di/eq-pm",
+  },
+  {
+    id: "di-signals",
+    name: "설비 로그",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/signals",
   },
   {
     id: "di-eq-alarm",
@@ -845,14 +815,6 @@ const equipmentMenus: SidebarItem[] = [
     type: "equipment",
     startsExtras: true,
     path: "/data-management/equipment-management",
-  },
-  {
-    id: "di-signals",
-    name: "설비 로그",
-    categoryId: "di-equipment",
-    type: "equipment",
-    startsRelated: true,
-    path: "/di/signals",
   },
 ];
 

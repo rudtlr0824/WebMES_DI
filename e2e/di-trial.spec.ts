@@ -44,7 +44,7 @@ test("구성도 전용 화면 전체가 시험 데이터를 표시한다", async
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const paths = menuPages.filter((m) => m.path.startsWith("/di/"));
-  expect(paths.length).toBe(42);
+  expect(paths.length).toBe(37);
   for (const { path } of paths) {
     await page.goto(path);
     if (path === "/di/sales-order") {
@@ -173,7 +173,7 @@ test("기존 수주등록은 수주 목록과 상세를 직접 열고 작업지�
   await expect(page.locator(".di-root:visible")).toHaveCount(0);
 });
 
-test("품목마스터는 원본 상세정보를 열고 간편 품목과 자재는 독립 메뉴로 연다", async ({page}) => {
+test("품목과 거래처는 원본으로 열고 자재 설정은 한 곳에서 관리한다", async ({page}) => {
   await page.goto("/home");
   const rail = page.getByRole("navigation", {name:"메뉴"});
   const menu = page.locator(".flyout");
@@ -186,10 +186,28 @@ test("품목마스터는 원본 상세정보를 열고 간편 품목과 자재�
   await expect(page.getByText("상세정보", {exact:true})).toBeVisible();
   await expect(page.getByText("품질검사대상", {exact:true})).toBeVisible();
   await expect(page.locator(".di-root")).toHaveCount(0);
-  await click("품목 간편등록");
-  await expect(page.locator(".di-panel")).toContainText("품목 간편등록");
+  await expect(menu.getByText("품목 간편등록")).toHaveCount(0);
+  await click("거래처관리");
+  await expect(page.getByRole("heading",{name:"거래처 목록"})).toBeVisible();
+  await page.getByRole("button",{name:"추가",exact:true}).click();
+  await expect(page.getByText("사업자등록번호",{exact:true})).toBeVisible();
+  await expect(page.locator(".di-root")).toHaveCount(0);
   await rail.getByRole("button",{name:"자재",exact:true}).click();
   await click("원판·부자재·스페어");
   await expect(page.locator(".di-panel")).toContainText("원판·부자재·스페어");
   await expect(page.locator(".di-tabs")).toHaveCount(0);
+});
+
+test("이전 링크는 원본 마스터와 통합 조회로 연결한다",async({page})=>{
+  for(const [old,title] of [["parts","품목 목록"],["partners","거래처 목록"],["moves","자재수불장"],["supplied","자재수불장"]]){
+    await page.goto("/di/"+old);
+    await expect(page.getByRole("heading",{name:title,exact:true})).toBeVisible();
+  }
+  for(const [old,title] of [["settlement","월별 사급 정산"],["shipped","출하 내역"]]){
+    await page.goto("/di/"+old);
+    const report=page.locator("details.di-linked-report");
+    await report.locator("summary").click();
+    await expect(report).toContainText(title);
+    await expect(report.locator(".dx-data-row").first()).toBeVisible();
+  }
 });

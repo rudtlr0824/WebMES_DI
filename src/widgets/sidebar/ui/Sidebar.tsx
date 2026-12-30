@@ -366,7 +366,6 @@ export const Sidebar = () => {
     childrenOf(parentId).map((item) => (
       <Fragment key={item.id}>
         {item.startsExtras && <div className="flyout__extras">기존 메뉴</div>}
-        {item.startsRelated && <div className="flyout__extras">관련 업무</div>}
         {renderEntry(item)}
       </Fragment>
     ));

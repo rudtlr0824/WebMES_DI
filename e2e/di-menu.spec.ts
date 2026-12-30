@@ -3,16 +3,16 @@ import { expect, test } from "./support/test";
 
 const groups = [
   ["기준정보", "기준정보관리", 8],
-  ["영업/경영", "영업/경영관리", 11],
-  ["자재", "자재관리", 10],
+  ["영업/경영", "영업/경영관리", 12],
+  ["자재", "자재관리", 11],
   ["생산", "생산관리", 6],
-  ["구매", "구매관리", 5],
-  ["설비", "설비관리", 7],
+  ["구매", "구매관리", 6],
+  ["설비", "설비관리", 8],
   ["품질", "품질관리", 10],
   ["성과지표", "성과지표", 2],
 ] as const;
 
-test("구성도 58개 및 대일 수주등록과 기존 화면을 분리하고 모든 메뉴에 화면을 연결한다", async ({ page, app }) => {
+test("기준정보와 필수 업무를 별도 관련 업무 영역 없이 연결한다", async ({ page, app }) => {
   await page.goto("/home");
   await app.settle();
   const rail = page.getByRole("navigation", { name: "메뉴" });
@@ -31,6 +31,7 @@ test("구성도 58개 및 대일 수주등록과 기존 화면을 분리하고 �
       return split === -1 ? children.length : split;
     });
     expect(size).toBe(count);
+    await expect(panel.getByText("관련 업무",{exact:true})).toHaveCount(0);
     expect(await rows.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     await expect(rows.locator("button:disabled")).toHaveCount(0);
     await expect(rows.locator(".flyout__pending")).toHaveCount(0);
@@ -38,7 +39,7 @@ test("구성도 58개 및 대일 수주등록과 기존 화면을 분리하고 �
     available.push(...await rows.locator("button:enabled:not([aria-expanded])").allTextContents());
   }
   expect(available.sort()).toEqual(menuPages.filter((m) => !["/home", "/agent"].includes(m.path)).map((m) => m.name).sort());
-  expect(available.length).toBe(109);
+  expect(available.length).toBe(104);
   expect(app.writeCalls).toEqual([]);
 });
 

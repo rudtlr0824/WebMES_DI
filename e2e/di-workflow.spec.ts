@@ -61,7 +61,15 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
     console.log("확인",q,values);
   }
   const code=tag+"-P", cust=tag+"-CO", machine=tag+"-C", lot=tag+"-LOT";
-  const parts="di/parts";
+  // 간편등록 메뉴가 없으므로 메모리 시험 DB에만 조회용 품목·거래처를 준비한다.
+  async function fixture(key:"parts"|"partners",values:Record<string,string>) {
+    expect(base).toBe("http://127.0.0.1:8895");
+    const response=await page.request.post(base+"/api/di/"+key+"/"+key,{
+      headers:{Origin:base,Authorization:"Bearer di-trial-DEMO"},
+      data:{action:"create",values},maxRedirects:0,
+    });
+    expect(response.ok()).toBeTruthy();
+  }
   const product="basic-code-management/product-master";
   const order="production-management/custom-production";
   const run="production-management/performance-registration";
@@ -70,10 +78,10 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
   const bit=tag+"-BIT", spare=tag+"-SP";
   const start=process.env.DI_FROM || "base";
   if (start==="base") {
-    await go(parts);
-    await add({"품목코드":code,"품목명":"검증용 CNC 기판","규격":"500 × 400","단위":"장"});
-    await go("basic-code-management/business-partner-management");
-    await add({"거래처 코드":cust,"거래처명":"검증 거래처","구분":"=공용"});
+    if(!persist){
+      await fixture("parts",{code,name:"검증용 CNC 기판",spec:"500 × 400",unit:"장",kind:"제품"});
+      await fixture("partners",{code:cust,name:"검증 거래처",kind:"공용"});
+    }
     await go("basic-code-management/equipment-code");
     await add({"코드":machine,"명칭":"검증 CNC","공정":"=CNC","라인":"Q","반복 알람 횟수":"2","감시 구간 (분)":"30","온도 상한 (℃)":"45"});
     await go(product);
@@ -163,9 +171,8 @@ test("대일전자 주문·입고·품질·설비 통합 흐름", async ({page},
   }
 
   if (["base","order","buy"].includes(start)) {
-    await go(parts);
-    for (const [id,name] of [[bit,"검증 비트"],[spare,"검증 스페어"]])
-      await add({"품목코드":id,"품목명":name,"단위":"개","용도":"=자재"});
+    if(!persist) for(const [id,name] of [[bit,"검증 비트"],[spare,"검증 스페어"]])
+      await fixture("parts",{code:id,name,unit:"개",kind:"자재"});
     await go("di/items");
     for (const [id,kind] of [[bit,"비트"],[spare,"스페어"]])
       await add({"품목코드":"@"+id,"자재 구분":"="+kind,"단가 (원)":"1000","안전 재고":"2"});

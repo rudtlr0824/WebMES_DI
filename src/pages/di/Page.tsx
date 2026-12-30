@@ -54,8 +54,9 @@ function Sheet({page, sheet, full, toggleFull, openOriginal}: {
       const response = await apiClient.get<{ data: View }>("/di/" + page, { params, signal });
       const value = response.data.data;
       if (!Array.isArray(value?.tabs)) throw new Error("대일전자 업무 API가 연결되지 않았습니다.");
-      if (page === "parts" && !sheet) return { ...value, title: "품목 간편등록",
-        note: "대일 간편등록 품목만 표시합니다. 상세 정보가 필요한 신규 품목은 기준정보관리의 품목마스터관리에서 등록하세요. 두 목록의 품목 모두 제품과 자재 등록에서 선택할 수 있습니다." };
+      if (page === "dispatch_list") return {...value, note:"자재 출고와 부속 교체 내역입니다. 제품 판매출고는 아래 출하 내역에서 확인하세요."};
+      if (page === "ledger") return {...value, note:"사급 원판은 원판사급으로 검색하세요. 입고와 출고는 품목입고·품목출고 메뉴에서 등록합니다."};
+      if (sheet === "items") return {...value, note:"품목마스터의 품번을 선택하고 자재 구분, 단위, 단가와 안전 재고를 설정하세요. 사급 원판은 고객사별로 수불을 관리합니다."};
       return value;
     },
   });
@@ -168,6 +169,25 @@ function Sheet({page, sheet, full, toggleFull, openOriginal}: {
         second={currentProduct && editing === undefined ?
           <ProductDetails key={currentProduct.id} product={currentProduct} editing={detailEditing} start={startDetail}/> :
           <div className="di-product-empty">제품을 선택하면 툴 정보와 설비 생산능력이 표시됩니다.</div>}/> : table}
+      {(page === "daily" || page === "dispatch_list") && <RelatedReport
+        page={page} filter={filter} updatedAt={query.dataUpdatedAt} />}
     </main>
   </>;
+}
+
+// 동일한 기간을 이용하는 보조 조회는 요청할 때만 가져온다. 편집과 리본은 본문에서만 처리한다.
+function RelatedReport({page,filter,updatedAt}:{page:string;filter:Filter;updatedAt:number}) {
+  const [open,setOpen] = useState(false);
+  const monthly = page === "daily";
+  const sheet = monthly ? "settlement" : "shipped";
+  const params = Object.fromEntries(Object.entries({...filter, sheet, search:monthly ? "" : filter.search}).filter(([,v])=>v));
+  const query = useQuery({
+    queryKey:["di",page,sheet,params,updatedAt], enabled:open, retry:false, gcTime:0,
+    queryFn: async ({signal}) => (await apiClient.get<{data:View}>("/di/"+page,{params,signal})).data.data,
+  });
+  return <details className="di-linked-report" open={open} onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary>{monthly ? "월별 사급 정산 · 조회 기간 전체 고객사" : "출하 내역 · 제품 판매출고"}</summary>
+    {open && (query.isError ? <p role="alert">{message(query.error)}</p> : query.data ?
+      <Table data={query.data} select={()=>{}} edit={()=>{}}/> : <p role="status">조회 중...</p>)}
+  </details>;
 }

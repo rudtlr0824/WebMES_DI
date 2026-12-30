@@ -296,3 +296,9 @@
     td button { cursor:pointer; font:inherit; font-weight:600; background:none; border:0; color:#153f67; padding:0; }
   }
 }
+
+.di-linked-report {
+  flex: none;
+  summary { cursor:pointer; padding:8px 12px; color:white; background:var(--color-main-primary); font-weight:600; }
+  .di-panel { height:300px; }
+}
