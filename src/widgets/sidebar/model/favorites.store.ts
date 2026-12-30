@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { SidebarItem } from "./types";
+import { restoreMenus } from "./sidebar-sync";
 
 /**
  * VER.3 C-3: 즐겨찾기(Favorites) 스토어.
@@ -10,7 +11,7 @@ const STORAGE_KEY = "favorite-tabs";
 
 const load = (): SidebarItem[] => {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") || [];
+    return restoreMenus(localStorage.getItem(STORAGE_KEY));
   } catch {
     return [];
   }

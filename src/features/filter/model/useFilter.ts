@@ -1,11 +1,8 @@
 import { create } from "zustand";
 import { type FilterStore } from "./types";
-import dayjs from "dayjs";
+import { defaultPeriod } from "@/shared/utils/defaultPeriod";
 
 export const useFilter = create<FilterStore>((set) => ({
-  values: {
-    start: dayjs().subtract(1, "month").format("YYYY-MM-DD"),
-    end: dayjs().format("YYYY-MM-DD"),
-  },
+  values: defaultPeriod(),
   setValues: (payload) => set({ values: payload }),
 }));

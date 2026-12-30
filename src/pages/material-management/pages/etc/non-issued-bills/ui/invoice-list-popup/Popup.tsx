@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import dayjs from "dayjs";
+import { defaultPeriod } from "@/shared/utils/defaultPeriod";
 import { Popup } from "devextreme-react/popup";
 import {
   DataGrid,
@@ -61,12 +61,12 @@ export const InvoiceListPopup: React.FC<InvoiceListProps> = ({
   onClose,
 }) => {
   // 기간은 `조회` 를 눌러야 반영된다 — 입력값과 적용값을 나눠 둔다.
-  // 열 때마다 Page 가 새로 그려 기간은 한 달 전 ~ 오늘(다른 화면 조회기간과 같다)로,
+  // 열 때마다 Page 가 새로 그려 기간은 두 달 전 ~ 오늘(다른 화면 조회기간과 같다)로,
   // 고른 것은 지워진 채 시작한다. 예전에는 비어 있었다 (검수3 #51 — 오늘 표시)
   const [fromDraft, setFromDraft] = useState(() =>
-    dayjs().subtract(1, "month").format("YYYY-MM-DD"),
+    defaultPeriod().start,
   );
-  const [toDraft, setToDraft] = useState(() => dayjs().format("YYYY-MM-DD"));
+  const [toDraft, setToDraft] = useState(() => defaultPeriod().end);
   const [range, setRange] = useState(() => ({
     fmDt: fromDraft,
     toDt: toDraft,

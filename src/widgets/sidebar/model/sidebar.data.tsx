@@ -23,7 +23,7 @@ import type { SidebarItem } from "./types";
 export const sidebarIcons = {
   agent: <MenuAgentIcon />,
   home: <MenuHomeIcon />,
-  settings: <MenuSettingsIcon />,
+  settings: <MenuBasicCodeIcon />,
   basicCode: <MenuBasicCodeIcon />,
   // 재무관리 그룹은 없어졌지만(2026-10-16) 그 전에 담아 둔 즐겨찾기·열린 탭은
   // type "finance" 로 저장돼 있어 아이콘을 남겨 둔다
@@ -35,6 +35,8 @@ export const sidebarIcons = {
   quality: <MenuQualityIcon />,
   data: <MenuDataIcon />,
   monitoring: <MenuMonitoringIcon />,
+  equipment: <MenuSettingsIcon />,
+  kpi: <MenuMonitoringIcon />,
 };
 
 /**
@@ -54,7 +56,7 @@ export const agentSidebarData: SidebarItem[] = [
 ];
 
 export const homeSidebarData: SidebarItem[] = [
-  // HOME 은 즐겨찾기 하위가 아니라 시스템관리·기초코드관리 같은 1뎁스 메뉴 (디자이너 확인 2026-07-14)
+  // HOME 은 즐겨찾기 하위가 아니라 기준정보관리 같은 1뎁스 메뉴 (디자이너 확인 2026-07-14)
   {
     id: "1-1",
     name: "HOME",
@@ -74,180 +76,274 @@ export const homeSidebarData: SidebarItem[] = [
   },
 ];
 
-const settingsSidebarData: SidebarItem[] = [
+/**
+ * 대일전자 사업계획서 26쪽 순서. 기존 id는 즐겨찾기·최근 메뉴·열린 탭의 키다.
+ * categoryId가 실제 상위 메뉴이며 경로나 id 접두어로 소속을 판단하지 않는다.
+ * 대일전자 전용 화면은 /di/ 아래에, 기존 화면은 같은 경로와 ID로 유지한다.
+ */
+const settingsMenus: SidebarItem[] = [
   {
     id: "2",
-    name: "시스템관리",
-    shortName: "시스템",
-    customIcon: <MenuSettingsIcon />,
+    name: "기준정보관리",
+    shortName: "기준정보",
+    customIcon: <MenuBasicCodeIcon />,
     expandable: true,
-    path: "/system-management",
     type: "settings",
+  },
+  {
+    id: "2-5",
+    name: "공통자료관리",
+    categoryId: "2",
+    type: "settings",
+    aliases: ["시스템분류코드"],
+    path: "/system-management/system-classification",
   },
   {
     id: "2-1",
     name: "공지사항",
     categoryId: "2",
-    path: "/system-management/announcement",
     type: "settings",
+    path: "/system-management/announcement",
   },
   {
     id: "2-2",
     name: "개발요청등록",
     categoryId: "2",
-    path: "/system-management/developement-request",
     type: "settings",
+    path: "/system-management/developement-request",
   },
   {
     id: "2-3",
-    name: "로그인현황",
+    name: "사용자로그인현황",
     categoryId: "2",
-    path: "/system-management/login-status",
     type: "settings",
+    aliases: ["로그인현황"],
+    path: "/system-management/login-status",
   },
   {
     id: "2-4",
-    name: "사용자관리",
+    name: "사용자권한관리",
     categoryId: "2",
+    type: "settings",
+    aliases: ["사용자관리"],
     path: "/system-management/user-management",
-    type: "settings",
-  },
-  {
-    id: "2-5",
-    name: "시스템분류코드",
-    categoryId: "2",
-    path: "/system-management/system-classification",
-    type: "settings",
-  },
-];
-
-/**
- * 기초코드관리 — tartib 2-rasmdagi dizayn bo‘yicha (2026).
- * 2026-10-16 메뉴 정리 (김경식): Level 3 을 없앤다 — `품목군` 그룹을 지우고 그 아래
- * 세 메뉴를 기초코드 바로 아래(Level 2)로 올렸다. id 는 그대로 둔다 (즐겨찾기·열린
- * 탭이 id 로 저장되어 있다 — 바뀌면 사용자가 담아 둔 즐겨찾기가 끊긴다).
- */
-const basicCodeSidebarData: SidebarItem[] = [
-  {
-    id: "3",
-    // Figma 사이드 메뉴 표기 그대로 (09.22 수정사항)
-    name: "기초코드",
-    shortName: "기초코드",
-    customIcon: <MenuBasicCodeIcon />,
-    expandable: true,
-    type: "basicCode",
-    path: "/basic-code-management",
   },
   {
     id: "3-1-1",
     name: "품목마스터관리",
-    categoryId: "3",
+    categoryId: "2",
+    type: "settings",
     path: "/basic-code-management/product-groups/product-master-management",
-    type: "basicCode",
-  },
-  {
-    id: "3-1-2",
-    name: "품목그룹관리",
-    categoryId: "3",
-    path: "/basic-code-management/product-groups/product-group-management",
-    type: "basicCode",
-  },
-  {
-    id: "3-1-3",
-    name: "품목군 등록",
-    categoryId: "3",
-    path: "/basic-code-management/product-groups/product-group-registration",
-    type: "basicCode",
-  },
-  {
-    id: "3-2",
-    name: "제품마스터관리",
-    categoryId: "3",
-    path: "/basic-code-management/product-master",
-    type: "basicCode",
-  },
-  {
-    id: "3-3",
-    name: "공정코드관리",
-    categoryId: "3",
-    path: "/basic-code-management/process-code-management",
-    type: "basicCode",
-  },
-  {
-    id: "3-4",
-    name: "설비코드관리",
-    categoryId: "3",
-    path: "/basic-code-management/equipment-code",
-    type: "basicCode",
-  },
-  {
-    id: "3-5",
-    name: "금형코드관리",
-    categoryId: "3",
-    path: "/basic-code-management/mold-code-management",
-    type: "basicCode",
-  },
-  {
-    id: "3-6",
-    name: "설비금형연계관리",
-    categoryId: "3",
-    path: "/basic-code-management/equipment-mold-link",
-    type: "basicCode",
   },
   {
     id: "3-7",
     name: "거래처관리",
-    categoryId: "3",
+    categoryId: "2",
+    type: "settings",
     path: "/basic-code-management/business-partner-management",
-    type: "basicCode",
+  },
+  {
+    id: "di-utilities",
+    name: "공장설비 유틸리티 보유현황",
+    categoryId: "2",
+    type: "settings",
+    path: "/di/utilities",
+  },
+  {
+    id: "3-1-2",
+    name: "품목그룹관리",
+    categoryId: "2",
+    type: "settings",
+    startsExtras: true,
+    path: "/basic-code-management/product-groups/product-group-management",
+  },
+  {
+    id: "3-1-3",
+    name: "품목군 등록",
+    categoryId: "2",
+    type: "settings",
+    path: "/basic-code-management/product-groups/product-group-registration",
+  },
+  {
+    id: "3-3",
+    name: "공정코드관리",
+    categoryId: "2",
+    type: "settings",
+    path: "/basic-code-management/process-code-management",
+  },
+  {
+    id: "3-4",
+    name: "설비코드관리",
+    categoryId: "2",
+    type: "settings",
+    path: "/basic-code-management/equipment-code",
+  },
+  {
+    id: "3-5",
+    name: "금형코드관리",
+    categoryId: "2",
+    type: "settings",
+    path: "/basic-code-management/mold-code-management",
+  },
+  {
+    id: "3-6",
+    name: "설비금형연계관리",
+    categoryId: "2",
+    type: "settings",
+    path: "/basic-code-management/equipment-mold-link",
   },
   {
     id: "3-8",
     name: "BOM등록",
-    categoryId: "3",
+    categoryId: "2",
+    type: "settings",
     path: "/basic-code-management/bom-registration",
-    type: "basicCode",
   },
   {
     id: "3-9",
     name: "정전개/역전개",
-    categoryId: "3",
+    categoryId: "2",
+    type: "settings",
     path: "/basic-code-management/reverse-development",
-    type: "basicCode",
   },
   {
     id: "3-10",
     name: "휴무일관리",
-    categoryId: "3",
+    categoryId: "2",
+    type: "settings",
     path: "/basic-code-management/holiday-management",
-    type: "basicCode",
+  },
+  {
+    id: "10",
+    name: "자료관리",
+    categoryId: "2",
+    type: "settings",
+    expandable: true,
+  },
+  {
+    id: "10-1",
+    name: "게시판",
+    categoryId: "10",
+    type: "settings",
+    aliases: ["자료관리 게시판"],
+    path: "/data-management/notice-board",
+  },
+  {
+    id: "10-2",
+    name: "품목도면관리",
+    categoryId: "10",
+    type: "settings",
+    aliases: ["자료관리 품목도면관리"],
+    path: "/data-management/document-management",
+  },
+  {
+    id: "10-3",
+    name: "금형도면관리",
+    categoryId: "10",
+    type: "settings",
+    aliases: ["자료관리 금형도면관리"],
+    path: "/data-management/drawing-management",
   },
 ];
 
-/**
- * 영업관리 — 2026-10-16 메뉴 정리 (김경식 확인):
- * - `현황` 그룹을 지우고 수주현황·반품현황을 Level 2 로 올렸다
- * - 재무관리의 두 메뉴(제품단가 등록 · 거래명세서 발행)와 자재관리 > 반품의 두 메뉴
- *   (반품(등록)입고 · 반품 승인관리)를 이리로 옮겼다 — 재무관리·자재관리>반품 그룹은 없앴다
- * - 순서: 수주등록 → 수주현황 → 반품(등록)입고 → 반품 승인관리 → 반품현황 →
- *   제품단가관리 → 거래명세서 발행 → 수금관리 (2026-10-20 추가)
- * 화면 주소(path)와 id 는 예전 그대로다 — 메뉴 위치만 바뀌었다.
- */
-const salesManagement: SidebarItem[] = [
+const salesMenus: SidebarItem[] = [
   {
     id: "5",
-    name: "영업관리",
-    shortName: "영업",
+    name: "영업/경영관리",
+    shortName: "영업/경영",
     customIcon: <MenuSalesIcon />,
     expandable: true,
     type: "sales",
-    path: "/sales-management",
+  },
+  {
+    id: "di-hole",
+    name: "고객사별 홀 단가등록",
+    categoryId: "5",
+    type: "sales",
+    path: "/di/hole",
+  },
+  {
+    id: "3-2",
+    name: "제품등록관리",
+    categoryId: "5",
+    type: "sales",
+    aliases: ["제품마스터관리"],
+    path: "/basic-code-management/product-master",
+  },
+  {
+    id: "di-products",
+    name: "제품등록현황",
+    categoryId: "5",
+    type: "sales",
+    path: "/di/products",
+  },
+  {
+    id: "8-3-1",
+    name: "반품등록관리",
+    categoryId: "5",
+    type: "sales",
+    aliases: ["반품 등록관리"],
+    path: "/material-management/registration-receipt",
+  },
+  {
+    id: "8-3-2",
+    name: "반품승인관리",
+    categoryId: "5",
+    type: "sales",
+    aliases: ["반품 승인관리"],
+    path: "/material-management/approval-management",
+  },
+  {
+    id: "5-3",
+    name: "매출관리",
+    categoryId: "5",
+    type: "sales",
+    aliases: ["수금관리"],
+    path: "/sales-management/collection-management",
+  },
+  {
+    id: "di-daily",
+    name: "일자별 매출현황",
+    categoryId: "5",
+    type: "sales",
+    path: "/di/daily",
+  },
+  {
+    id: "5-4",
+    name: "고객사 미수금현황",
+    categoryId: "5",
+    type: "sales",
+    aliases: ["수금현황"],
+    path: "/sales-management/collection-status",
+  },
+  {
+    id: "di-sales-order",
+    name: "수주등록(대일)",
+    categoryId: "5",
+    type: "sales",
+    path: "/di/sales-order",
+  },
+  {
+    id: "6-2",
+    name: "작업지시등록(주문)",
+    categoryId: "5",
+    type: "sales",
+    aliases: ["주문생산 작업지시"],
+    path: "/production-management/custom-production",
+  },
+  {
+    id: "di-delivery",
+    name: "납기달성(준수율) 현황",
+    categoryId: "5",
+    type: "sales",
+    path: "/di/delivery",
   },
   {
     id: "5-1",
     name: "수주등록",
     categoryId: "5",
     type: "sales",
+    startsExtras: true,
     path: "/sales-management/order-registration",
   },
   {
@@ -258,21 +354,6 @@ const salesManagement: SidebarItem[] = [
     path: "/sales-management/order-status",
   },
   {
-    id: "8-3-1",
-    // [1606] 유진선 2026-10-22: `반품(등록)입고` → `반품 등록관리`
-    name: "반품 등록관리",
-    categoryId: "5",
-    type: "sales",
-    path: "/material-management/registration-receipt",
-  },
-  {
-    id: "8-3-2",
-    name: "반품 승인관리",
-    categoryId: "5",
-    type: "sales",
-    path: "/material-management/approval-management",
-  },
-  {
     id: "5-2-2",
     name: "반품현황",
     categoryId: "5",
@@ -281,7 +362,6 @@ const salesManagement: SidebarItem[] = [
   },
   {
     id: "4-1",
-    // 검수3 디자인 #33 (2026-10-22): `제품단가 등록` → `제품단가관리`
     name: "제품단가관리",
     categoryId: "5",
     type: "sales",
@@ -294,126 +374,9 @@ const salesManagement: SidebarItem[] = [
     type: "sales",
     path: "/financial-management/transaction-statement-issue",
   },
-  // [1304] 수금관리 — 영업 흐름(수주 → 출고 → 명세서 → 수금) 끝에 둔다 (2026-10-20)
-  {
-    id: "5-3",
-    name: "수금관리",
-    categoryId: "5",
-    type: "sales",
-    path: "/sales-management/collection-management",
-  },
-  // [1305] 수금현황 — 수금관리 바로 아래 (2026-10-20)
-  {
-    id: "5-4",
-    name: "수금현황",
-    categoryId: "5",
-    type: "sales",
-    path: "/sales-management/collection-status",
-  },
 ];
 
-const productionManagement: SidebarItem[] = [
-  {
-    id: "6",
-    name: "생산관리",
-    shortName: "생산",
-    customIcon: <MenuProductionIcon />,
-    expandable: true,
-    type: "production",
-  },
-  {
-    id: "6-1",
-    name: "계획생산 작업지시",
-    categoryId: "6",
-    type: "production",
-    path: "production-management/planned-production",
-  },
-  {
-    id: "6-2",
-    name: "주문생산 작업지시",
-    categoryId: "6",
-    type: "production",
-    path: "production-management/custom-production",
-  },
-  {
-    id: "6-3",
-    name: "실적등록",
-    categoryId: "6",
-    type: "production",
-    path: "production-management/performance-registration",
-  },
-  {
-    id: "6-4",
-    name: "실적현황",
-    categoryId: "6",
-    type: "production",
-    path: "production-management/performance-status",
-  },
-];
-
-const purchaseManagement: SidebarItem[] = [
-  {
-    id: "7",
-    name: "구매관리",
-    shortName: "구매",
-    customIcon: <MenuPurchaseIcon />,
-    expandable: true,
-    type: "purchase",
-  },
-  {
-    id: "7-1",
-    name: "구매발주등록",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/purchase-order-registration",
-  },
-  {
-    id: "7-2",
-    name: "구매발주현황",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/purchase-order-status",
-  },
-  {
-    id: "7-3",
-    name: "소요량 전개",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/required-quantity-development",
-  },
-  // 유진선 2026-08-14 추가 화면 — [1503]/[1504]/[1505]
-  {
-    id: "7-4",
-    name: "매입단가관리",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/purchase-unit-price-management",
-  },
-  {
-    id: "7-5",
-    name: "매입정산마감",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/purchase-settlement-closing",
-  },
-  {
-    id: "7-6",
-    name: "거래처별 매입현황",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/purchase-status-by-customer",
-  },
-  // [1506] — 하산 2026-11-02 PPT: 탭 이름 `mrp발주등록`, 구매관리 맨 아래
-  {
-    id: "7-7",
-    name: "MRP발주등록",
-    categoryId: "7",
-    type: "purchase",
-    path: "/purchase-management/mrp-order-registration",
-  },
-];
-
-const materialManagement: SidebarItem[] = [
+const materialMenus: SidebarItem[] = [
   {
     id: "8",
     name: "자재관리",
@@ -422,50 +385,65 @@ const materialManagement: SidebarItem[] = [
     expandable: true,
     type: "material",
   },
-  // 8-1
-  {
-    id: "8-1",
-    name: "입고",
-    categoryId: "8",
-    expandable: true,
-    type: "material",
-  },
-  // 8-1 childs
   {
     id: "8-1-1",
-    name: "품목 가입고",
-    categoryId: "8-1",
+    name: "품목가입고",
+    categoryId: "8",
     type: "material",
+    aliases: ["품목 가입고"],
     path: "/material-management/order-subscription",
+  },
+  {
+    id: "8-5-1",
+    name: "가입고현황",
+    categoryId: "8",
+    type: "material",
+    path: "/material-management/membership-status",
+  },
+  {
+    id: "di-receipt",
+    name: "품목입고",
+    categoryId: "8",
+    type: "material",
+    expandable: true,
   },
   {
     id: "8-1-2",
     name: "품목 정입고",
-    categoryId: "8-1",
+    categoryId: "di-receipt",
     type: "material",
+    aliases: ["품목입고 정입고"],
     path: "/material-management/regular-stock",
   },
   {
     id: "8-1-3",
     name: "품목 기타입고",
-    categoryId: "8-1",
+    categoryId: "di-receipt",
     type: "material",
+    aliases: ["품목입고 기타입고"],
     path: "/material-management/other-items",
   },
-  // 8-2
+  {
+    id: "8-5-2",
+    name: "입고현황",
+    categoryId: "di-receipt",
+    type: "material",
+    aliases: ["품목입고 입고현황"],
+    path: "/material-management/stock-status",
+  },
   {
     id: "8-2",
-    name: "출고",
+    name: "품목출고",
     categoryId: "8",
-    expandable: true,
     type: "material",
+    expandable: true,
   },
-  // 8-2 childs
   {
     id: "8-2-1",
     name: "생산불출",
     categoryId: "8-2",
     type: "material",
+    aliases: ["품목출고 생산불출"],
     path: "/material-management/production-disbursement",
   },
   {
@@ -473,6 +451,7 @@ const materialManagement: SidebarItem[] = [
     name: "판매출고",
     categoryId: "8-2",
     type: "material",
+    aliases: ["품목출고 판매출고"],
     path: "/material-management/sales-delivery",
   },
   {
@@ -480,119 +459,87 @@ const materialManagement: SidebarItem[] = [
     name: "품목 기타출고",
     categoryId: "8-2",
     type: "material",
+    aliases: ["품목출고 품목 기타출고"],
     path: "/material-management/other-items-shipped",
-  },
-  // 8-3 반품 — 2026-10-16 메뉴 정리로 두 메뉴를 영업관리로 옮기고 그룹은 없앴다
-  /*
-    8-4 수불관리 (재고현황 / 자재수불장 / 수불명세서) — 메뉴에서 내렸다
-    (2026-08-28 요청: "이 세 개는 메뉴에서 빼 주세요").
-
-    세 화면 모두 아직 목업이다 — `api` 폴더도, 조회 한 줄도 없이 전부
-    `model/mock.ts` 를 읽는다. 그래서 메뉴에 있어도 보여 줄 것이 없었다.
-
-    `재고현황` 은 [1617] `현황 > 현재고현황` 과 겹쳐 어느 쪽을 남길지 물어 둔
-    상태였는데(유진선), 이 요청이 그 답이 된다 — 8-5 쪽이 남는다.
-
-    항목만 내리고 라우트와 화면 코드는 그대로 둔다. 되살릴 일이 생기면
-    이 블록만 풀면 된다.
-
-  // 8-4
-  {
-    id: "8-4",
-    name: "수불관리",
-    categoryId: "8",
-    expandable: true,
-    type: "material",
-  },
-  // 8-4 childs
-  {
-    id: "8-4-1",
-    name: "재고현황",
-    categoryId: "8-4",
-    type: "material",
-    path: "/material-management/inventory-status",
-  },
-  {
-    id: "8-4-2",
-    name: "자재수불장",
-    categoryId: "8-4",
-    type: "material",
-    path: "/material-management/material-receipt",
-  },
-  {
-    id: "8-4-3",
-    name: "수불명세서",
-    categoryId: "8-4",
-    type: "material",
-    path: "/material-management/statement-payments",
-  },
-  */
-  // 8-5
-  {
-    id: "8-5",
-    name: "현황",
-    categoryId: "8",
-    expandable: true,
-    type: "material",
-  },
-  // 8-5 childs
-  {
-    id: "8-5-1",
-    name: "가입고현황",
-    categoryId: "8-5",
-    type: "material",
-    path: "/material-management/membership-status",
-  },
-  {
-    id: "8-5-2",
-    name: "입고현황",
-    categoryId: "8-5",
-    type: "material",
-    path: "/material-management/stock-status",
   },
   {
     id: "8-5-3",
     name: "출고현황",
-    categoryId: "8-5",
+    categoryId: "8-2",
     type: "material",
+    aliases: ["품목출고 출고현황"],
     path: "/material-management/delivery-status",
   },
-  // [1617] 유진선 2026-08-26: "[007] 자재(입출고)관리에서 추가 화면 있습니다"
+  {
+    id: "di-sub-in",
+    name: "부자재입고현황",
+    categoryId: "8",
+    type: "material",
+    path: "/di/sub-in",
+  },
+  {
+    id: "di-sub-use",
+    name: "부자재사용현황",
+    categoryId: "8",
+    type: "material",
+    path: "/di/sub-use",
+  },
+  {
+    id: "di-sub-stock",
+    name: "부자재재고현황",
+    categoryId: "8",
+    type: "material",
+    path: "/di/sub-stock",
+  },
+  {
+    id: "8-4-3",
+    name: "자재수불명세서",
+    categoryId: "8",
+    type: "material",
+    path: "/di/statement",
+  },
+  {
+    id: "8-4-2",
+    name: "자재수불장",
+    categoryId: "8",
+    type: "material",
+    path: "/di/ledger",
+  },
+  {
+    id: "di-stock-ledger",
+    name: "재고일자별원장",
+    categoryId: "8",
+    type: "material",
+    path: "/di/stock-ledger",
+  },
   {
     id: "8-5-4",
     name: "현재고현황",
-    categoryId: "8-5",
+    categoryId: "8",
     type: "material",
+    startsExtras: true,
     path: "/material-management/current-stock-status",
   },
-  // [1618] 유진선 2026-09-08 — 현황 아래에 두기로 확인받았다
   {
     id: "8-5-5",
     name: "월재고마감",
-    categoryId: "8-5",
+    categoryId: "8",
     type: "material",
     path: "/material-management/month-closing",
   },
-  /*
-    8-7 LOT관리 — 유진선 2026-09-08 확인: "자재관리 아래 LOT관리 그룹을 새로
-    만들어 묶겠다" 는 제안에 그렇게 해달라는 답을 받았다.
-    id 는 키일 뿐 순서를 정하지 않는다 (TreeView 는 배열 순서를 따른다).
-    그래서 기존 `기타` 의 id 를 건드리지 않고 그 앞에 둔다.
-  */
-  // 8-7
   {
     id: "8-7",
     name: "LOT관리",
     categoryId: "8",
-    expandable: true,
     type: "material",
+    expandable: true,
   },
-  // 8-7 childs
   {
     id: "8-7-1",
     name: "LOT 재고",
     categoryId: "8-7",
     type: "material",
+    aliases: ["LOT관리 LOT 재고"],
     path: "/material-management/lot-stock",
   },
   {
@@ -600,6 +547,7 @@ const materialManagement: SidebarItem[] = [
     name: "LOT 추적(정)",
     categoryId: "8-7",
     type: "material",
+    aliases: ["LOT관리 LOT 추적(정)"],
     path: "/material-management/lot-pre-track",
   },
   {
@@ -607,23 +555,16 @@ const materialManagement: SidebarItem[] = [
     name: "LOT 추적(역)",
     categoryId: "8-7",
     type: "material",
+    aliases: ["LOT관리 LOT 추적(역)"],
     path: "/material-management/lot-back-track",
   },
-  /*
-   * 8-6 청구 — 검수4 #52: 그룹 `기타` → `청구`, 메뉴명과 순서를 바꿨다
-   * (기타청구서 → 자재청구 의뢰등록 / 기타청구서 불출 → 자재청구 불출 /
-   * 기타청구서 불출현황 → 자재청구 현황). id 는 그대로 둔다 — 즐겨찾기 · 최근 검색 ·
-   * 열린 탭이 id 로 메뉴를 찾는다
-   */
-  // 8-6
   {
     id: "8-6",
-    name: "청구",
+    name: "자재청구",
     categoryId: "8",
-    expandable: true,
     type: "material",
+    expandable: true,
   },
-  // 8-6 childs
   {
     id: "8-6-1",
     name: "자재청구 의뢰등록",
@@ -647,7 +588,206 @@ const materialManagement: SidebarItem[] = [
   },
 ];
 
-const qualityControl: SidebarItem[] = [
+const productionMenus: SidebarItem[] = [
+  {
+    id: "6",
+    name: "생산관리",
+    shortName: "생산",
+    customIcon: <MenuProductionIcon />,
+    expandable: true,
+    type: "production",
+  },
+  {
+    id: "6-1",
+    name: "생산계획",
+    categoryId: "6",
+    type: "production",
+    aliases: ["계획생산 작업지시"],
+    path: "/production-management/planned-production",
+  },
+  {
+    id: "6-3",
+    name: "실적등록",
+    categoryId: "6",
+    type: "production",
+    path: "/production-management/performance-registration",
+  },
+  {
+    id: "6-4",
+    name: "실적현황",
+    categoryId: "6",
+    type: "production",
+    path: "/production-management/performance-status",
+  },
+  {
+    id: "di-pcb",
+    name: "PCB공정관리",
+    categoryId: "6",
+    type: "production",
+    path: "/di/pcb",
+  },
+  {
+    id: "di-monitor",
+    name: "설비 감시/알림 모니터링",
+    categoryId: "6",
+    type: "production",
+    path: "/di/monitor",
+  },
+  {
+    id: "di-wip",
+    name: "생산재공현황",
+    categoryId: "6",
+    type: "production",
+    path: "/di/wip",
+  },
+];
+
+const purchaseMenus: SidebarItem[] = [
+  {
+    id: "7",
+    name: "구매관리",
+    shortName: "구매",
+    customIcon: <MenuPurchaseIcon />,
+    expandable: true,
+    type: "purchase",
+  },
+  {
+    id: "7-1",
+    name: "발주서등록",
+    categoryId: "7",
+    type: "purchase",
+    aliases: ["구매발주등록"],
+    path: "/purchase-management/purchase-order-registration",
+  },
+  {
+    id: "7-2",
+    name: "발주현황",
+    categoryId: "7",
+    type: "purchase",
+    aliases: ["구매발주현황"],
+    path: "/purchase-management/purchase-order-status",
+  },
+  {
+    id: "di-sub-order",
+    name: "부자재 발주서등록",
+    categoryId: "7",
+    type: "purchase",
+    path: "/di/sub-order",
+  },
+  {
+    id: "di-sub-orders",
+    name: "부자재 발주현황",
+    categoryId: "7",
+    type: "purchase",
+    path: "/di/sub-orders",
+  },
+  {
+    id: "7-5",
+    name: "매입정산마감",
+    categoryId: "7",
+    type: "purchase",
+    path: "/purchase-management/purchase-settlement-closing",
+  },
+  {
+    id: "7-3",
+    name: "소요량 전개",
+    categoryId: "7",
+    type: "purchase",
+    startsExtras: true,
+    path: "/purchase-management/required-quantity-development",
+  },
+  {
+    id: "7-4",
+    name: "매입단가관리",
+    categoryId: "7",
+    type: "purchase",
+    path: "/purchase-management/purchase-unit-price-management",
+  },
+  {
+    id: "7-6",
+    name: "거래처별 매입현황",
+    categoryId: "7",
+    type: "purchase",
+    path: "/purchase-management/purchase-status-by-customer",
+  },
+  {
+    id: "7-7",
+    name: "MRP발주등록",
+    categoryId: "7",
+    type: "purchase",
+    path: "/purchase-management/mrp-order-registration",
+  },
+];
+
+const equipmentMenus: SidebarItem[] = [
+  {
+    id: "di-equipment",
+    name: "설비관리",
+    shortName: "설비",
+    customIcon: <MenuSettingsIcon />,
+    expandable: true,
+    type: "equipment",
+  },
+  {
+    id: "di-eq-output",
+    name: "설비별생산현황",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-output",
+  },
+  {
+    id: "di-eq-pm",
+    name: "설비목표 PM관리",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-pm",
+  },
+  {
+    id: "di-eq-alarm",
+    name: "설비중복(중대)알람",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-alarm",
+  },
+  {
+    id: "di-eq-replacement",
+    name: "설비 부속 교체 관리",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-replacement",
+  },
+  {
+    id: "di-eq-spare",
+    name: "부속 스페어 관리",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-spare",
+  },
+  {
+    id: "di-eq-check",
+    name: "설비 정기 점검관리",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-check",
+  },
+  {
+    id: "di-eq-tf",
+    name: "설비관리 개선 TF LIST",
+    categoryId: "di-equipment",
+    type: "equipment",
+    path: "/di/eq-tf",
+  },
+  {
+    id: "10-4",
+    name: "설비도면관리",
+    categoryId: "di-equipment",
+    type: "equipment",
+    startsExtras: true,
+    path: "/data-management/equipment-management",
+  },
+];
+
+const qualityMenus: SidebarItem[] = [
   {
     id: "9",
     name: "품질관리",
@@ -656,181 +796,179 @@ const qualityControl: SidebarItem[] = [
     expandable: true,
     type: "quality",
   },
-  /*
-   * 검수4 #44 품질 메뉴리스트 정리 — 자재 / 완제품 / 생산 세 묶음에 검사와 그 현황을
-   * 함께 두고 `현황` 묶음은 없앤다. 화면 id 는 그대로 둔다 — 즐겨찾기 · 최근 검색 ·
-   * 열린 탭이 id 로 메뉴를 찾는다
-   */
-  // 9-1
-  {
-    id: "9-1",
-    name: "자재",
-    categoryId: "9",
-    expandable: true,
-    type: "quality",
-  },
-  // 9-1 childs — [1700] 예전 메뉴명 자재수입검사 (검수4 #44)
   {
     id: "9-1-1",
     name: "수입검사",
-    categoryId: "9-1",
+    categoryId: "9",
     type: "quality",
     path: "/quality-control/material-import-inspection",
   },
   {
-    id: "9-3-1",
-    name: "수입검사 현황",
-    categoryId: "9-1",
-    type: "quality",
-    path: "/quality-control/import-inspection-status",
-  },
-  // 9-2
-  {
-    id: "9-2",
-    name: "완제품",
+    id: "di-inspection",
+    name: "공정검사",
     categoryId: "9",
+    type: "quality",
     expandable: true,
-    type: "quality",
   },
-  // 9-2 childs
   {
-    id: "9-2-1",
-    name: "출하검사",
-    categoryId: "9-2",
+    id: "9-4",
+    name: "자주검사",
+    categoryId: "di-inspection",
     type: "quality",
-    path: "/quality-control/shipping-inspection",
+    aliases: ["공정검사 자주검사"],
+    path: "/quality-control/frequent-inspection",
   },
-  // [1702] 예전 기타작업검사 — 경식님 2026-10-27 이름 변경 (검수3 #31)
   {
     id: "9-2-2",
     name: "계획생산 작업검사",
-    categoryId: "9-2",
+    categoryId: "di-inspection",
     type: "quality",
+    aliases: ["공정검사 계획생산 작업검사"],
     path: "/quality-control/other-work-inspection",
+  },
+  {
+    id: "9-2-1",
+    name: "출하검사",
+    categoryId: "9",
+    type: "quality",
+    path: "/quality-control/shipping-inspection",
+  },
+  {
+    id: "di-q-gauge",
+    name: "계측기검교정관리",
+    categoryId: "9",
+    type: "quality",
+    path: "/di/q-gauge",
+  },
+  {
+    id: "di-q-yield",
+    name: "수율/불량률",
+    categoryId: "9",
+    type: "quality",
+    aliases: ["수율/불량율"],
+    path: "/di/q-yield",
+  },
+  {
+    id: "di-q-capability",
+    name: "공정능력관리도",
+    categoryId: "9",
+    type: "quality",
+    path: "/di/q-capability",
+  },
+  {
+    id: "di-q-complaint",
+    name: "고객 불만 현황",
+    categoryId: "9",
+    type: "quality",
+    path: "/di/q-complaint",
+  },
+  {
+    id: "di-q-claim",
+    name: "클레임 트렌드관리",
+    categoryId: "9",
+    type: "quality",
+    path: "/di/q-claim",
+  },
+  {
+    id: "di-q-bit",
+    name: "Bit파손 트렌드관리",
+    categoryId: "9",
+    type: "quality",
+    aliases: ["비트파손 트렌드관리"],
+    path: "/di/q-bit",
+  },
+  {
+    id: "di-q-spc",
+    name: "SPC데이터 통합",
+    categoryId: "9",
+    type: "quality",
+    path: "/di/q-spc",
+  },
+  {
+    id: "9-5",
+    name: "자주검사 항목관리",
+    categoryId: "9",
+    type: "quality",
+    startsExtras: true,
+    path: "/quality-control/self-inspection-item-management",
+  },
+  {
+    id: "di-q-status",
+    name: "검사 현황",
+    categoryId: "9",
+    type: "quality",
+    expandable: true,
+  },
+  {
+    id: "9-3-1",
+    name: "수입검사 현황",
+    categoryId: "di-q-status",
+    type: "quality",
+    path: "/quality-control/import-inspection-status",
+  },
+  {
+    id: "9-3-4",
+    name: "자주검사 현황",
+    categoryId: "di-q-status",
+    type: "quality",
+    path: "/quality-control/self-inspection-status",
+  },
+  {
+    id: "9-3-3",
+    name: "계획생산 작업검사 현황",
+    categoryId: "di-q-status",
+    type: "quality",
+    path: "/quality-control/other-work-inspection-status",
   },
   {
     id: "9-3-2",
     name: "출하검사 현황",
-    categoryId: "9-2",
+    categoryId: "di-q-status",
     type: "quality",
     path: "/quality-control/shipping-inspection-status",
   },
-  // [1705] 예전 기타작업검사 현황 — 경식님 2026-10-27 이름 변경 (검수3 #32)
-  {
-    id: "9-3-3",
-    name: "계획생산 작업검사 현황",
-    categoryId: "9-2",
-    type: "quality",
-    path: "/quality-control/other-work-inspection-status",
-  },
-  // 9-6 생산
-  {
-    id: "9-6",
-    name: "생산",
-    categoryId: "9",
-    expandable: true,
-    type: "quality",
-  },
-  // 9-6 childs
-  {
-    id: "9-4",
-    name: "자주검사",
-    categoryId: "9-6",
-    type: "quality",
-    path: "/quality-control/frequent-inspection",
-  },
-  // [1707] 자주검사 항목관리
-  {
-    id: "9-5",
-    name: "자주검사 항목관리",
-    categoryId: "9-6",
-    type: "quality",
-    path: "/quality-control/self-inspection-item-management",
-  },
-  // 검수 시트 27 · 유진선 2026-10-23 시안 7380:116175 — 조회 전용 대시보드
-  // (입력은 [1706] 자주검사)
-  {
-    id: "9-3-4",
-    name: "자주검사 현황",
-    categoryId: "9-6",
-    type: "quality",
-    path: "/quality-control/self-inspection-status",
-  },
 ];
 
-const dataManagement: SidebarItem[] = [
+const kpiMenus: SidebarItem[] = [
   {
-    id: "10",
-    name: "자료관리",
-    shortName: "자료",
-    customIcon: <MenuDataIcon />,
-    expandable: true,
-    type: "data",
-  },
-  {
-    id: "10-1",
-    name: "게시판",
-    categoryId: "10",
-    type: "data",
-    path: "/data-management/notice-board",
-  },
-  {
-    id: "10-2",
-    name: "품목도면관리",
-    categoryId: "10",
-    type: "data",
-    path: "/data-management/document-management",
-  },
-  {
-    id: "10-3",
-    name: "금형도면관리",
-    categoryId: "10",
-    type: "data",
-    path: "/data-management/drawing-management",
-  },
-  {
-    id: "10-4",
-    name: "설비도면관리",
-    categoryId: "10",
-    type: "data",
-    path: "/data-management/equipment-management",
-  },
-];
-
-/*
-  11 모니터링 — 검수4 #50: "추후 개발 예정이니 주석처리 해둘 것" — 메뉴에서 내렸다.
-  아직 화면이 없는 그룹이다. 되살릴 때는 이 블록과 아래 sidebarData 의
-  `...monitoring` 을 함께 풀면 된다. 아이콘(위 `monitoring` 매핑)은 남겨 둔다 —
-  그 전에 담아 둔 즐겨찾기·열린 탭이 type 으로 아이콘을 찾는다.
-
-const monitoring: SidebarItem[] = [
-  {
-    id: "11",
-    name: "모니터링",
-    shortName: "모니터링",
+    id: "di-kpi",
+    name: "성과지표",
+    shortName: "성과지표",
     customIcon: <MenuMonitoringIcon />,
     expandable: true,
-    type: "monitoring",
+    type: "kpi",
   },
   {
-    id: "11-1",
-    name: "한정되지 않은",
-    categoryId: "11",
-    type: "monitoring",
+    id: "di-uph",
+    name: "시간당 생산량",
+    categoryId: "di-kpi",
+    type: "kpi",
+    path: "/di/uph",
+  },
+  {
+    id: "di-lead",
+    name: "납기소요일",
+    categoryId: "di-kpi",
+    type: "kpi",
+    path: "/di/lead",
   },
 ];
-*/
 
 export const sidebarData: SidebarItem[] = [
   ...agentSidebarData,
   ...homeSidebarData,
-  ...settingsSidebarData,
-  ...basicCodeSidebarData,
-  ...salesManagement,
-  ...productionManagement,
-  ...purchaseManagement,
-  ...materialManagement,
-  ...qualityControl,
-  ...dataManagement,
-  // ...monitoring, — 검수4 #50 (위 주석)
+  ...settingsMenus,
+  ...salesMenus,
+  ...materialMenus,
+  ...productionMenus,
+  ...purchaseMenus,
+  ...equipmentMenus,
+  ...qualityMenus,
+  ...kpiMenus,
 ];
+
+/** 저장 시점의 명칭과 경로 대신 현재 메뉴 정의를 사용한다. */
+export const linkedMenus = new Map(
+  sidebarData.filter((item) => item.path && !item.expandable && !item.pending)
+    .map((item) => [item.id, item] as const),
+);

@@ -208,7 +208,36 @@
     pointer-events: none;
   }
 
+  &__extras {
+    margin-top: 6px;
+    padding: 12px 12px 4px;
+    border-top: 1px solid var(--sidebar-line);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sidebar-text);
+  }
+
+  &__pending {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #edf0f4;
+    font-size: 11px;
+    color: #526174;
+  }
+
   &__row {
+    &:disabled {
+      min-height: 38px;
+      height: auto;
+      padding: 6px 10px 6px 12px;
+      column-gap: 6px;
+      color: #677384;
+      word-break: keep-all;
+      cursor: not-allowed;
+    }
+
     display: flex;
     align-items: center;
     width: 100%;

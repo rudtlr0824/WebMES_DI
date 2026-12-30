@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import dayjs from "dayjs";
+import { defaultPeriod } from "@/shared/utils/defaultPeriod";
 import { toast } from "sonner";
 import { Popup } from "devextreme-react/popup";
 import { DataGrid, Column, Selection, type DataGridRef } from "devextreme-react/data-grid";
@@ -62,8 +62,7 @@ export const ShipmentSubjectPopup: React.FC<ShipmentSubjectProps> = ({
   // 열 때마다 최근 한 달 · 전체 거래처로 되돌리고 바로 조회한다
   useEffect(() => {
     if (!open) return;
-    const toDt = dayjs().format("YYYY-MM-DD");
-    const fmDt = dayjs().subtract(1, "month").format("YYYY-MM-DD");
+    const {start: fmDt, end: toDt} = defaultPeriod();
     setFromDraft(fmDt);
     setToDraft(toDt);
     setCustomerDraft(ALL);

@@ -14,6 +14,7 @@ import { financialManagementRoutes } from "@/pages/financial-management/routes";
 import { materialManagementRoutes } from "@/pages/material-management/routes";
 import { dataManagementRoutes } from "@/pages/data-management/routes";
 import { agentRoutes } from "@/pages/agent/routes";
+import { diRoute, withDiPages } from "@/pages/di/routes";
 
 export const router = createBrowserRouter([
   {
@@ -25,7 +26,8 @@ export const router = createBrowserRouter([
       </ProtectedRoutes>
     ),
     errorElement: <RouteErrorBoundary />,
-    children: [
+    children: withDiPages([
+      diRoute,
       agentRoutes,
       homeRoutes,
       systemManagementRoutes,
@@ -37,7 +39,7 @@ export const router = createBrowserRouter([
       financialManagementRoutes,
       materialManagementRoutes,
       dataManagementRoutes,
-    ],
+    ]),
   },
   {
     path: "/login",

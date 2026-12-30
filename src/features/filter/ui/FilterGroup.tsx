@@ -6,6 +6,7 @@ import type { DateBoxRef } from "devextreme-react/date-box";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import dayjs from "dayjs";
+import { defaultPeriod } from "@/shared/utils/defaultPeriod";
 import {
   readTabState,
   toTabKey,
@@ -56,11 +57,13 @@ export const FilterGroup: React.FC<FilterGroupProps> = ({
   // 일 단위 칸에는 넘기지 않는다 — undefined 를 넘기면 달력 기본 옵션을 지운다
   const monthProps = dateUnit === "month" ? { calendarOptions: MONTH_CALENDAR } : {};
   const setValues = useFilter((s) => s.setValues);
+  const range = startDate && endDate;
   const tabKey = toTabKey(useLocation().pathname);
   // 이 탭에서 전에 보던 기간·검색어 — 있으면 기본 기간 대신 되살린다
+  const stateKey = range ? TAB_FILTER_KEY + "-two-months" : TAB_FILTER_KEY;
   const [restored] = useState(() =>
     rememberInTab
-      ? readTabState<FilterValues>(tabKey, TAB_FILTER_KEY)?.value
+      ? readTabState<FilterValues>(tabKey, stateKey)?.value
       : undefined,
   );
   const collapsed = useRibbonCollapse((s) => s.collapsed);
@@ -80,7 +83,7 @@ export const FilterGroup: React.FC<FilterGroupProps> = ({
    */
   const [filters, setFilters] = useState<FilterValues>(() => {
     const base = restored ?? {
-      ...initialDateRange(presetStart, presetEnd),
+      ...(range ? defaultPeriod() : initialDateRange(presetStart, presetEnd)),
       search: "",
     };
     const prev = useFilter.getState().values;
@@ -90,8 +93,8 @@ export const FilterGroup: React.FC<FilterGroupProps> = ({
 
   // 보이는 조건을 이 탭에 적어 둔다 (rememberInTab — 기본으로 켜져 있다)
   useEffect(() => {
-    if (rememberInTab) writeTabState(tabKey, TAB_FILTER_KEY, filters);
-  }, [rememberInTab, tabKey, filters]);
+    if (rememberInTab) writeTabState(tabKey, stateKey, filters);
+  }, [rememberInTab, tabKey, stateKey, filters]);
 
   // 되살린 검색어는 화면 목록도 거르도록 한 번 알린다
   useEffect(() => {
@@ -102,17 +105,17 @@ export const FilterGroup: React.FC<FilterGroupProps> = ({
 
   // 같은 화면에서 preset 이 바뀌는 경우(드물다)만 다시 맞춘다 — 처음 그릴 때는
   // 위 초기값이 이미 맞췄다 (여기서 다시 맞추면 되살린 기간을 기본값으로 덮는다)
-  const presetSignature = `${presetStart}|${presetEnd}`;
+  const presetSignature = `${range}|${presetStart}|${presetEnd}`;
   const appliedPreset = useRef(presetSignature);
   useLayoutEffect(() => {
     if (appliedPreset.current === presetSignature) return;
     appliedPreset.current = presetSignature;
-    const { start, end } = initialDateRange(presetStart, presetEnd);
+    const { start, end } = range ? defaultPeriod() : initialDateRange(presetStart, presetEnd);
     const prev = useFilter.getState().values;
     if (prev.start === start && prev.end === end) return;
     useFilter.getState().setValues({ ...prev, start, end });
     setFilters((f) => ({ ...f, start, end }));
-  }, [presetSignature, presetStart, presetEnd]);
+  }, [presetSignature, presetStart, presetEnd, range]);
 
   /**
    * 시작 날짜를 고르면 끝 날짜 칸으로 커서를 넘긴다 (focusEndOnStartPick).

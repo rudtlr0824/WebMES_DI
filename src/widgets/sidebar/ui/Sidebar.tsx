@@ -1,5 +1,6 @@
 import "./sidebar.scss";
 import {
+  Fragment,
   useEffect,
   useMemo,
   useRef,
@@ -7,13 +8,15 @@ import {
   type ComponentType,
   type SVGProps,
 } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useAuthStore } from "@/entities/auth";
 import {
   type SidebarItem,
   getExpandedAncestorKeys,
   homeSidebarData,
   sidebarData,
+  linkedMenus,
+  restoreMenus,
   useFavoritesStore,
   useSidebarTabs,
   useTabsStore,
@@ -27,7 +30,6 @@ import {
   RailAgentFillIcon,
   RailAgentIcon,
   RailBasicCodeIcon,
-  RailDataIcon,
   RailFavoritesIcon,
   RailHomeIcon,
   RailMaterialIcon,
@@ -45,6 +47,7 @@ type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 /** 왼쪽 아이콘 메뉴의 검색 — 메뉴 데이터에는 없는 칸이라 따로 둔다 */
 const SEARCH_KEY = "search";
+const searchKey = (text: string) => text.toLowerCase().replace(/[\s/()·]/g, "");
 
 /**
  * 최근 검색 — 검색으로 연 메뉴를 사용자마다 이 브라우저에 남긴다 (시안 7437:80569 `최근` ·
@@ -77,15 +80,14 @@ const RAIL_ICONS: Record<string, SvgIcon> = {
   "0-1": RailAgentIcon,
   "1-1": RailHomeIcon,
   [FAVORITES_ID]: RailFavoritesIcon,
-  "2": RailSettingsIcon,
-  "3": RailBasicCodeIcon,
+  "2": RailBasicCodeIcon,
   "5": RailSalesIcon,
   "6": RailProductionIcon,
   "7": RailPurchaseIcon,
   "8": RailMaterialIcon,
   "9": RailQualityIcon,
-  "10": RailDataIcon,
-  "11": RailMonitoringIcon,
+  "di-equipment": RailSettingsIcon,
+  "di-kpi": RailMonitoringIcon,
 };
 
 /**
@@ -146,6 +148,7 @@ export const Sidebar = () => {
   const { setStoredTabs, setActiveTab } = useTabsStore();
   const { favorites } = useFavoritesStore();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const [flyout, setFlyout] = useState<string | null>(null);
   const [pinned, setPinned] = useState(readPinned);
@@ -167,29 +170,21 @@ export const Sidebar = () => {
 
   // 새로고침 — 세션에 남은 탭과 활성 탭을 되살린다 (VER.3 때와 같다)
   useEffect(() => {
-    const activeTab = sessionStorage.getItem("active-tab");
-    const tabs = sessionStorage.getItem("stored-tabs");
-
-    // 세션의 탭은 열 때의 이름을 들고 있다 — 메뉴 이름이 바뀌어도 예전 이름이 남았다
-    // ([1702] 기타작업검사 → 계획생산 작업검사, 경식님 2026-11-02). 지금 메뉴 이름으로 맞춘다
-    const withCurrentName = (tab: SidebarItem): SidebarItem => {
-      const current = sidebarData.find((item) => item.id === tab.id);
-      return current ? { ...tab, name: current.name } : tab;
-    };
-    const parsedTabs = (JSON.parse(tabs ?? "[]") as SidebarItem[]).map(withCurrentName);
-    const parsedActiveTab = withCurrentName(JSON.parse(activeTab ?? "{}"));
-
-    if (parsedTabs.length) {
-      setStoredTabs(parsedTabs);
-    } else {
-      setStoredTabs([homeSidebarData[0]]);
-    }
-
-    if (activeTab) {
-      setActiveTab(parsedActiveTab);
-      navigate(parsedActiveTab.path ?? "/");
-    } else {
-      setActiveTab(homeSidebarData[0]);
+    const tabs = restoreMenus(sessionStorage.getItem("stored-tabs"));
+    const [active] = restoreMenus(sessionStorage.getItem("active-tab"));
+    const home = homeSidebarData[0];
+    const direct = pathname === home.path ? undefined :
+      Array.from(linkedMenus.values()).find((item) => item.path === pathname);
+    const current = direct ?? active ?? home;
+    const restored = tabs.length ? tabs : [home];
+    if (!restored.some((tab) => tab.id === current.id)) restored.push(current);
+    setStoredTabs(restored);
+    setActiveTab(current);
+    if (direct) {
+      sessionStorage.setItem("active-tab", JSON.stringify(current));
+      sessionStorage.setItem("stored-tabs", JSON.stringify(restored));
+    } else if (active?.path && active.path !== pathname) {
+      navigate(active.path);
     }
   }, []);
 
@@ -228,23 +223,27 @@ export const Sidebar = () => {
   const activeRoot = activeTab?.id ? rootIdOf(activeTab.id) : null;
   const highlighted = flyout ?? activeRoot;
 
-  const searchResults = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    if (!term) return [];
-    return sidebarData.filter(
-      (item) =>
-        item.path &&
-        !item.expandable &&
-        item.name.toLowerCase().includes(term),
-    );
+  const { available, pending } = useMemo(() => {
+    const term = searchKey(query);
+    const matches = term
+      ? sidebarData.filter((item) =>
+          !item.expandable && [item.name, ...(item.aliases ?? [])].some(
+            (label) => searchKey(label).includes(term),
+          ),
+        )
+      : [];
+    return {
+      available: matches.filter((item) => item.path && !item.pending),
+      pending: matches.filter((item) => item.pending),
+    };
   }, [query]);
 
   const recentItems = recentIds
-    .map((id) => sidebarData.find((item) => item.id === id))
-    .filter((item): item is SidebarItem => Boolean(item?.path));
+    .map((id) => linkedMenus.get(id))
+    .filter((item): item is SidebarItem => Boolean(item));
 
-  // 검색칸 아래 목록 — 검색어가 있으면 결과, 없으면 최근 검색
-  const searchList = query.trim() ? searchResults : recentItems;
+  // 키보드와 최근 검색은 실제로 열 수 있는 항목만 대상으로 한다.
+  const searchList = query.trim() ? available : recentItems;
 
   // ↑↓ 로 고른 줄이 보이도록 굴린다
   useEffect(() => {
@@ -328,43 +327,53 @@ export const Sidebar = () => {
       ]
         .filter(Boolean)
         .join(" ")}
+      disabled={item.pending}
+      title={item.aliases?.join(" · ")}
       onClick={() => openItem(item)}
     >
-      {item.name}
+      <span>{item.name}</span>
+      {item.pending && <span className="flyout__pending">준비 중</span>}
     </button>
   );
 
-  const renderChildren = (parentId: string) =>
-    childrenOf(parentId).map((item) => {
-      if (!isGroup(item)) return renderLeaf(item, false);
-      const open = expanded.has(item.id);
-      return (
-        <div
-          key={item.id}
-          className={`flyout__group${open ? " is-open" : ""}`}
+  const renderEntry = (item: SidebarItem) => {
+    if (!isGroup(item)) return renderLeaf(item, false);
+    const open = expanded.has(item.id);
+    return (
+      <div
+        key={item.id}
+        className={`flyout__group${open ? " is-open" : ""}`}
+      >
+        <button
+          type="button"
+          className="flyout__row flyout__row--group"
+          aria-expanded={open}
+          onClick={() => toggleGroup(item.id)}
         >
-          <button
-            type="button"
-            className="flyout__row flyout__row--group"
-            aria-expanded={open}
-            onClick={() => toggleGroup(item.id)}
-          >
-            {open ? (
-              <FlyoutGroupExpandedIcon className="flyout__arrow" aria-hidden />
-            ) : (
-              <FlyoutGroupCollapsedIcon className="flyout__arrow" aria-hidden />
-            )}
-            <span>{item.name}</span>
-          </button>
-          {open && childrenOf(item.id).map((child) => renderLeaf(child, true))}
-        </div>
-      );
-    });
+          {open ? (
+            <FlyoutGroupExpandedIcon className="flyout__arrow" aria-hidden />
+          ) : (
+            <FlyoutGroupCollapsedIcon className="flyout__arrow" aria-hidden />
+          )}
+          <span>{item.name}</span>
+        </button>
+        {open && childrenOf(item.id).map((child) => renderLeaf(child, true))}
+      </div>
+    );
+  };
+
+  const renderChildren = (parentId: string) =>
+    childrenOf(parentId).map((item) => (
+      <Fragment key={item.id}>
+        {item.startsExtras && <div className="flyout__extras">기존 메뉴</div>}
+        {renderEntry(item)}
+      </Fragment>
+    ));
 
   const flyoutTitle =
     flyout === SEARCH_KEY
       ? "검색"
-      : (railItems.find((item) => item.id === flyout)?.shortName ?? "");
+      : (railItems.find((item) => item.id === flyout)?.name ?? "");
 
   return (
     <aside className={`sidebar${flyout ? " has-flyout" : ""}`}>
@@ -494,6 +503,7 @@ export const Sidebar = () => {
                       )}
                     </div>
                   ))}
+                  {pending.map((item) => renderLeaf(item, false))}
                 </div>
               </>
             ) : flyout === FAVORITES_ID ? (

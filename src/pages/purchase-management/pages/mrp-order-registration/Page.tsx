@@ -1,3 +1,4 @@
+import { defaultPeriod } from "@/shared/utils/defaultPeriod";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { isAxiosError } from "axios";
@@ -94,10 +95,7 @@ export const MrpOrderRegistration = () => {
   // 윗줄 `발주일자` 는 공용 조회 기간 (발주 마스터 정보). 아랫줄 `수주일자` 는
   // 수주번호 목록만 바꾼다 — 고치는 즉시 다시 받는다 (노션: 수주일자를 바꾸면
   // 수주번호가 같이 조회된다)
-  const [slDateRange, setSlDateRange] = useTabState("slDateRange", () => ({
-    start: dayjs().subtract(1, "month").format("YYYY-MM-DD"),
-    end: dayjs().format("YYYY-MM-DD"),
-  }));
+  const [slDateRange, setSlDateRange] = useTabState("slDateRange", () => defaultPeriod());
   const ordersQuery = useSlMstListQuery({
     fm_dt: slDateRange.start,
     to_dt: slDateRange.end,

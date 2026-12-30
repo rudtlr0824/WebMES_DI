@@ -8,16 +8,15 @@ export const useSidebarTabs = () => {
   const navigate = useNavigate();
 
   const onSidebarItemSelect = (item: SidebarItem) => {
-    if (item.path && !item.expandable) navigate(item.path);
+    if (!item.path || item.pending || item.expandable) return;
+    navigate(item.path);
 
     const haveItem = storedTabs.some((el) => el.id === item.id);
 
-    if (!item.expandable) {
-      sessionStorage.setItem("active-tab", JSON.stringify(item));
-      setActiveTab(item);
-    }
+    sessionStorage.setItem("active-tab", JSON.stringify(item));
+    setActiveTab(item);
 
-    if (!item.expandable && !haveItem) {
+    if (!haveItem) {
       const arr = [...storedTabs, item];
       sessionStorage.setItem(
         "stored-tabs",

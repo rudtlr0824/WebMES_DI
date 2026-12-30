@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import dayjs from "dayjs";
+import { defaultPeriod } from "@/shared/utils/defaultPeriod";
 import { Popup } from "devextreme-react/popup";
 import {
   DataGrid,
@@ -63,8 +63,7 @@ export const RegistrationDetailsPopup: React.FC<RegistrationDetailsProps> = ({
   // 열 때마다 최근 한 달로 되돌리고 바로 조회한다
   useEffect(() => {
     if (!open) return;
-    const toDt = dayjs().format("YYYY-MM-DD");
-    const fmDt = dayjs().subtract(1, "month").format("YYYY-MM-DD");
+    const {start: fmDt, end: toDt} = defaultPeriod();
     setFromDraft(fmDt);
     setToDraft(toDt);
     setRange({ fmDt, toDt });

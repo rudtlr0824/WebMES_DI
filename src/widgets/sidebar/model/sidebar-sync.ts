@@ -1,4 +1,17 @@
 import type { SidebarItem } from "./types";
+import { linkedMenus } from "./sidebar.data";
+
+export function restoreMenus(raw: string | null): SidebarItem[] {
+  if (!raw) return [];
+  try {
+    const saved: unknown = JSON.parse(raw);
+    return (Array.isArray(saved) ? saved : [saved])
+      .map((item) => linkedMenus.get(item?.id))
+      .filter((item): item is SidebarItem => Boolean(item));
+  } catch {
+    return [];
+  }
+}
 
 export function normalizePathname(pathname: string): string {
   if (!pathname) return "/";
