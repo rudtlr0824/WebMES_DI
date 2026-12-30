@@ -21,13 +21,13 @@
 }
 .factory-main {display:flex;flex:1;flex-direction:column;overflow:auto;min-height:0;padding:clamp(12px,1.5cqw,26px) 2.4% 2%;box-sizing:border-box;}
 .factory-hero {
-  --site-width:min(348px,46%);
-  position:relative; overflow:hidden; isolation:isolate; max-height:340px;
+  --site-width:clamp(335px,46%,348px);
+  position:relative; overflow:hidden; isolation:isolate; max-height:282px;
   background:linear-gradient(108deg,#08233d 0%,#103965 49%,#225681 100%);
   flex:1 0 240px; min-height:240px; display:flex; align-items:center;
-  // Keep the 363 × 374 source at or below its native size, even on wide screens.
+  // Keep the facade at native scale or smaller. The parked cars start at y=304 of 374.
   .factory-site {
-    position:absolute;right:0;top:50%;transform:translateY(-50%);width:var(--site-width);
+    position:absolute;right:0;top:-3%;width:var(--site-width);
     height:auto;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 29%);
   }
 
@@ -78,7 +78,7 @@
 @container (max-width:620px) {
   .factory-top {gap:8px; span,strong {display:none;}}
   .factory-links,.factory-gallery {grid-template-columns:repeat(2,minmax(0,1fr));}
-  .factory-hero {--site-width:min(76%,310px);min-height:190px;flex-basis:190px;max-height:225px;}
+  .factory-hero {--site-width:clamp(290px,76%,310px);min-height:190px;flex-basis:190px;max-height:225px;}
   .factory-traces {display:none;}
   .factory-hero .factory-site {mask-image:linear-gradient(90deg,transparent,#000 48%);}
   .factory-hero:after {background:linear-gradient(90deg,#092847 12%,rgba(9,40,71,.9) 40%,transparent);}

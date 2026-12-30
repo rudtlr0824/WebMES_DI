@@ -19,6 +19,11 @@ test("안산공장 홈, 설비 사진, 예시 대시보드와 업무 바로가�
     expect(await overview.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.clientHeight>280)).toBeTruthy();
     const site=page.locator(".factory-site");
     expect(await site.evaluate((el:HTMLImageElement)=> el.clientWidth<=el.naturalWidth && el.clientHeight<=el.naturalHeight)).toBeTruthy();
+    const visibleBottom=await site.evaluate(el=>{
+      const photo=el.getBoundingClientRect();
+      return (el.parentElement!.getBoundingClientRect().bottom-photo.top)/photo.height;
+    });
+    expect(visibleBottom).toBeLessThan(304/374);
     await page.screenshot({path:info.outputPath("home-"+width+".png")});
   }
   await page.setViewportSize({width:1600,height:900});
